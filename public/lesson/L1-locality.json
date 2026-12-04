@@ -10,7 +10,7 @@
     "es": "<p>Los accesos de cinco programas a la cache, uno a uno y sin tiempo: fallos en frío y de capacidad, localidad espacial y temporal, strides, y una matriz guardada por filas o por columnas.</p>",
     "ca": "<p>Els accessos de cinc programes a la cache, un a un i sense temps: fallades en fred i de capacitat, localitat espacial i temporal, strides, i una matriu desada per files o per columnes.</p>"
   },
-  "version": 16,
+  "version": 17,
   "programs": [
     {
       "name": "Base",
@@ -1130,14 +1130,14 @@
         "answerMode": "numbers",
         "answers": [],
         "title": {
-          "en": "All the misses of Base",
-          "es": "Todos los fallos de Base",
-          "ca": "Totes les fallades de Base"
+          "en": "All the misses of the program Base",
+          "es": "Todos los fallos del programa Base",
+          "ca": "Totes les fallades del programa Base"
         },
         "questionText": {
-          "en": "<p>Base with N = 64 makes 128 accesses. Which cache block is <b>evicted</b> from the cache on access 65? How many <b>misses</b> are there in total? What is the <b>miss rate</b> (misses / accesses)?</p><p>Predict it first, then check it by navigating and with <b>Σ</b> (now enabled on the left of the access trace navigation controls, providing the totals of the whole program).</p>",
-          "es": "<p>Base con N = 64 hace 128 accesos. ¿Qué bloque se <b>expulsa</b> de la cache en el acceso 65? ¿Cuántos <b>fallos</b> hay en total? ¿Cuál es la <b>tasa de fallos</b> (fallos / accesos)?</p><p>Predícelo primero, y después compruébalo navegando por la traza y con <b>Σ</b> (ahora activado, a la izquierda de los controles de navegación por la traza de accesos: da los totales de todo el programa).</p>",
-          "ca": "<p>Base amb N = 64 fa 128 accessos. Quin bloc s'<b>expulsa</b> de la cache a l'accés 65? Quantes <b>fallades</b> hi ha en total? Quina és la <b>taxa de fallades</b> (fallades / accessos)?</p><p>Prediu-ho primer, i després comprova-ho navegant per la traça i amb <b>Σ</b> (ara activat, a l'esquerra dels controls de navegació per la traça d'accessos: dona els totals de tot el programa).</p>"
+          "en": "<p>The program Base with N = 64 makes 128 accesses. Which cache block is <b>evicted</b> from the cache on access 65? How many <b>misses</b> are there in total? What is the <b>miss rate</b> (misses / accesses)?</p><p>Predict it first, then check it by navigating and with <b>Σ</b> (now enabled on the left of the access trace navigation controls, providing the totals of the whole program).</p>",
+          "es": "<p>El programa Base con N = 64 hace 128 accesos. ¿Qué bloque se <b>expulsa</b> de la cache en el acceso 65? ¿Cuántos <b>fallos</b> hay en total? ¿Cuál es la <b>tasa de fallos</b> (fallos / accesos)?</p><p>Predícelo primero, y después compruébalo navegando por la traza y con <b>Σ</b> (ahora activado, a la izquierda de los controles de navegación por la traza de accesos: da los totales de todo el programa).</p>",
+          "ca": "<p>El programa Base amb N = 64 fa 128 accessos. Quin bloc s'<b>expulsa</b> de la cache a l'accés 65? Quantes <b>fallades</b> hi ha en total? Quina és la <b>taxa de fallades</b> (fallades / accessos)?</p><p>Prediu-ho primer, i després comprova-ho navegant per la traça i amb <b>Σ</b> (ara activat, a l'esquerra dels controls de navegació per la traça d'accessos: dona els totals de tot el programa).</p>"
         },
         "numericFields": [
           {
@@ -1251,9 +1251,9 @@
           "ca": "Quin tipus de fallades?"
         },
         "questionText": {
-          "en": "<p>All the misses of Base are <b>cold misses</b>. Why are there no capacity misses, with a cache of only 4 lines?</p>",
-          "es": "<p>Todos los fallos de Base son <b>fallos en frío</b>. ¿Por qué no hay fallos de capacidad, con una cache de solo 4 líneas?</p>",
-          "ca": "<p>Totes les fallades de Base són <b>fallades en fred</b>. Per què no hi ha fallades de capacitat, amb una cache de només 4 línies?</p>"
+          "en": "<p>All the misses of the program Base are <b>cold misses</b>. Why are there no capacity misses, with a cache of only 4 lines?</p>",
+          "es": "<p>Todos los fallos del programa Base son <b>fallos en frío</b>. ¿Por qué no hay fallos de capacidad, con una cache de solo 4 líneas?</p>",
+          "ca": "<p>Totes les fallades del programa Base són <b>fallades en fred</b>. Per què no hi ha fallades de capacitat, amb una cache de només 4 línies?</p>"
         },
         "answers": [
           {
@@ -1340,9 +1340,9 @@
           "ca": "Una cache d'una línia"
         },
         "questionText": {
-          "en": "<p>The lesson has changed the cache to <b>1 line</b> (of 32 bytes). How many misses does Base have now?</p><p>Try to answer without using the Cache panel or, at most, looking at what happens with the first two accesses.</p>",
-          "es": "<p>La lección ha cambiado la cache a <b>1 línea</b> (de 32 bytes). ¿Cuántos fallos tiene Base ahora?</p><p>Intenta contestar sin usar el panel Cache o, como mucho, mirando qué ocurre con los dos primeros accesos.</p>",
-          "ca": "<p>La lliçó ha canviat la cache a <b>1 línia</b> (de 32 bytes). Quantes fallades té Base ara?</p><p>Intenta contestar sense fer servir el panell Cache o, com a molt, mirant què passa amb els dos primers accessos.</p>"
+          "en": "<p>The lesson has changed the cache to <b>1 line</b> (of 32 bytes). How many misses does the program Base have now?</p><p>Try to answer without using the Cache panel or, at most, looking at what happens with the first two accesses.</p>",
+          "es": "<p>La lección ha cambiado la cache a <b>1 línea</b> (de 32 bytes). ¿Cuántos fallos tiene el programa Base ahora?</p><p>Intenta contestar sin usar el panel Cache o, como mucho, mirando qué ocurre con los dos primeros accesos.</p>",
+          "ca": "<p>La lliçó ha canviat la cache a <b>1 línia</b> (de 32 bytes). Quantes fallades té el programa Base ara?</p><p>Intenta contestar sense fer servir el panell Cache o, com a molt, mirant què passa amb els dos primers accessos.</p>"
         },
         "numericFields": [
           {
@@ -1559,9 +1559,9 @@
           "ca": "Cap enrere i cap endavant"
         },
         "description": {
-          "en": "<p><b>REVCOPY</b> copies V into W in reverse order: <b>W[i] = V[N-1-i]</b> (its C code is in the Program panel). It reads V <b>backward</b>, from V[63] to V[0], and writes W forward. A STORE that misses also brings its block to the cache, and writes in it: the block is <b>modified</b>, and when it leaves the cache it is written back to memory (✎ → MM).</p><p>Click <b>Explore</b>, fold the Program panel (« on the bar between the panels) to have more room, and go through the accesses (▶, or F▶ from miss to miss): which elements of V miss? When is a block written back to memory? Go at least to access 34: something new happens there.</p>",
-          "es": "<p><b>REVCOPY</b> copia V en W en orden inverso: <b>W[i] = V[N-1-i]</b> (su código C está en el panel del programa). Lee V <b>hacia atrás</b>, de V[63] a V[0], y escribe W hacia adelante. Un STORE que falla también trae su bloque a la cache, y escribe en él: el bloque queda <b>modificado</b>, y cuando sale de la cache se escribe en la memoria (✎ → MM).</p><p>Pulsa <b>Explorar</b>, pliega el panel del programa (« en la barra entre los paneles) para tener más espacio, y recorre los accesos (▶, o F▶ de fallo en fallo): ¿qué elementos de V fallan? ¿Cuándo se escribe un bloque en la memoria? Llega al menos hasta el acceso 34: allí ocurre algo nuevo.</p>",
-          "ca": "<p><b>REVCOPY</b> copia V a W en ordre invers: <b>W[i] = V[N-1-i]</b> (el seu codi C és al panell del programa). Llegeix V <b>cap enrere</b>, de V[63] a V[0], i escriu W cap endavant. Un STORE que falla també porta el seu bloc a la cache, i hi escriu: el bloc queda <b>modificat</b>, i quan surt de la cache s'escriu a la memòria (✎ → MM).</p><p>Prem <b>Explora</b>, plega el panell del programa (« a la barra entre els panells) per tenir més espai, i recorre els accessos (▶, o F▶ de fallada en fallada): quins elements de V fallen? Quan s'escriu un bloc a la memòria? Arriba com a mínim fins a l'accés 34: allà passa una cosa nova.</p>"
+          "en": "<p>The program <b>REVCOPY</b> copies V into W in reverse order: <b>W[i] = V[N-1-i]</b> (its C code is in the Program panel). It reads V <b>backward</b>, from V[63] to V[0], and writes W forward. A STORE that misses also brings its block to the cache, and writes in it: the block is <b>modified</b>, and when it leaves the cache it is written back to memory (✎ → MM).</p><p>Click <b>Explore</b>, fold the Program panel (« on the bar between the panels) to have more room, and go through the accesses (▶, or F▶ from miss to miss): which elements of V miss? When is a block written back to memory? Go at least to access 34: something new happens there.</p>",
+          "es": "<p>El programa <b>REVCOPY</b> copia V en W en orden inverso: <b>W[i] = V[N-1-i]</b> (su código C está en el panel del programa). Lee V <b>hacia atrás</b>, de V[63] a V[0], y escribe W hacia adelante. Un STORE que falla también trae su bloque a la cache, y escribe en él: el bloque queda <b>modificado</b>, y cuando sale de la cache se escribe en la memoria (✎ → MM).</p><p>Pulsa <b>Explorar</b>, pliega el panel del programa (« en la barra entre los paneles) para tener más espacio, y recorre los accesos (▶, o F▶ de fallo en fallo): ¿qué elementos de V fallan? ¿Cuándo se escribe un bloque en la memoria? Llega al menos hasta el acceso 34: allí ocurre algo nuevo.</p>",
+          "ca": "<p>El programa <b>REVCOPY</b> copia V a W en ordre invers: <b>W[i] = V[N-1-i]</b> (el seu codi C és al panell del programa). Llegeix V <b>cap enrere</b>, de V[63] a V[0], i escriu W cap endavant. Un STORE que falla també porta el seu bloc a la cache, i hi escriu: el bloc queda <b>modificat</b>, i quan surt de la cache s'escriu a la memòria (✎ → MM).</p><p>Prem <b>Explora</b>, plega el panell del programa (« a la barra entre els panells) per tenir més espai, i recorre els accessos (▶, o F▶ de fallada en fallada): quins elements de V fallen? Quan s'escriu un bloc a la memòria? Arriba com a mínim fins a l'accés 34: allà passa una cosa nova.</p>"
         },
         "actions": [
           "revertProcessor",
@@ -1756,9 +1756,9 @@
           "ca": "Saltant per un vector"
         },
         "questionText": {
-          "en": "<p><b>STRIDE3</b> adds one element of every three: V[0], V[3], V[6]... (a <b>stride</b> of 3). How many elements of each block does the program use?</p><p>What is the <b>miss rate</b> of STRIDE3? And if the stride were 8 (V[0], V[8], V[16]...)?</p><p>Try to answer without looking at the Cache panel; if your first answer is wrong, use the panel to find the answer.</p>",
-          "es": "<p><b>STRIDE3</b> suma un elemento de cada tres: V[0], V[3], V[6]... (un <b>stride</b> de 3). ¿Cuántos elementos de cada bloque usa el programa?</p><p>¿Cuál es la <b>tasa de fallos</b> de STRIDE3? ¿Y si el stride fuera 8 (V[0], V[8], V[16]...)?</p><p>Intenta responder sin mirar el panel Cache; si tu primera respuesta es errónea, usa el panel para encontrar la respuesta.</p>",
-          "ca": "<p><b>STRIDE3</b> suma un element de cada tres: V[0], V[3], V[6]... (un <b>stride</b> de 3). Quants elements de cada bloc fa servir el programa?</p><p>Quina és la <b>taxa de fallades</b> de STRIDE3? I si l'stride fos 8 (V[0], V[8], V[16]...)?</p><p>Intenta respondre sense mirar el panell Cache; si la teva primera resposta és errònia, fes servir el panell per trobar la resposta.</p>"
+          "en": "<p>The program <b>STRIDE3</b> adds one element of every three: V[0], V[3], V[6]... (a <b>stride</b> of 3). How many elements of each block does the program use?</p><p>What is the <b>miss rate</b> of the program STRIDE3? And if the stride were 8 (V[0], V[8], V[16]...)?</p><p>Try to answer without looking at the Cache panel; if your first answer is wrong, use the panel to find the answer.</p>",
+          "es": "<p>El programa <b>STRIDE3</b> suma un elemento de cada tres: V[0], V[3], V[6]... (un <b>stride</b> de 3). ¿Cuántos elementos de cada bloque usa el programa?</p><p>¿Cuál es la <b>tasa de fallos</b> del programa STRIDE3? ¿Y si el stride fuera 8 (V[0], V[8], V[16]...)?</p><p>Intenta responder sin mirar el panel Cache; si tu primera respuesta es errónea, usa el panel para encontrar la respuesta.</p>",
+          "ca": "<p>El programa <b>STRIDE3</b> suma un element de cada tres: V[0], V[3], V[6]... (un <b>stride</b> de 3). Quants elements de cada bloc fa servir el programa?</p><p>Quina és la <b>taxa de fallades</b> del programa STRIDE3? I si l'stride fos 8 (V[0], V[8], V[16]...)?</p><p>Intenta respondre sense mirar el panell Cache; si la teva primera resposta és errònia, fes servir el panell per trobar la resposta.</p>"
         },
         "numericFields": [
           {
@@ -1887,9 +1887,9 @@
           "ca": "Una matriu per un vector"
         },
         "questionText": {
-          "en": "<p><b>MV-rows</b> computes Y = A·X with an 8×8 matrix A of floats, with two nested loops. The inner loop (j) computes one element of Y: it walks through <b>a row of A</b> and through X. Each iteration of the outer loop (i) is one row: A advances 8 elements (a row) from one iteration to the next, and after the inner loop, instructions 6–10 write Y[i] and go on with the outer loop. (RVCAT repeats the inner loop with <b>Rep = 8</b>: in the table of accesses, the number in parentheses is the iteration of the outer loop.)</p><p>A is stored <b>by rows</b>: a row has 8 contiguous floats, exactly one block. In the map, each row of A is one row of the drawing.</p><p>How many <b>misses</b> are there in the accesses to A? And in the accesses to X, and to Y? How many blocks are <b>written back</b> to main memory during the program?</p><p>Try to answer without looking at the Cache panel; if your first answer is wrong, use the panel to find the answer.</p>",
-          "es": "<p><b>MV-rows</b> calcula Y = A·X con una matriz A de 8×8 floats, con dos bucles anidados. El bucle interno (j) calcula un elemento de Y: recorre <b>una fila de A</b> y X. Cada iteración del bucle externo (i) es una fila: A avanza 8 elementos (una fila) de una iteración a la siguiente, y después del bucle interno, las instrucciones 6–10 escriben Y[i] y siguen con el bucle externo. (RVCAT repite el bucle interno con <b>Rep = 8</b>: en la tabla de accesos, el número entre paréntesis es la iteración del bucle externo.)</p><p>A está guardada <b>por filas</b>: una fila son 8 floats contiguos, justo un bloque. En el mapa, cada fila de A es una fila del dibujo.</p><p>¿Cuántos <b>fallos</b> hay en los accesos a A? ¿Y en los accesos a X, y a Y? ¿Cuántos bloques se <b>escriben</b> en la memoria principal durante el programa?</p><p>Intenta responder sin mirar el panel Cache; si tu primera respuesta es errónea, usa el panel para encontrar la respuesta.</p>",
-          "ca": "<p><b>MV-rows</b> calcula Y = A·X amb una matriu A de 8×8 floats, amb dos bucles niats. El bucle intern (j) calcula un element de Y: recorre <b>una fila d'A</b> i X. Cada iteració del bucle extern (i) és una fila: A avança 8 elements (una fila) d'una iteració a la següent, i després del bucle intern, les instruccions 6–10 escriuen Y[i] i continuen amb el bucle extern. (RVCAT repeteix el bucle intern amb <b>Rep = 8</b>: a la taula d'accessos, el número entre parèntesis és la iteració del bucle extern.)</p><p>A està desada <b>per files</b>: una fila són 8 floats contigus, just un bloc. Al mapa, cada fila d'A és una fila del dibuix.</p><p>Quantes <b>fallades</b> hi ha als accessos a A? I als accessos a X, i a Y? Quants blocs s'<b>escriuen</b> a la memòria principal durant el programa?</p><p>Intenta respondre sense mirar el panell Cache; si la teva primera resposta és errònia, fes servir el panell per trobar la resposta.</p>"
+          "en": "<p>The program <b>MV-rows</b> computes Y = A·X with an 8×8 matrix A of floats, with two nested loops. The inner loop (j) computes one element of Y: it walks through <b>a row of A</b> and through X. Each iteration of the outer loop (i) is one row: A advances 8 elements (a row) from one iteration to the next, and after the inner loop, instructions 6–10 write Y[i] and go on with the outer loop. (RVCAT repeats the inner loop with <b>Rep = 8</b>: in the table of accesses, the number in parentheses is the iteration of the outer loop.)</p><p>A is stored <b>by rows</b>: a row has 8 contiguous floats, exactly one block. In the map, each row of A is one row of the drawing.</p><p>How many <b>misses</b> are there in the accesses to A? And in the accesses to X, and to Y? How many blocks are <b>written back</b> to main memory during the program?</p><p>Try to answer without looking at the Cache panel; if your first answer is wrong, use the panel to find the answer.</p>",
+          "es": "<p>El programa <b>MV-rows</b> calcula Y = A·X con una matriz A de 8×8 floats, con dos bucles anidados. El bucle interno (j) calcula un elemento de Y: recorre <b>una fila de A</b> y X. Cada iteración del bucle externo (i) es una fila: A avanza 8 elementos (una fila) de una iteración a la siguiente, y después del bucle interno, las instrucciones 6–10 escriben Y[i] y siguen con el bucle externo. (RVCAT repite el bucle interno con <b>Rep = 8</b>: en la tabla de accesos, el número entre paréntesis es la iteración del bucle externo.)</p><p>A está guardada <b>por filas</b>: una fila son 8 floats contiguos, justo un bloque. En el mapa, cada fila de A es una fila del dibujo.</p><p>¿Cuántos <b>fallos</b> hay en los accesos a A? ¿Y en los accesos a X, y a Y? ¿Cuántos bloques se <b>escriben</b> en la memoria principal durante el programa?</p><p>Intenta responder sin mirar el panel Cache; si tu primera respuesta es errónea, usa el panel para encontrar la respuesta.</p>",
+          "ca": "<p>El programa <b>MV-rows</b> calcula Y = A·X amb una matriu A de 8×8 floats, amb dos bucles niats. El bucle intern (j) calcula un element de Y: recorre <b>una fila d'A</b> i X. Cada iteració del bucle extern (i) és una fila: A avança 8 elements (una fila) d'una iteració a la següent, i després del bucle intern, les instruccions 6–10 escriuen Y[i] i continuen amb el bucle extern. (RVCAT repeteix el bucle intern amb <b>Rep = 8</b>: a la taula d'accessos, el número entre parèntesis és la iteració del bucle extern.)</p><p>A està desada <b>per files</b>: una fila són 8 floats contigus, just un bloc. Al mapa, cada fila d'A és una fila del dibuix.</p><p>Quantes <b>fallades</b> hi ha als accessos a A? I als accessos a X, i a Y? Quants blocs s'<b>escriuen</b> a la memòria principal durant el programa?</p><p>Intenta respondre sense mirar el panell Cache; si la teva primera resposta és errònia, fes servir el panell per trobar la resposta.</p>"
         },
         "numericFields": [
           {
@@ -2038,9 +2038,9 @@
           "ca": "La mateixa matriu, per columnes"
         },
         "questionText": {
-          "en": "<p><b>MV-cols</b> makes the same computation, but A is stored <b>by columns</b>: the element (i, j) is at position j·8 + i. Now the inner loop jumps <b>8 elements</b> at each access (a stride of 8): each access of a row of the matrix falls into a different block.</p><p>In the map, each row of the drawing is now a <b>column</b> of the matrix (8 contiguous floats, one block).</p><p>With 4 lines, how many <b>cold</b> and how many <b>capacity</b> misses does MV-cols have?</p><p>Try to answer without looking at the Cache panel; if your first answer is wrong, use the panel to find the answer.</p>",
-          "es": "<p><b>MV-cols</b> hace el mismo cálculo, pero A está guardada <b>por columnas</b>: el elemento (i, j) está en la posición j·8 + i. Ahora el bucle interno salta <b>8 elementos</b> en cada acceso (un stride de 8): cada acceso de una fila de la matriz cae en un bloque distinto.</p><p>En el mapa, cada fila del dibujo es ahora una <b>columna</b> de la matriz (8 floats contiguos, un bloque).</p><p>Con 4 líneas, ¿cuántos fallos <b>en frío</b> y cuántos <b>de capacidad</b> tiene MV-cols?</p><p>Intenta responder sin mirar el panel Cache; si tu primera respuesta es errónea, usa el panel para encontrar la respuesta.</p>",
-          "ca": "<p><b>MV-cols</b> fa el mateix càlcul, però A està desada <b>per columnes</b>: l'element (i, j) és a la posició j·8 + i. Ara el bucle intern salta <b>8 elements</b> a cada accés (un stride de 8): cada accés d'una fila de la matriu cau en un bloc diferent.</p><p>Al mapa, cada fila del dibuix és ara una <b>columna</b> de la matriu (8 floats contigus, un bloc).</p><p>Amb 4 línies, quantes fallades <b>en fred</b> i quantes <b>de capacitat</b> té MV-cols?</p><p>Intenta respondre sense mirar el panell Cache; si la teva primera resposta és errònia, fes servir el panell per trobar la resposta.</p>"
+          "en": "<p>The program <b>MV-cols</b> makes the same computation, but A is stored <b>by columns</b>: the element (i, j) is at position j·8 + i. Now the inner loop jumps <b>8 elements</b> at each access (a stride of 8): each access of a row of the matrix falls into a different block.</p><p>In the map, each row of the drawing is now a <b>column</b> of the matrix (8 contiguous floats, one block).</p><p>With 4 lines, how many <b>cold</b> and how many <b>capacity</b> misses does the program MV-cols have?</p><p>Try to answer without looking at the Cache panel; if your first answer is wrong, use the panel to find the answer.</p>",
+          "es": "<p>El programa <b>MV-cols</b> hace el mismo cálculo, pero A está guardada <b>por columnas</b>: el elemento (i, j) está en la posición j·8 + i. Ahora el bucle interno salta <b>8 elementos</b> en cada acceso (un stride de 8): cada acceso de una fila de la matriz cae en un bloque distinto.</p><p>En el mapa, cada fila del dibujo es ahora una <b>columna</b> de la matriz (8 floats contiguos, un bloque).</p><p>Con 4 líneas, ¿cuántos fallos <b>en frío</b> y cuántos <b>de capacidad</b> tiene el programa MV-cols?</p><p>Intenta responder sin mirar el panel Cache; si tu primera respuesta es errónea, usa el panel para encontrar la respuesta.</p>",
+          "ca": "<p>El programa <b>MV-cols</b> fa el mateix càlcul, però A està desada <b>per columnes</b>: l'element (i, j) és a la posició j·8 + i. Ara el bucle intern salta <b>8 elements</b> a cada accés (un stride de 8): cada accés d'una fila de la matriu cau en un bloc diferent.</p><p>Al mapa, cada fila del dibuix és ara una <b>columna</b> de la matriu (8 floats contigus, un bloc).</p><p>Amb 4 línies, quantes fallades <b>en fred</b> i quantes <b>de capacitat</b> té el programa MV-cols?</p><p>Intenta respondre sense mirar el panell Cache; si la teva primera resposta és errònia, fes servir el panell per trobar la resposta.</p>"
         },
         "numericFields": [
           {
@@ -2142,9 +2142,9 @@
           "ca": "Quantes línies?"
         },
         "questionText": {
-          "en": "<p>The lesson has changed the cache to <b>9 lines</b>. How many <b>capacity misses</b> does MV-cols have now? What is the <b>smallest number of lines</b> without capacity misses?</p><p>Try to answer without looking at the Cache panel; if your first answer is wrong, use the panel to find the answer.</p>",
-          "es": "<p>La lección ha cambiado la cache a <b>9 líneas</b>. ¿Cuántos <b>fallos de capacidad</b> tiene ahora MV-cols? ¿Cuál es el <b>número mínimo de líneas</b> sin fallos de capacidad?</p><p>Intenta responder sin mirar el panel Cache; si tu primera respuesta es errónea, usa el panel para encontrar la respuesta.</p>",
-          "ca": "<p>La lliçó ha canviat la cache a <b>9 línies</b>. Quantes <b>fallades de capacitat</b> té ara MV-cols? Quin és el <b>nombre mínim de línies</b> sense fallades de capacitat?</p><p>Intenta respondre sense mirar el panell Cache; si la teva primera resposta és errònia, fes servir el panell per trobar la resposta.</p>"
+          "en": "<p>The lesson has changed the cache to <b>9 lines</b>. How many <b>capacity misses</b> does the program MV-cols have now? What is the <b>smallest number of lines</b> without capacity misses?</p><p>Try to answer without looking at the Cache panel; if your first answer is wrong, use the panel to find the answer.</p>",
+          "es": "<p>La lección ha cambiado la cache a <b>9 líneas</b>. ¿Cuántos <b>fallos de capacidad</b> tiene ahora el programa MV-cols? ¿Cuál es el <b>número mínimo de líneas</b> sin fallos de capacidad?</p><p>Intenta responder sin mirar el panel Cache; si tu primera respuesta es errónea, usa el panel para encontrar la respuesta.</p>",
+          "ca": "<p>La lliçó ha canviat la cache a <b>9 línies</b>. Quantes <b>fallades de capacitat</b> té ara el programa MV-cols? Quin és el <b>nombre mínim de línies</b> sense fallades de capacitat?</p><p>Intenta respondre sense mirar el panell Cache; si la teva primera resposta és errònia, fes servir el panell per trobar la resposta.</p>"
         },
         "numericFields": [
           {
@@ -2297,9 +2297,9 @@
               "do": "wait",
               "ms": 2200,
               "say": {
-                "en": "MV-cols with a cache of <b>10 lines</b>.",
-                "es": "MV-cols con una cache de <b>10 líneas</b>.",
-                "ca": "MV-cols amb una cache de <b>10 línies</b>."
+                "en": "The program MV-cols with a cache of <b>10 lines</b>.",
+                "es": "El programa MV-cols con una cache de <b>10 líneas</b>.",
+                "ca": "El programa MV-cols amb una cache de <b>10 línies</b>."
               }
             },
             {
