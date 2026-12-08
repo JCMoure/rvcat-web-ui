@@ -70,6 +70,14 @@
   const TEXT_CHARS = 16          // longest instruction text shown (longer ones are cut with …)
   // a miss that waits to be admitted (RVCAT): its cells show f until it gets its fill buffer
   const QUEUED_STATES = ['queued_fill', 'queued_line', 'queued_write']
+  // The letter shown for a wait of a LOAD / STORE / PREFETCH for the memory (RVCAT gives ! 2 : @),
+  // by what it waits for: f a fill buffer (or a line of the cache, or a write buffer: the miss waits
+  // to be admitted), b the bus of MM (or the write of the dirty block it replaces), m its block,
+  // that comes from memory, s a secondary miss (its first cycle), c its turn in the cache return
+  function memoryLetter(ch, state) {
+    if (ch === '!') return QUEUED_STATES.includes(state) ? 'f' : state === 'reading' ? 'm' : 'b'
+    return { '2': 's', ':': 'm', '@': 'c' }[ch] ?? ch
+  }
   // The compact view: cells of 5 × 12, no letters; the first column gives only the number of the
   // instruction (and the names of the resources)
   const isCompact = () => simState.timelineView === 'compact'
@@ -1358,7 +1366,7 @@
     // (title and brief statistics, for the status line) and what the row shows (panel of details)
     const C = totalCycles
     const rowId = (r) => instrId(r)
-    // a row that waits for its block in a cycle (! 2 : @): the lists of waiting instructions give only
+    // a row that waits for its block in a cycle (f b s m c): the lists of waiting instructions give only
     // the ones that have already missed (not the ones that will miss later); a STORE that has retired
     // waits in the store buffer
     const waitingAt = (r, c) => {
@@ -1428,7 +1436,7 @@
         let sum = 0, max = 0
         for (let c = 0; c < C; c++) { sum += used(c); max = Math.max(max, used(c)) }
         return { title: 'SB',
-                 explain: t('The store buffer ({n} entries): each STORE takes an entry when it is dispatched and frees it when its data is written into the cache, after it retires (in program order). The bar shows how full it is. The letter tells what the oldest store waits for: f a free fill buffer, ! another resource (a line, a write buffer, the MM bus), : its block, coming from MM; F: full, and the dispatch of a STORE waits.', { n: resource.capacity }),
+                 explain: t('The store buffer ({n} entries): each STORE takes an entry when it is dispatched and frees it when its data is written into the cache, after it retires (in program order). The bar shows how full it is. The letter tells what the oldest store waits for: f a free fill buffer (or a line, a write buffer), b the bus of MM, m its block, coming from MM; F: full, and the dispatch of a STORE waits.', { n: resource.capacity }),
                  stats: [t('{a} of {m} entries on average', { a: (C ? sum / C : 0).toFixed(1), m: resource.capacity }),
                          t('at most {n}', { n: max }),
                          t('full {p}', { p: pctOf(countCycles(c => used(c) >= resource.capacity)) })] }
@@ -1485,7 +1493,7 @@
       })
     }
     // the oldest store of the store buffer: what it waits for (head_state of RVCAT)
-    const SB_HEAD_MARK = { queued_fill: 'f', queued_line: 'f', queued_write: 'f', waiting_writeback: '!', waiting_mm: '!', reading: ':' }
+    const SB_HEAD_MARK = { queued_fill: 'f', queued_line: 'f', queued_write: 'f', waiting_writeback: 'b', waiting_mm: 'b', reading: 'm' }
     const SB_HEAD_TEXT = {
       queued_fill:       'the oldest store {s} waits for a free fill buffer',
       queued_line:       'the oldest store {s} waits for a free line of the cache',
@@ -1801,10 +1809,8 @@
         initRow: initRowList[i],
         lengthRow: lengthRowList[i],
         char: ch,
-        // the character shown: the cycles in which a miss waits to be admitted (a fill buffer, or
-        // else a line of the cache or a write buffer) show f, from the cycle of the miss: it shows !
-        // from the cycle in which it gets its fill buffer (RVCAT gives ! for all of them)
-        shown: ch === '!' && QUEUED_STATES.includes(waitDetails.get(`${rowIdx}:${i}`)?.buffer_state) ? 'f' : ch,
+        // the character shown: the waits for the memory by what they wait for (f b m s c)
+        shown: memoryLetter(ch, waitDetails.get(`${rowIdx}:${i}`)?.buffer_state),
         first_exec_stage: ch === 'E' && states[i - startCycle - 1] !== 'E',
         critical: criticalCycles.includes(i - startCycle),
         port: portByInstructionCycle.get(`${rowIdx}:${i}`) ?? port,
@@ -2144,7 +2150,7 @@
     if (m.prefetch)
       return where + ': ' + (m.result === 'requested'
         ? t('the block is requested to MM (the PREFETCH waits for a fill buffer, not for the block)')
-        : m.result === 'cancelled' ? t('it could not get a fill buffer while a miss of a LOAD or a STORE waited, and it was cancelled: the block is not requested')
+        : m.result === 'cancelled' ? t('it was cancelled before getting a fill buffer (a miss of a LOAD or a STORE had priority): the block is not requested')
         : t('the block is in the cache or on the way: nothing to do'))
     return where + ': ' + (m.store   // a STORE accesses the cache from the store buffer, after it retires
       ? (m.result === 'hit' ? t('its block is in the cache when it is written') : t('write miss: its block is requested when it is written, after it retires'))
@@ -2931,7 +2937,7 @@
       }
       case '-': {
         if (cell.waitDetail?.reason === 'prefetch-cancelled')
-          return hitMissLabel('miss') + ': ' + t('the PREFETCH is cancelled: it cannot get a fill buffer, and a miss of a LOAD or a STORE waits for one (they have priority)')
+          return hitMissLabel('miss') + ': ' + t('the PREFETCH is cancelled before getting a fill buffer: a miss of a LOAD or a STORE has priority (it waits for a fill buffer, or it takes the request of the same block)')
         const b = retireBlocker(cell)
         return b ? t('Waits to retire: {who} has not finished', { who: label(b.rowIdx) })
                  : t('Waits to retire: the older instructions retire first (retire width {n})', { n: p.retire })
@@ -2949,7 +2955,7 @@
         (sb ? ' ' + t('A STORE also takes an entry of the store buffer: if it is full, the dispatch waits.') : '')
       case 'E': return execCycleOf(cell) === 1
         ? t('It starts to execute in port P{p}: its operands are ready and the port is free. It takes {l} cycle(s) (latency).', { p: cell.port, l: instrAt(cell.instrIdx)?.latency ?? '?' }) +
-          (kind === 'load' && cacheEnabled.value ? ' ' + t('A LOAD accesses the cache: if its block is there (a hit), it has its data at the end of its latency; if not (a miss), after its latency it waits for the block (! : @).') : '') +
+          (kind === 'load' && cacheEnabled.value ? ' ' + t('A LOAD accesses the cache: if its block is there (a hit), it has its data at the end of its latency; if not (a miss), after its latency it waits for the block (f b m c).') : '') +
           (kind === 'store' ? ' ' + t('A STORE computes its address: it does not access the cache until it retires.') : '')
         : t('It is executing: cycle {k} of {l} of its latency.', { k: execCycleOf(cell), l: instrAt(cell.instrIdx)?.latency ?? '?' })
       case 'W':
@@ -2970,23 +2976,31 @@
         if (kind === 'branch') return t('Retire: the branch leaves the ROB, in program order. It has no result for the registers.')
         return t('Retire: the instruction leaves the ROB, in program order, and its result updates the registers (up to {n} per cycle).', { n: p.retire })
       case '-': return cell.waitDetail?.reason === 'prefetch-cancelled'
-        ? t('The PREFETCH is cancelled: it cannot get a fill buffer, and a miss of a LOAD or a STORE waits to be admitted. The misses of the LOADs and the STOREs have priority: the PREFETCH does not request its block, and it is done without W; it waits to retire.')
+        ? t('The PREFETCH is cancelled before getting a fill buffer: a miss of a LOAD or a STORE waits to be admitted (if it is to the same block, the LOAD or the STORE takes the request: a primary miss). The misses of the LOADs and the STOREs have priority: the PREFETCH does not request its block, and it is done without W; it waits to retire.')
         : t('It has finished, but it waits to retire: the instructions retire in program order, so it waits for the older ones.')
       case '.': return t('It waits for the data of an older instruction (in blue). It can start to execute in the cycle after the last cycle of that instruction (bypass).') +
         (kind === 'store' ? ' ' + t('In RVCAT a STORE waits for its address and its data before it executes. A real processor handles them separately (STA and STD): it computes the address as soon as its operands are ready, and the data can arrive later.') : '')
       case '*': return d?.reason === 'issue-bandwidth'
         ? t('Its operands are ready, but the issue width is full in this cycle.')
         : t('Its operands are ready, but every port that can execute it is busy in this cycle: the older instructions have priority (in orange, the ones that use them).')
-      case '!': if (kind === 'prefetch') return t('Cache MISS: the block of the PREFETCH is not in the cache nor coming, and no fill buffer is free (f). When it gets one, it requests its block to the main memory and it is done (W): it does not wait for the block. If a miss of a LOAD or a STORE waits for a fill buffer, the PREFETCH is cancelled (-).')
-        return cell.shown === 'f'
-        ? t('The miss cannot request its block yet: it waits to be admitted. A miss is admitted when there are a free fill buffer and a free line of the cache (if the line holds a dirty block, a free write buffer too), in the order in which the misses were detected (the stores of the store buffer too). The LOAD waits (it keeps its entries of the ROB and of the load queue, and the dispatch goes on).')
-        : t('Cache miss: its block is not in the cache. The miss is admitted when there are a free fill buffer and a free line of the cache (if the line holds a dirty block, a free write buffer too), in the order in which the misses were detected; while it waits to be admitted, its cells show f, and ! from the cycle in which it gets its fill buffer. Then it waits for the block (:).')
-      case '2': return t('Secondary miss: its block is not in the cache, but an older miss to the same block has already been detected; it will share its fill buffer and waits for that block (! while that miss waits to be admitted, : while the block is coming).')
-      case ':': return t('Its block is coming from the main memory (it has a fill buffer): it waits until the block arrives.')
-      case '@': return t('Its block has arrived, but the return throughput of the cache limits how many waiting LOAD instructions receive their data per cycle: it waits its turn, by age.')
+      case '!': case '2': case ':': case '@': return memoryWaitExplain(cell, kind)
       default: return formatProcessingTooltip(cell)
     }
-  }  function buildDetails(cell) {
+  }  // a wait for the memory (f b m s c): what it waits for
+  function memoryWaitExplain(cell, kind) {
+    switch (cell.shown) {
+      case 'f': return kind === 'prefetch'
+        ? t('Cache MISS: the block of the PREFETCH is not in the cache nor coming, and no fill buffer is free (f). When it gets one, it requests its block to the main memory and it is done (W): it does not wait for the block. If a miss of a LOAD or a STORE waits for a fill buffer, the PREFETCH is cancelled (-).')
+        : t('The miss cannot request its block yet: it waits to be admitted. A miss is admitted when there are a free fill buffer and a free line of the cache (if the line holds a dirty block, a free write buffer too), by age (first the oldest LOAD or STORE, the stores of the store buffer too; the software prefetches last). A real processor keeps these LOADs in its load queue and issues them again; RVCAT simplifies it with a queue ordered by age. The LOAD waits (it keeps its entries of the ROB and of the load queue, and the dispatch goes on).')
+      case 'b': return t('Cache miss: it has its fill buffer (and the line of the cache where its block will be placed), and its request waits for the bus of MM (b): the requests use the bus one after another, {n} cycles each (memory issue time). If the line held a dirty block, that block is written into MM first. Then its block comes from memory (m).',
+                         { n: simState.simulatedProcess?.mIssueTime ?? '?' })
+      case 's': return t('Secondary miss (s): its block is not in the cache, but another miss to the same block has already requested it, and it shares its fill buffer. It waits with that miss (f) until the block gets a fill buffer, shows s in that cycle (or at once, if it already has it), and then m while the block comes from memory.')
+      case 'm': return t('Its block comes from the main memory (m): it has a fill buffer, and it waits until the block arrives.')
+      case 'c': return t('Its block has arrived, but the return throughput of the cache limits how many waiting LOAD instructions receive their data per cycle (c): it waits its turn, by age.')
+      default: return formatProcessingTooltip(cell)
+    }
+  }
+  function buildDetails(cell) {
     if (cell.explain !== undefined) {        // the first column of the resources, and the corner
       return { title: cell.title, cycle: null, state: '', text: cell.explain,
                lines: [...(cell.stats ?? []).filter(s => !s.startsWith(t('path: {list}', { list: '' }))).map(s => [{ text: s, kind: 'perf' }]),
@@ -3671,7 +3685,7 @@
           <div class="details-legend">
             <div><b class="lt">D</b> {{ t('dispatch') }} · <b class="lt">E</b> {{ t('execute') }} · <b class="lt">W</b> {{ t('write the result') }} · <b class="lt">R</b> {{ t('retire') }}</div>
             <div>{{ t('waits:') }} <b class="lt">·</b> {{ t('for data') }} · <b class="lt">*</b> {{ t('for a port') }} · <b class="lt">-</b> {{ t('to retire in order') }}</div>
-            <div v-if="cacheEnabled"><b class="lt">! f 2 : @</b> {{ t('! cache miss · f waiting for a free fill buffer · 2 miss to a block already loading · : waiting for a fill · @ waiting in the cache return queue') }}</div>
+            <div v-if="cacheEnabled">{{ t('memory waits:') }} <b class="lt">f</b> {{ t('for a fill buffer') }} · <b class="lt">b</b> {{ t('for the MM bus') }} · <b class="lt">m</b> {{ t('for its block, from memory') }} · <b class="lt">s</b> {{ t('secondary miss') }} · <b class="lt">c</b> {{ t('for the cache return') }}</div>
             <div class="critical-note"><b class="lt crit">E</b> {{ t('red letters: the critical path') }}</div>
           </div>
           <div class="details-legend">

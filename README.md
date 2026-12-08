@@ -79,8 +79,11 @@ and every waiting instruction receives its data through the return queue. Its ca
 line may be replaced meanwhile; queued returns use the fill buffer. A dirty victim
 is held in a write buffer until its write completes before the replacement block is
 fetched. `R`/`W` identify active fill/write-buffer entries.
-Secondary misses to an already-loading block use `2`; `:` denotes waiting for
-the fill and `@` waiting in the independent cache return queue. The configurable
+In the timeline, the cycles of a miss say what it waits for: `f` a fill buffer (or
+a cache line, or a write buffer: the miss waits to be admitted), `b` the MM bus (or
+the write of the dirty victim), `m` its block, coming from memory, `s` a secondary
+miss (its first cycle with a fill buffer), and `c` its turn in the independent
+cache return queue. The configurable
 `rThru` parameter (1–32, default 1) limits how many waiting LOAD/STORE instructions
 receive returned data per cycle. They are served in program age order and do not
 pay execution latency again or compete for execution ports.

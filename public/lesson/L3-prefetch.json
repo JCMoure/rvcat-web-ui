@@ -10,7 +10,7 @@
     "es": "<p>Una búsqueda binaria cuyos LOAD dependen unos de otros: por qué no ayudan el ROB ni el prefetcher por hardware, y qué gana y qué cuesta el prefetch por software (distancia, fill buffers, contaminación).</p>",
     "ca": "<p>Una cerca binària els LOAD de la qual depenen els uns dels altres: per què no ajuden ni el ROB ni el prefetcher per maquinari, i què guanya i què costa el prefetch per programari (distància, fill buffers, contaminació).</p>"
   },
-  "version": 9,
+  "version": 10,
   "programs": [
     {
       "name": "BSEARCH",
@@ -2507,9 +2507,9 @@
           "ca": "Els prefetches al timeline"
         },
         "description": {
-          "en": "<p>The <b>Timeline</b> shows the program BSEARCH-pf1. Each PREFETCH runs like a LOAD (E), waits for a fill buffer if needed (!), and finishes (W, R) <b>without waiting for its block</b>. Unfold <b>▸ Memory</b>: <b>P</b> in the row MM is a block requested by a prefetch.</p><p>Look at the LOADs: do they still wait for their block (<b>:</b>)? For how many cycles, compared with the first iteration?</p>",
-          "es": "<p>El <b>Timeline</b> muestra el programa BSEARCH-pf1. Cada PREFETCH se ejecuta como un LOAD (E), espera un fill buffer si hace falta (!), y acaba (W, R) <b>sin esperar a su bloque</b>. Despliega <b>▸ Memoria</b>: <b>P</b> en la fila MM es un bloque pedido por un prefetch.</p><p>Mira los LOAD: ¿siguen esperando su bloque (<b>:</b>)? ¿Cuántos ciclos, comparado con la primera iteración?</p>",
-          "ca": "<p>El <b>Timeline</b> mostra el programa BSEARCH-pf1. Cada PREFETCH s'executa com un LOAD (E), espera un fill buffer si cal (!), i acaba (W, R) <b>sense esperar el seu bloc</b>. Desplega <b>▸ Memòria</b>: <b>P</b> a la fila MM és un bloc demanat per un prefetch.</p><p>Mira els LOAD: encara esperen el seu bloc (<b>:</b>)? Quants cicles, comparat amb la primera iteració?</p>"
+          "en": "<p>The <b>Timeline</b> shows the program BSEARCH-pf1. Each PREFETCH runs like a LOAD (E), waits for a fill buffer if needed (f), and finishes (W, R) <b>without waiting for its block</b>. Unfold <b>▸ Memory</b>: <b>P</b> in the row MM is a block requested by a prefetch.</p><p>Look at the LOADs: do they still wait for their block (<b>m</b>)? For how many cycles, compared with the first iteration?</p>",
+          "es": "<p>El <b>Timeline</b> muestra el programa BSEARCH-pf1. Cada PREFETCH se ejecuta como un LOAD (E), espera un fill buffer si hace falta (f), y acaba (W, R) <b>sin esperar a su bloque</b>. Despliega <b>▸ Memoria</b>: <b>P</b> en la fila MM es un bloque pedido por un prefetch.</p><p>Mira los LOAD: ¿siguen esperando su bloque (<b>m</b>)? ¿Cuántos ciclos, comparado con la primera iteración?</p>",
+          "ca": "<p>El <b>Timeline</b> mostra el programa BSEARCH-pf1. Cada PREFETCH s'executa com un LOAD (E), espera un fill buffer si cal (f), i acaba (W, R) <b>sense esperar el seu bloc</b>. Desplega <b>▸ Memòria</b>: <b>P</b> a la fila MM és un bloc demanat per un prefetch.</p><p>Mira els LOAD: encara esperen el seu bloc (<b>m</b>)? Quants cicles, comparat amb la primera iteració?</p>"
         },
         "exploreHint": {
           "en": "<p>Click a cell of a PREFETCH row and of a LOAD row to read their details; the arrow keys move along the row. When you are done, close this window and click ✔ Continue.</p>",
