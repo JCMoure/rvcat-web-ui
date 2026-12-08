@@ -73,7 +73,8 @@ rows. The **Cache** control toggles Main Memory, cache-line, fill-buffer, and
 dirty write-buffer rows together, and is unavailable when the selected processor
 has no cache.
 Fill and write buffer capacities are configurable in Processor Settings and
-default to two entries each. Misses are admitted by age, and requests to the same
+default to two entries each. Misses are admitted LOADs first (by age), then the stores of the store buffer (by
+age), and requests to the same
 block share a fill entry. A fill buffer remains occupied until the read completes
 and every waiting instruction receives its data through the return queue. Its cache
 line may be replaced meanwhile; queued returns use the fill buffer. A dirty victim
