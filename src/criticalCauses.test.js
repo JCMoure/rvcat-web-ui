@@ -5,6 +5,7 @@ import latency from './fixtures/timeline-latency.json'
 import ports from './fixtures/timeline-ports.json'
 import memory from './fixtures/timeline-memory.json'
 import dynamic from './fixtures/timeline-dynamic.json'
+import prefetch from './fixtures/timeline-prefetch.json'
 
 // timelines of RVCAT (src/fixtures): the recurrence of a sum; two loads and one load port; misses with
 // one fill buffer and a small ROB, with the static and the dynamic dispatch
@@ -13,7 +14,7 @@ const path = ({ timeline }) =>
 const kinds = (p) => new Set(p.links.map(l => l.kind))
 
 describe('critical path from the causes', () => {
-  for (const [name, data] of Object.entries({ latency, ports, memory, dynamic })) {
+  for (const [name, data] of Object.entries({ latency, ports, memory, dynamic, prefetch })) {
     it(`${name}: goes back to the start and explains every cycle`, () => {
       const p = path(data)
       expect(p).not.toBeNull()
@@ -42,7 +43,7 @@ describe('critical path from the causes', () => {
 describe('what the time of the critical path goes to', () => {
   const summary = (data) => criticalSummary(data.timeline, path(data))
   const top = (data) => summary(data).groups[0]
-  for (const [name, data] of Object.entries({ latency, ports, memory, dynamic })) {
+  for (const [name, data] of Object.entries({ latency, ports, memory, dynamic, prefetch })) {
     it(`${name}: all the cycles, up to the last retire`, () => {
       const t = data.timeline
       const last = findLastRetiredInstructionIndex(t.instructions, t.cycles)
@@ -60,5 +61,17 @@ describe('what the time of the critical path goes to', () => {
   })
   it('misses: the memory', () => {
     expect(top(memory).kind).toBe('memory')
+  })
+  it('a LOAD that waits for the request of a late PREFETCH: the time goes to the PREFETCH', () => {
+    const t = prefetch.timeline
+    const late = t.sw_prefetch.find(p => p.outcome === 'late')
+    const p = path(prefetch)
+    const link = p.links.find(l => l.kind === 'prefetch')
+    expect(link).toBeDefined()
+    expect(link.from.row).toBe(late.index)
+    expect(link.to.row).toBe(late.load)
+    const g = summary(prefetch).groups.find(x => x.kind === 'prefetch')
+    expect(g.cycles).toBeGreaterThan(0)
+    expect(g.parts[0].key).toBe(t.instructions[late.index][1])      // the PREFETCH of the program
   })
 })

@@ -78,7 +78,7 @@
       <g :class="{ 'cd-hl': hl('mm') }">
         <rect x="846" y="46" width="108" height="176" rx="8" class="cd-box cd-mm" />
         <text x="900" y="70" class="cd-title">{{ t('Main') }}</text>
-        <text x="900" y="89" class="cd-title">{{ t('memory') }}</text>
+        <text x="900" y="89" class="cd-title">{{ t('memory (second line of Main memory)') }}</text>
         <text x="900" y="120" class="cd-small">{{ t('latency') }}</text>
         <text x="900" y="141" class="cd-value">{{ v('mPenalty') }}</text>
         <text x="900" y="176" class="cd-small">{{ t('1 transfer') }}</text>

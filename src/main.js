@@ -47,6 +47,8 @@ const SimulationState = reactive({
   timelineView:        loadTimelineView(),  // 'detailed' | 'compact' (colours only, many iterations, some instructions)
   timelineCriticalOnly: (() => { try { return localStorage.getItem('timelineCriticalOnly') === 'true' } catch { return false } })(),
                                   // compact view: only the instructions of the critical path, and their links
+  timelinePrefetch:    (() => { try { return localStorage.getItem('timelinePrefetch') === 'true' } catch { return false } })(),
+                                  // compact view: what each PREFETCH did, and the LOAD that used its block
   timelineShown:       null,      // compact view: the instructions of the program shown, chosen by the user (null: automatic)
   timelineShownNow:    [],        // compact view: the instructions shown now (the user's, or the ones with at least 5% of the critical path)
   dependenceHighlight: null,      // { producers, vars }: instructions and variables a waiting instruction needs (timeline)      // { width, nonce }: zoom of the timeline asked by a tutorial card

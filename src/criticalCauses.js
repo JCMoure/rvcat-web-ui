@@ -8,6 +8,7 @@
 //   port      the instruction that had the port -> the first E of the one that waited (*)
 //   block     the primary miss of a block -> a secondary miss (2) of the same block
 //   fill      the instruction whose data freed a fill buffer -> the miss admitted then (after f)
+//   prefetch  a late PREFETCH (its request got a fill buffer: W) -> the LOAD that waits for its block (2)
 //   retire    the previous instruction retires -> the retire of the next one (in order, width)
 //   dispatch  the previous instruction is dispatched -> the dispatch of the next one (in order, width)
 //   rob       the oldest instruction retires and frees its entry -> the dispatch of a new one
@@ -21,12 +22,19 @@
 
 const WAITS_MEMORY = '!f2:@'
 
+// the LOADs that waited for the request of a PREFETCH (a late one): LOAD row -> PREFETCH row
+export function latePrefetches(timeline) {
+  return new Map((timeline?.sw_prefetch ?? []).filter(p => p.outcome === 'late' && Number.isInteger(p.load))
+                                               .map(p => [p.load, p.index]))
+}
+
 export function criticalCauses(timeline, targetRow) {
   const rows = timeline?.instructions ?? []
   if (!rows.length || !Number.isInteger(targetRow) || targetRow < 0 || targetRow >= rows.length) return null
   const waits = new Map((timeline.wait_details ?? []).map(d => [`${d.instruction_index}:${d.cycle}`, d]))
   const stalls = new Map((timeline.dispatch_stalls ?? []).map(s => [s.cycle, s]))
   const requests = (timeline.resource_usage?.mm_requests ?? []).filter(q => q.operation !== 'write')
+  const late = latePrefetches(timeline)
 
   const start = (r) => rows[r][2]
   const states = (r) => rows[r][4]
@@ -59,7 +67,8 @@ export function criticalCauses(timeline, targetRow) {
     if (c > col || (c === col && r >= row)) return false            // (only backwards: it must end)
     links.push({ from: { row: r, col: c }, to: { row, col }, kind })
     nextKind = kind
-    if (c < col - 1) gaps += col - 1 - c
+    // (a late PREFETCH: the cycles between them are its request, on the way to the memory)
+    if (c < col - 1 && kind !== 'prefetch') gaps += col - 1 - c
     row = r
     col = c
     return true
@@ -107,6 +116,10 @@ export function criticalCauses(timeline, targetRow) {
       }
       inRow(); continue
     }
+    if (ch === '2' && late.has(row)) {       // the block comes with the request of a late PREFETCH
+      const pf = late.get(row)
+      if (pf < rows.length && jump('prefetch', pf, colOf(pf, 'W') ?? colOf(pf, 'E', true))) continue
+    }
     if (ch === '2') {                        // a secondary miss: the primary miss of the block brings it
       const q = requests.find(q => (q.instruction_indices ?? []).includes(row) && q.instruction_index !== row)
       const primary = q?.instruction_index
@@ -114,7 +127,7 @@ export function criticalCauses(timeline, targetRow) {
       inRow(); continue
     }
     if (ch === '!' && (prev === '!' || prev === 'f')) {   // admitted after a wait: what let it in
-      const q = requests.find(q => q.instruction_index === row && q.admission)
+      const q = requests.find(q => (q.instruction_index === row || q.prefetch_index === row) && q.admission)
       const freed = q?.admission?.fill_freed
       if (freed && Number.isInteger(freed.instruction_index) && freed.instruction_index < rows.length &&
           jump('fill', freed.instruction_index, freed.cycle)) continue
@@ -130,13 +143,15 @@ export function criticalCauses(timeline, targetRow) {
 // next one (forwards), is due to the execution of an instruction (its E, and the cycle after the
 // result of a producer: a chain of data is the execution of its instructions), to the memory (the
 // waits ! 2 : @, a freed fill buffer, the miss of a block), to a port, or to the dispatch, the retire,
-// the ROB, the store buffer or a branch. Returns { total, groups: [{ kind, cycles, parts: [{ key, cycles }] }] }
+// the ROB, the store buffer or a branch; the wait of a LOAD for the request of a late PREFETCH (and the
+// time of that request) goes to the PREFETCH (kind prefetch). Returns { total, groups: [{ kind, cycles, parts: [{ key, cycles }] }] }
 // (parts: by instruction of the program for execution and memory, by port for port), largest first.
 const LINK_GROUP = { port: 'port', fill: 'memory', block: 'memory', dispatch: 'dispatch', retire: 'retire',
-                     rob: 'rob', sb: 'sb', branch: 'branch' }
+                     rob: 'rob', sb: 'sb', branch: 'branch', prefetch: 'prefetch' }
 export function criticalSummary(timeline, path) {
   const rows = timeline?.instructions ?? []
   const steps = path?.steps ?? []
+  const late = latePrefetches(timeline)
   const groups = new Map()
   let total = 0
   const add = (kind, key, cycles) => {
@@ -152,12 +167,17 @@ export function criticalSummary(timeline, path) {
     if (cycles <= 0) continue
     const row = rows[to.row]
     const ch = row[4][to.col - row[2]] ?? ' '
-    const kind = from.next && from.next !== 'data' ? LINK_GROUP[from.next] ?? 'other'
-               : WAITS_MEMORY.includes(ch) ? 'memory'
-               : ch === 'R' ? 'retire'
-               : ch === 'D' ? 'dispatch'
-               : 'execution'
-    add(kind, kind === 'port' ? row[3] : kind === 'execution' || kind === 'memory' ? row[1] : '', cycles)
+    let kind = from.next && from.next !== 'data' ? LINK_GROUP[from.next] ?? 'other'
+             : WAITS_MEMORY.includes(ch) ? 'memory'
+             : ch === 'R' ? 'retire'
+             : ch === 'D' ? 'dispatch'
+             : 'execution'
+    if (kind === 'memory' && !from.next && late.has(to.row)) kind = 'prefetch'
+    // (by instruction of the program: execution, memory; the PREFETCH, for a late one)
+    const key = kind === 'port' ? row[3]
+              : kind === 'prefetch' ? rows[from.next === 'prefetch' ? from.row : late.get(to.row)]?.[1]
+              : kind === 'execution' || kind === 'memory' ? row[1] : ''
+    add(kind, key, cycles)
   }
   const list = [...groups.values()].sort((a, b) => b.cycles - a.cycles)
   for (const g of list) g.parts = [...g.parts].map(([key, cycles]) => ({ key, cycles })).sort((a, b) => b.cycles - a.cycles)

@@ -230,6 +230,10 @@
   const timelineCanvas = ref(null)
   const overlayCanvas  = ref(null)
   const cacheEnabled   = computed(() => Number(simState.simulatedProcess?.nBlocks) > 0)
+  // the program has PREFETCH instructions: the compact view can show what each one did (button Prefetch)
+  const hasPrefetch    = computed(() => [...(simState.simulatedProcess?.instruction_list ?? []), ...(simState.simulatedProcess?.epilogue ?? [])]
+                                          .some(i => i?.oper === 'PREFETCH'))
+  const prefetchOn     = computed(() => !!simState.timelinePrefetch && hasPrefetch.value && cacheEnabled.value)
 
 // ============================================================================
 // WATCHES: timelineOptions, simulatedProcess, timeline  HANDLERS: getTimeline
@@ -294,6 +298,12 @@
     try { localStorage.setItem('timelineCriticalOnly', String(!!on)) } catch { /* ignore */ }
     releasePin()
     scrollRow.value = 0
+    if (timeline.value && timelineCanvas.value) scheduleDraw(timelineOptions.cycles, timelineOptions.cycles)
+  })
+  // PREFETCH (compact view): remembered; the timeline is drawn again
+  watch(() => simState.timelinePrefetch, (on) => {
+    try { localStorage.setItem('timelinePrefetch', String(!!on)) } catch { /* ignore */ }
+    releasePin()
     if (timeline.value && timelineCanvas.value) scheduleDraw(timelineOptions.cycles, timelineOptions.cycles)
   })
   // The instructions of the compact view: the user's choice is forgotten with another program
@@ -609,6 +619,11 @@
   let criticalLinksOfRow = null       // critical path only: the link into each row (see criticalLinks)
   let gapBands = new Map()            // critical path only: slot -> instructions between two rows (ROB)
   const criticalOnlyView = () => isCompact() && !!simState.timelineCriticalOnly
+  // PREFETCH (compact view): what each PREFETCH did, and the LOAD that used its block (RVCAT records
+  // them: sw_prefetch). { ofPrefetch: row -> { outcome, load }, ofLoad: LOAD row -> { pf, kind },
+  // critical: the LOADs of the critical path, added: the PREFETCH rows added to the critical path only }
+  let prefetchInfo = null
+  const prefetchView = () => isCompact() && prefetchOn.value
   const rowTop = (row) => (slotOfRow[row] >= 0 ? padY + (slotOfRow[row] + resourceRowCount + 1) * cellH : null)
   let view = { scrollX: 0, scrollY: 0, topH: 0, worldTopH: 0, leftW: 0, w: 0, h: 0, gap: 0 }   // gap: see present
   // (topH: the height of the fixed rows on the screen; worldTopH: in the world, where every row is whole)
@@ -1198,8 +1213,25 @@
     simState.timelineCriticalPathPercentages = criticalPercentages
     simState.timelineCriticalPathEnabled = criticalPercentages !== null
 
+    // PREFETCH (compact view): what each PREFETCH did, and the LOAD that used its block
+    prefetchInfo = null
+    if (prefetchView() && Array.isArray(timeline.value.sw_prefetch)) {
+      const ofPrefetch = new Map(), ofLoad = new Map(), critical = new Set()
+      for (const p of timeline.value.sw_prefetch) {
+        if (!(p.index < totalInstr)) continue
+        const load = Number.isInteger(p.load) && p.load < totalInstr ? p.load : null
+        ofPrefetch.set(p.index, { outcome: p.outcome, load })
+        if (load !== null) {
+          ofLoad.set(load, { pf: p.index, kind: p.outcome })
+          if ((visibleCriticalCycles?.[load] ?? []).length) critical.add(load)
+        }
+      }
+      prefetchInfo = { ofPrefetch, ofLoad, critical, added: new Set() }
+    }
+
     // The rows drawn: all of them, or (compact view) the instructions chosen by the user, or else
-    // the ones with at least COMPACT_CRITICAL_MIN % of the critical path (all, without it)
+    // the ones with at least COMPACT_CRITICAL_MIN % of the critical path (all, without it); with
+    // PREFETCH, also the PREFETCH instructions and the LOADs that use their blocks
     const staticCount = (simState.simulatedProcess.instruction_list?.length ?? 0) + (simState.simulatedProcess.epilogue?.length ?? 0)
     let shownInstr = null
     if (isCompact()) {
@@ -1208,6 +1240,14 @@
               ? [...Array(staticCount).keys()].filter(i => (criticalPercentages[i] ?? 0) >= COMPACT_CRITICAL_MIN)
               : [...Array(staticCount).keys()])
       if (!shownInstr.length) shownInstr = [...Array(staticCount).keys()]
+      if (prefetchInfo) {
+        const more = new Set(shownInstr)
+        for (const [pf, x] of prefetchInfo.ofPrefetch) {
+          more.add(instructions[pf][1])
+          if (x.load !== null) more.add(instructions[x.load][1])
+        }
+        shownInstr = [...more].sort((a, b) => a - b)
+      }
     }
     simState.timelineShownNow = shownInstr ?? [...Array(staticCount).keys()]
     const shownSet = shownInstr ? new Set(shownInstr) : null
@@ -1220,7 +1260,13 @@
       // the ROB, a band says how many instructions are between them (they are not shown)
       if (!visibleCriticalPath.links) pathLinksOf(visibleCriticalPath, instructions)
       criticalLinksOfRow = visibleCriticalPath.links
-      const rows = visibleCriticalPath.rows.filter(r => r < totalInstr)
+      let rows = visibleCriticalPath.rows.filter(r => r < totalInstr)
+      if (prefetchInfo) {                    // PREFETCH: the ones that bring the blocks of its LOADs
+        const onPath = new Set(rows)
+        for (const [load, x] of prefetchInfo.ofLoad)
+          if (onPath.has(load) && !onPath.has(x.pf) && x.pf < totalInstr) prefetchInfo.added.add(x.pf)
+        rows = [...rows, ...prefetchInfo.added].sort((a, b) => a - b)
+      }
       for (const r of rows) {
         const link = criticalLinksOfRow.get(r)
         if (link?.kind === 'rob' && r - link.from.row > 1) { gapBands.set(shownRows.length, r - link.from.row - 1); shownRows.push(-1) }
@@ -1463,8 +1509,14 @@
                      t('IPC {ipc}', { ipc: lastRetire >= 0 ? (retired / (lastRetire + 1)).toFixed(2) : '0.00' })]
       if (iterations) stats.push(t('{c} cycles/iteration', { c: ((iterationsEnd + 1) / iterations).toFixed(2) }))
       const compactView = isCompact()
-      if (criticalOnlyView() && criticalLinksOfRow) stats.push(t('critical path: {n} instructions', { n: shownRows.filter(r => r >= 0).length }))
+      if (criticalOnlyView() && criticalLinksOfRow) stats.push(t('critical path: {n} instructions', { n: shownRows.filter(r => r >= 0 && !prefetchInfo?.added.has(r)).length }))
       else if (compactView) stats.push(t('{n} of {m} instr. shown', { n: simState.timelineShownNow.length, m: staticCount }))
+      if (prefetchInfo) {                    // PREFETCH: what they did
+        const n = (o, crit = null) => [...prefetchInfo.ofPrefetch.values()].filter(x => x.outcome === o &&
+          (crit === null || (x.load !== null && prefetchInfo.critical.has(x.load)) === crit)).length
+        stats.push(t('PREFETCH: {u} in time ({c} for LOADs of the critical path), {l} late, {n} not used, {x} cancelled, {r} redundant',
+                     { u: n('useful'), c: n('useful', true), l: n('late'), n: n('unused'), x: n('cancelled'), r: n('redundant') }))
+      }
       // what the time of the critical path goes to (from the causes): brief in the status line, in
       // detail (per iteration, by instruction or port) in the panel of details
       const pathLines = []
@@ -1478,7 +1530,7 @@
         pathLines.push([{ text: t('The critical path ({c} cycles) goes to:', { c: summary.total }), kind: 'note' }])
         for (const g of summary.groups.filter(x => pct(x.cycles) >= 1)) {
           pathLines.push([{ text: `${pathGroupName(g.kind)}: ${pct(g.cycles)}%${perIteration(g.cycles)}`, kind: 'perf', chip: PATH_CHIPS[g.kind] ?? 'blocker' }])
-          if (['execution', 'memory', 'port'].includes(g.kind))
+          if (['execution', 'memory', 'port', 'prefetch'].includes(g.kind))
             for (const part of g.parts.filter(x => pct(x.cycles) >= 3).slice(0, 4))
               pathLines.push([{ text: `   ${g.kind === 'port' ? `P${part.key}` : `${part.key} ${instrAt(part.key)?.text ?? ''}`}: ${pct(part.cycles)}%${perIteration(part.cycles)}`, kind: 'instr' }])
         }
@@ -1782,6 +1834,20 @@
       ctx.fillRect    (x, y, labelW, cellH);
       ctx.strokeRect  (x, y, labelW, cellH);
       ctx.fillStyle = wrongPath ? "#777" : "#000"
+      // PREFETCH: the colour of what it did (the first column), and a mark on the LOAD that used its block
+      const pfRec = compact ? prefetchInfo?.ofPrefetch.get(rowIdx) : null
+      const pfColor = pfRec ? prefetchColor(pfRec) : null
+      const pfLoad = compact ? prefetchInfo?.ofLoad.get(rowIdx) : null
+      if (pfColor) {
+        ctx.fillStyle = pfColor
+        ctx.fillRect(x + 1, y + 1, labelW - 2, cellH - 2)
+        ctx.fillStyle = wrongPath ? "#777" : "#000"
+      }
+      if (pfLoad) {
+        ctx.fillStyle = prefetchColor(prefetchInfo.ofPrefetch.get(pfLoad.pf))
+        ctx.fillRect(x + 1, y + 1, Math.max(4, Math.round(labelW / 6)), cellH - 2)
+        ctx.fillStyle = wrongPath ? "#777" : "#000"
+      }
       if (compact) {                 // the compact view: only the number, centred
         ctx.textAlign = 'center'
         ctx.fillText(labelText(instrIdx, instr?.text), x + labelW / 2, y + fontYOffset)
@@ -1839,17 +1905,19 @@
           const i = startCycle + k, ch = states[k]
           const cell = cellOf(i, ch)
           const cx = cell.x
-          if (pathOnly && !cell.critical) {
+          // (a PREFETCH, with PREFETCH: its execution and its wait for a fill buffer, in its colour)
+          const pfCell = pfColor && (ch === 'E' || ch === '!')
+          if (pathOnly && !cell.critical && !pfCell) {
             ctx.fillStyle = '#a8a8a8'
             ctx.fillRect(cx, mid, cellW, 1)
             continue
           }
           interactiveCells.push(cell)
           if (ch === 'E') {
-            ctx.fillStyle = '#555'
+            ctx.fillStyle = pfColor ?? '#555'
             ctx.fillRect(cx, y + 2, cellW, cellH - 4)
           } else if (['!', '2', ':', '@'].includes(ch)) {
-            ctx.fillStyle = '#c9a0dc'
+            ctx.fillStyle = pfColor ?? '#c9a0dc'
             ctx.fillRect(cx, y + 3, cellW, cellH - 6)
           } else if (ch === 'W' && flags?.mispredicted) {
             ctx.fillStyle = '#ffd600'
@@ -1861,6 +1929,10 @@
             ctx.fillStyle = '#a8a8a8'
             ctx.fillRect(cx, mid, cellW, 1)
           }
+        }
+        if (pfRec?.outcome === 'cancelled') {   // a PREFETCH cancelled: crossed out
+          ctx.fillStyle = '#b71c1c'
+          ctx.fillRect(padX + labelW + startCycle * cellW, mid - 1, Math.min(states.length, totalCycles - startCycle) * cellW, 2)
         }
         continue
       }
@@ -1900,21 +1972,74 @@
       }
     }
     if (criticalOnlyView() && criticalLinksOfRow) drawCriticalLinks(ctx)
+    if (prefetchInfo) drawPrefetchLinks(ctx)
     drawSelectedCell()
+  }
+
+  // ---- PREFETCH (compact view) ----
+  // the colour of what a PREFETCH did: strong when the LOAD that used its block is on the critical path
+  const PREFETCH_COLORS = { useful: ['#00897b', '#80cbc4'], late: ['#ef6c00', '#ffcc80'], unused: ['#8d8d8d', '#8d8d8d'],
+                            cancelled: ['#e57373', '#e57373'], redundant: ['#cfd8dc', '#cfd8dc'] }
+  function prefetchColor(rec) {
+    const c = PREFETCH_COLORS[rec?.outcome] ?? PREFETCH_COLORS.unused
+    return rec?.load !== null && rec?.load !== undefined && prefetchInfo?.critical.has(rec.load) ? c[0] : c[1]
+  }
+  // the link of a PREFETCH with the LOAD that used its block: from its W (its request got a fill
+  // buffer) to the first E of the LOAD (in time: it hits) or to its 2 (late: it waits for the request)
+  function prefetchLink(row) {
+    const x = prefetchInfo?.ofLoad.get(row) ?? null
+    const pf = x ? x.pf : row
+    const rec = prefetchInfo?.ofPrefetch.get(pf)
+    if (!rec || rec.load === null) return null
+    const [, , pStart, , pStates] = timeline.value.instructions[pf]
+    const [, , lStart, , lStates] = timeline.value.instructions[rec.load]
+    const w = pStates.indexOf('W'), k = rec.outcome === 'late' ? lStates.indexOf('2') : lStates.indexOf('E')
+    return { kind: rec.outcome === 'late' ? 'prefetch' : 'prefetch-useful',
+             from: { row: pf, col: pStart + (w >= 0 ? w : Math.max(0, pStates.lastIndexOf('E'))) },
+             to: { row: rec.load, col: lStart + Math.max(0, k) } }
+  }
+  // the links of the LOADs of the critical path (the ones of the others: pointing at them)
+  function drawPrefetchLinks(ctx) {
+    for (const load of prefetchInfo.critical) {
+      if (criticalLinksOfRow?.get(load)?.kind === 'prefetch') continue     // (already drawn)
+      const link = prefetchLink(load)
+      if (link) drawLinkArrow(ctx, link)
+    }
+  }
+  // what a PREFETCH did, or where the block of a LOAD came from (the status line)
+  function prefetchRowText(row) {
+    if (!prefetchInfo) return ''
+    const rec = prefetchInfo.ofPrefetch.get(row)
+    const crit = (load) => prefetchInfo.critical.has(load) ? ' (' + t('a LOAD of the critical path') + ')' : ''
+    if (rec) {
+      const l = rec.load !== null ? instrId(rec.load) : ''
+      switch (rec.outcome) {
+        case 'useful':    return t('PREFETCH in time: the LOAD {l} hits in its block', { l }) + crit(rec.load)
+        case 'late':      return t('late PREFETCH: the LOAD {l} waits for its request', { l }) + crit(rec.load)
+        case 'cancelled': return t('PREFETCH cancelled: it waited for a fill buffer while a LOAD missed')
+        case 'redundant': return t('redundant PREFETCH: its block was in the cache or on the way')
+        default:          return t('PREFETCH not used: its block came, and no LOAD used it')
+      }
+    }
+    const x = prefetchInfo.ofLoad.get(row)
+    if (!x) return ''
+    return (x.kind === 'late' ? t('it waits for the request of the late PREFETCH {p}', { p: instrId(x.pf) })
+                              : t('its block was brought in time by the PREFETCH {p}: it hits', { p: instrId(x.pf) })) + crit(row)
   }
 
   // the kinds of time of the critical path (criticalSummary), and the colour of their chips
   const PATH_CHIPS = { execution: 'producer', memory: 'memory', port: 'port', dispatch: 'consumer', retire: 'blocker',
-                       rob: 'blocker', sb: 'blocker', branch: 'blocker' }
+                       rob: 'blocker', sb: 'blocker', branch: 'blocker', prefetch: 'memory' }
   function pathGroupName(kind) {
     return { execution: t('execution'), memory: t('memory'), port: t('ports'), dispatch: t('dispatch'), retire: t('retire'),
-             rob: 'ROB', sb: t('store buffer'), branch: t('branches') }[kind] ?? kind
+             rob: 'ROB', sb: t('store buffer'), branch: t('branches'), prefetch: t('late PREFETCH') }[kind] ?? kind
   }
   // ---- Critical path only (compact view): the links between its rows, and the bands of the ROB ----
   // link: { kind, from: { row, col }, to: { row, col } }: the cell of the instruction that held the
   // other one back, and the cell of the one held back
   const LINK_COLORS = { data: '#1565c0', port: '#ad1457', block: '#7b1fa2', fill: '#7b1fa2', dispatch: '#2e7d32',
-                        retire: '#616161', rob: '#e65100', sb: '#795548', branch: '#f9a825', other: '#616161' }
+                        retire: '#616161', rob: '#e65100', sb: '#795548', branch: '#f9a825', other: '#616161',
+                        prefetch: '#ef6c00', 'prefetch-useful': '#00897b' }
   // the cycle of a stage of a row: D, its first E, R; the result of a row: the cycle before its W
   function stageCol(row, stage) {
     const [, , start, , states] = timeline.value.instructions[row]
@@ -2014,6 +2139,7 @@
       case 'port':     return t('critical path: it waits for a port that {a} uses in that cycle', { a })
       case 'block':    return t('critical path: a secondary miss: its block is brought by the miss of {a}', { a })
       case 'fill':     return t('critical path: no fill buffer was free: it gets one when {a} receives its data and frees it', { a })
+      case 'prefetch': return t('critical path: a late PREFETCH: it waits for the block that {a} requested', { a })
       case 'dispatch': return t('critical path: it is dispatched in program order after {a} (up to {w} per cycle)', { a, w: p.dispatch })
       case 'retire':   return t('critical path: it retires in program order after {a} (up to {w} per cycle)', { a, w: p.retire })
       case 'rob':      return t('critical path: the ROB is full ({n} entries): it is dispatched when {a}, the oldest instruction, retires and frees its entry', { a, n: p.ROBsize })
@@ -2760,7 +2886,8 @@
       cell,
       cycle: rowHeader ? null : col,
       // (an instruction: its port, latency and address; its name is in the first column)
-      state: [rowHeader ? instructionTooltipLines(cell).filter(line => !line.ident).map(line => line.map(part => part.text).join('')).join(' · ') : cellStatus(cell),
+      state: [prefetchRowText(row),                 // (PREFETCH: what it did, or who brought the block)
+              rowHeader ? instructionTooltipLines(cell).filter(line => !line.ident).map(line => line.map(part => part.text).join('')).join(' · ') : cellStatus(cell),
               criticalLinkText(row),                // (critical path only: its link with the previous row)
               causeOfCell(cell) ? linkText(causeOfCell(cell)) : ''].filter(Boolean).join(' · '),   // (other views: a cell of the path)
     }
@@ -2769,6 +2896,12 @@
     const ctx = overlayContext()
     if (!ctx) return
     markRowLabel(ctx, row, 'self')
+    // PREFETCH: the PREFETCH and the LOAD that used its block
+    const pfLink = prefetchInfo ? prefetchLink(row) : null
+    if (pfLink) {
+      drawLinkArrow(ctx, pfLink)
+      markRowLabel(ctx, pfLink.from.row === row ? pfLink.to.row : pfLink.from.row, 'block')
+    }
     // a cell of the critical path held back by another instruction: the arrow from the cell of that one
     const cause = causeOfCell(cell)
     if (cause) {
@@ -3664,6 +3797,9 @@
         <button :class="{ on: simState.timelineCriticalOnly }" id="timeline-critical-only" :aria-pressed="!!simState.timelineCriticalOnly"
                 @click="simState.timelineCriticalOnly = !simState.timelineCriticalOnly"
                 :title="t('Only the instructions of the critical path, and the links between them (data, the order of dispatch or retire, a full ROB)')">{{ t('Critical path') }}</button>
+        <button :class="{ on: prefetchOn }" id="timeline-prefetch" :aria-pressed="prefetchOn" :disabled="!hasPrefetch || !cacheEnabled"
+                @click="simState.timelinePrefetch = !simState.timelinePrefetch"
+                :title="hasPrefetch && cacheEnabled ? t('What each PREFETCH did (in time, late, not used, cancelled, redundant), and the LOAD that used its block: strong colours and arrows for the LOADs of the critical path. Point at a PREFETCH or a LOAD: its pair.') : t('The program has no PREFETCH instructions (or the processor has no cache)')">{{ t('Prefetch') }}</button>
       </span>
     </div>
 
@@ -3676,6 +3812,16 @@
             @scroll="updateStatusOverflow" @wheel="onStatusWheel" @click="statusOverflow && pinned && openStatusPopup()"
             :title="statusOverflow ? (pinned ? t('Click: the whole text in a window. Wheel or ◀ ▶: move the text.') : t('The text does not fit: click the cell to pin it, and then you can read the whole text.')) : ''"
         >{{ pinned ? '📌 ' : '' }}<span v-for="(hm, k) in hitMissParts(statusText)" :key="k" :class="hm.cls">{{ hm.text }}</span></span>
+      <!-- PREFETCH: the colours of what each PREFETCH did -->
+      <span v-else-if="simState.timelineView === 'compact' && prefetchOn" class="status-hint compact-legend" id="timeline-prefetch-legend">
+        <span class="cl" style="background:#00897b"></span>{{ t('in time') }}
+        <span class="cl" style="background:#ef6c00"></span>{{ t('late') }}
+        <span class="cl" style="background:#8d8d8d"></span>{{ t('not used') }}
+        <span class="cl" style="background:#e57373"></span>{{ t('cancelled') }}
+        <span class="cl" style="background:#cfd8dc"></span>{{ t('redundant') }}
+        <span class="dbl">({{ t('light: a LOAD off the critical path') }})</span>
+        <span class="lk" style="color:#00897b">→</span>{{ t('PREFETCH → its LOAD') }}
+      </span>
       <!-- critical path only: the colours of the links -->
       <span v-else-if="simState.timelineView === 'compact' && simState.timelineCriticalOnly" class="status-hint compact-legend">
         <span class="cl" style="background:#555"></span>{{ t('execution (E)') }}
@@ -3683,6 +3829,7 @@
         <span class="lk" style="color:#1565c0">→</span>{{ t('data') }}
         <span class="lk" style="color:#ad1457">→</span>{{ t('port') }}
         <span v-if="cacheEnabled" class="lk" style="color:#7b1fa2">→</span><template v-if="cacheEnabled">{{ t('memory') }}</template>
+        <span v-if="cacheEnabled && hasPrefetch" class="lk" style="color:#ef6c00">→</span><template v-if="cacheEnabled && hasPrefetch">{{ t('late PREFETCH') }}</template>
         <span class="lk" style="color:#2e7d32">→</span>{{ t('dispatch in order') }}
         <span class="lk" style="color:#616161">→</span>{{ t('retire in order') }}
         <span class="lk" style="color:#e65100">⇢</span>{{ t('full ROB') }}
