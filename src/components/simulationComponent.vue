@@ -980,12 +980,13 @@
           <div v-if="simState.executionResults?.sw_prefetch" class="simulation-inline-item stat-cache" id="sw-prefetch-item">
             <label>{{ t('PREFETCH instructions:') }}</label>
             <span id="sw-prefetch-output"
-                  :title="t('PREFETCH instructions executed, and the blocks they requested to MM (the others were in the cache or on the way): useful (a LOAD found the block in the cache), late (the LOAD waited for the block on the way) and not used (replaced before a LOAD used it, or never used)')">
+                  :title="t('PREFETCH instructions executed, and the blocks they requested to MM (the others were in the cache or on the way): useful (a LOAD found the block in the cache), late (the LOAD waited for the block on the way) and not used (replaced before a LOAD used it, or never used); cancelled: a PREFETCH that waited for a fill buffer when a LOAD or a STORE missed (they have priority)')">
               {{ simState.executionResults.sw_prefetch.executed }} ·
               {{ t('requests') }} {{ simState.executionResults.sw_prefetch.issued }} ·
               {{ t('useful') }} {{ simState.executionResults.sw_prefetch.useful }} ·
               {{ t('late') }} {{ simState.executionResults.sw_prefetch.late }} ·
               {{ t('not used') }} {{ simState.executionResults.sw_prefetch.unused }}
+              <template v-if="simState.executionResults.sw_prefetch.cancelled"> · {{ t('cancelled') }} {{ simState.executionResults.sw_prefetch.cancelled }}</template>
             </span>
           </div>
           <div class="simulation-inline-item stat-cache">

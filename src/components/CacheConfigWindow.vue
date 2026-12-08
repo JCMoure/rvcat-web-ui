@@ -24,8 +24,8 @@
   const errorText = (key) => errors.value[key] ? t(errors.value[key].text, errors.value[key].args ?? {}) : ''
 
   const HELP = {
-    nBlocks:       'Number of blocks of the cache (0: no cache, every access takes the latency of its instruction)',
-    blkSize:       'Bytes of each block; it must hold the largest memory access of the program',
+    nBlocks:       'Number of lines of the cache (0: no cache, every access takes the latency of its instruction)',
+    blkSize:       'Bytes of each memory block (the content of a line, a fill buffer or a write buffer, and what is transferred with MM); it must hold the largest memory access of the program',
     mPenalty:      'Cycles from the request of a block to main memory until it arrives (at least the issue time)',
     mIssueTime:    'Minimum cycles between two transfers of main memory (its bandwidth)',
     nFillBuffers:  'Misses that can be in progress at the same time (blocks being filled)',

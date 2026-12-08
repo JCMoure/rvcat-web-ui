@@ -20,6 +20,11 @@ describe('cache configuration', () => {
     expect(validateCacheConfig({ ...ok, nStoreBuffers: 300 }).nStoreBuffers.args.max).toBe(256)
     expect(validateCacheConfig({ ...ok, nStoreBuffers: 0 }).nStoreBuffers).toBeTruthy()
   })
+  it('does not allow more fill or write buffers than cache lines', () => {
+    expect(validateCacheConfig({ ...ok, nBlocks: 4, nFillBuffers: 8, nWriteBuffers: 2 }).nFillBuffers.args.n).toBe(4)
+    expect(validateCacheConfig({ ...ok, nBlocks: 4, nFillBuffers: 4, nWriteBuffers: 5 }).nWriteBuffers).toBeTruthy()
+    expect(validateCacheConfig({ ...ok, nBlocks: 4, nFillBuffers: 4, nWriteBuffers: 4 })).toEqual({})
+  })
   it('requires a penalty not below the issue time', () => {
     expect(validateCacheConfig({ ...ok, mPenalty: 4, mIssueTime: 8 }).mPenalty.args.n).toBe(8)
   })

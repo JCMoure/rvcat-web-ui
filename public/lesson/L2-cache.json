@@ -10,7 +10,7 @@
     "es": "<p>Cuatro versiones de un bucle que suma los elementos de un vector (escalar, SIMD y desenrollado con varios acumuladores) en un procesador como el núcleo Golden Cove: latencia y throughput.</p>",
     "ca": "<p>Quatre versions d'un bucle que suma els elements d'un vector (escalar, SIMD i desenrotllat amb diversos acumuladors) en un processador com el nucli Golden Cove: latència i throughput.</p>"
   },
-  "version": 24,
+  "version": 25,
   "programs": [
     {
       "name": "SUM-scalar",
@@ -1826,14 +1826,14 @@
           "Rep"
         ],
         "title": {
-          "en": "A cache of 4 blocks, in order",
-          "es": "Una cache de 4 bloques, en orden",
-          "ca": "Una cache de 4 blocs, en ordre"
+          "en": "A cache of 4 lines, in order",
+          "es": "Una cache de 4 líneas, en orden",
+          "ca": "Una cache de 4 línies, en ordre"
         },
         "description": {
-          "en": "<p>The processor now has a <b>cache of 4 blocks of 32 bytes</b> (4 doubles each): 128 bytes, room for <b>16 elements</b> of V. A miss brings its block from MM in 12 cycles. Look at the <b>Memory</b> box of the Processor panel.</p><p>And the <b>ROB has 1 entry</b>: an instruction is dispatched only when the previous one has retired. The execution is <b>in order and without overlap</b>: each miss adds the time to bring its block from MM.</p><p>V has N = 16 elements (128 bytes, 4 blocks), and my_sum is called once (Rep = 1). The cache starts empty.</p>",
-          "es": "<p>El procesador tiene ahora una <b>cache de 4 bloques de 32 bytes</b> (4 doubles cada uno): 128 bytes, sitio para <b>16 elementos</b> de V. Un fallo trae su bloque de la MM en 12 ciclos. Mira la caja <b>Memoria</b> del panel del procesador.</p><p>Y el <b>ROB tiene 1 entrada</b>: una instrucción solo hace el dispatch cuando la anterior se ha retirado. La ejecución es <b>en orden y sin solapamiento</b>: cada fallo añade el tiempo de traer su bloque de la MM.</p><p>V tiene N = 16 elementos (128 bytes, 4 bloques), y my_sum se llama una vez (Rep = 1). La cache empieza vacía.</p>",
-          "ca": "<p>El processador té ara una <b>cache de 4 blocs de 32 bytes</b> (4 doubles cadascun): 128 bytes, lloc per a <b>16 elements</b> de V. Una fallada porta el seu bloc de la MM en 12 cicles. Mira la caixa <b>Memòria</b> del panell del processador.</p><p>I el <b>ROB té 1 entrada</b>: una instrucció només fa el dispatch quan l'anterior s'ha retirat. L'execució és <b>en ordre i sense solapament</b>: cada fallada afegeix el temps de portar el seu bloc de la MM.</p><p>V té N = 16 elements (128 bytes, 4 blocs), i my_sum es crida una vegada (Rep = 1). La cache comença buida.</p>"
+          "en": "<p>The processor now has a <b>cache of 4 lines</b>, each one with a memory block of 32 bytes (4 doubles): 128 bytes, room for <b>16 elements</b> of V. A miss brings its block from MM in 12 cycles. Look at the <b>Memory</b> box of the Processor panel.</p><p>And the <b>ROB has 1 entry</b>: an instruction is dispatched only when the previous one has retired. The execution is <b>in order and without overlap</b>: each miss adds the time to bring its block from MM.</p><p>V has N = 16 elements (128 bytes, 4 blocks), and my_sum is called once (Rep = 1). The cache starts empty.</p>",
+          "es": "<p>El procesador tiene ahora una <b>cache de 4 líneas</b>, cada una con un bloque de memoria de 32 bytes (4 doubles): 128 bytes, sitio para <b>16 elementos</b> de V. Un fallo trae su bloque de la MM en 12 ciclos. Mira la caja <b>Memoria</b> del panel del procesador.</p><p>Y el <b>ROB tiene 1 entrada</b>: una instrucción solo hace el dispatch cuando la anterior se ha retirado. La ejecución es <b>en orden y sin solapamiento</b>: cada fallo añade el tiempo de traer su bloque de la MM.</p><p>V tiene N = 16 elementos (128 bytes, 4 bloques), y my_sum se llama una vez (Rep = 1). La cache empieza vacía.</p>",
+          "ca": "<p>El processador té ara una <b>cache de 4 línies</b>, cadascuna amb un bloc de memòria de 32 bytes (4 doubles): 128 bytes, lloc per a <b>16 elements</b> de V. Una fallada porta el seu bloc de la MM en 12 cicles. Mira la caixa <b>Memòria</b> del panell del processador.</p><p>I el <b>ROB té 1 entrada</b>: una instrucció només fa el dispatch quan l'anterior s'ha retirat. L'execució és <b>en ordre i sense solapament</b>: cada fallada afegeix el temps de portar el seu bloc de la MM.</p><p>V té N = 16 elements (128 bytes, 4 blocs), i my_sum es crida una vegada (Rep = 1). La cache comença buida.</p>"
         },
         "actions": [
           "revertProcessor",
@@ -2072,9 +2072,9 @@
         ],
         "help": {
           "hint": {
-            "en": "Do the 4 blocks of V fit in the cache of 4 blocks? Then the second call finds them there. The time per sum is the average of the 32 sums of the two calls.",
-            "es": "¿Caben los 4 bloques de V en la cache de 4 bloques? Entonces la segunda llamada los encuentra allí. El tiempo por suma es el promedio de las 32 sumas de las dos llamadas.",
-            "ca": "Caben els 4 blocs de V a la cache de 4 blocs? Aleshores la segona crida els hi troba. El temps per suma és la mitjana de les 32 sumes de les dues crides."
+            "en": "Do the 4 blocks of V fit in the cache of 4 lines? Then the second call finds them there. The time per sum is the average of the 32 sums of the two calls.",
+            "es": "¿Caben los 4 bloques de V en la cache de 4 líneas? Entonces la segunda llamada los encuentra allí. El tiempo por suma es el promedio de las 32 sumas de las dos llamadas.",
+            "ca": "Caben els 4 blocs de V a la cache de 4 línies? Aleshores la segona crida els hi troba. El temps per suma és la mitjana de les 32 sumes de les dues crides."
           },
           "show": {
             "text": {
@@ -2197,9 +2197,9 @@
         ],
         "help": {
           "hint": {
-            "en": "V has now 8 blocks, and the cache keeps 4: when the first call ends, which blocks are in the cache (the one used longest ago is replaced)? Does the second call find V[0..3]?",
-            "es": "V tiene ahora 8 bloques, y la cache guarda 4: cuando acaba la primera llamada, ¿qué bloques hay en la cache (se reemplaza el usado hace más tiempo)? ¿Encuentra la segunda llamada V[0..3]?",
-            "ca": "V té ara 8 blocs, i la cache en guarda 4: quan acaba la primera crida, quins blocs hi ha a la cache (es reemplaça el que fa més temps que es va fer servir)? Troba la segona crida V[0..3]?"
+            "en": "V has now 8 blocks, and the cache has 4 lines: when the first call ends, which blocks are in the cache (the one used longest ago is replaced)? Does the second call find V[0..3]?",
+            "es": "V tiene ahora 8 bloques, y la cache tiene 4 líneas: cuando acaba la primera llamada, ¿qué bloques hay en la cache (se reemplaza el usado hace más tiempo)? ¿Encuentra la segunda llamada V[0..3]?",
+            "ca": "V té ara 8 blocs, i la cache té 4 línies: quan acaba la primera crida, quins blocs hi ha a la cache (es reemplaça el que fa més temps que es va fer servir)? Troba la segona crida V[0..3]?"
           },
           "show": {
             "text": {
@@ -2361,9 +2361,9 @@
           "ca": "De tornada a l'execució fora d'ordre"
         },
         "description": {
-          "en": "<p>The processor is the processor <b>GC-base</b> again, with its ROB of <b>64 entries</b>, and the cache of 4 blocks of 32 bytes. The program SUM-scalar with <b>N = 1,000</b> and Rep = 1, as at the beginning of the lesson.</p><p>Remember:<br>&bull; Without misses, the program SUM-scalar takes <b>2 cycles per sum</b>: each addition waits for the previous one (the cyclic dependence sum → sum).<br>&bull; One LOAD of every 4 misses (one per block), and a miss adds at least <b>12 cycles</b> to its LOAD.</p><p style=\"color:#888\">But now the execution is not in order: which instructions have to wait for a miss?</p>",
-          "es": "<p>El procesador vuelve a ser el procesador <b>GC-base</b>, con su ROB de <b>64 entradas</b>, y la cache de 4 bloques de 32 bytes. El programa SUM-scalar con <b>N = 1.000</b> y Rep = 1, como al principio de la lección.</p><p>Recuerda:<br>&bull; Sin fallos, el programa SUM-scalar tarda <b>2 ciclos por suma</b>: cada suma espera a la anterior (la dependencia cíclica sum → sum).<br>&bull; Falla un LOAD de cada 4 (uno por bloque), y un fallo añade como mínimo <b>12 ciclos</b> a su LOAD.</p><p style=\"color:#888\">Pero ahora la ejecución no es en orden: ¿qué instrucciones tienen que esperar a un fallo?</p>",
-          "ca": "<p>El processador torna a ser el processador <b>GC-base</b>, amb el seu ROB de <b>64 entrades</b>, i la cache de 4 blocs de 32 bytes. El programa SUM-scalar amb <b>N = 1.000</b> i Rep = 1, com al principi de la lliçó.</p><p>Recorda:<br>&bull; Sense fallades, el programa SUM-scalar triga <b>2 cicles per suma</b>: cada suma espera l'anterior (la dependència cíclica sum → sum).<br>&bull; Falla un LOAD de cada 4 (un per bloc), i una fallada afegeix com a mínim <b>12 cicles</b> al seu LOAD.</p><p style=\"color:#888\">Però ara l'execució no és en ordre: quines instruccions han d'esperar una fallada?</p>"
+          "en": "<p>The processor is the processor <b>GC-base</b> again, with its ROB of <b>64 entries</b>, and the cache of 4 lines (blocks of 32 bytes). The program SUM-scalar with <b>N = 1,000</b> and Rep = 1, as at the beginning of the lesson.</p><p>Remember:<br>&bull; Without misses, the program SUM-scalar takes <b>2 cycles per sum</b>: each addition waits for the previous one (the cyclic dependence sum → sum).<br>&bull; One LOAD of every 4 misses (one per block), and a miss adds at least <b>12 cycles</b> to its LOAD.</p><p style=\"color:#888\">But now the execution is not in order: which instructions have to wait for a miss?</p>",
+          "es": "<p>El procesador vuelve a ser el procesador <b>GC-base</b>, con su ROB de <b>64 entradas</b>, y la cache de 4 líneas (bloques de 32 bytes). El programa SUM-scalar con <b>N = 1.000</b> y Rep = 1, como al principio de la lección.</p><p>Recuerda:<br>&bull; Sin fallos, el programa SUM-scalar tarda <b>2 ciclos por suma</b>: cada suma espera a la anterior (la dependencia cíclica sum → sum).<br>&bull; Falla un LOAD de cada 4 (uno por bloque), y un fallo añade como mínimo <b>12 ciclos</b> a su LOAD.</p><p style=\"color:#888\">Pero ahora la ejecución no es en orden: ¿qué instrucciones tienen que esperar a un fallo?</p>",
+          "ca": "<p>El processador torna a ser el processador <b>GC-base</b>, amb el seu ROB de <b>64 entrades</b>, i la cache de 4 línies (blocs de 32 bytes). El programa SUM-scalar amb <b>N = 1.000</b> i Rep = 1, com al principi de la lliçó.</p><p>Recorda:<br>&bull; Sense fallades, el programa SUM-scalar triga <b>2 cicles per suma</b>: cada suma espera l'anterior (la dependència cíclica sum → sum).<br>&bull; Falla un LOAD de cada 4 (un per bloc), i una fallada afegeix com a mínim <b>12 cicles</b> al seu LOAD.</p><p style=\"color:#888\">Però ara l'execució no és en ordre: quines instruccions han d'esperar una fallada?</p>"
         },
         "actions": [
           "revertProcessor",
@@ -3081,9 +3081,9 @@
               "ca": "cicles/suma"
             },
             "correct": {
-              "en": "Right: a block every 12 / 4 = 3 cycles would give 0.75; the simulation gives 0.83, and with more fill buffers it does not go down: another resource begins to limit the blocks on the way.",
-              "es": "Correcto: un bloque cada 12 / 4 = 3 ciclos daría 0,75; la simulación da 0,83, y con más fill buffers no baja: otro recurso empieza a limitar los bloques en camino.",
-              "ca": "Correcte: un bloc cada 12 / 4 = 3 cicles donaria 0,75; la simulació dona 0,83, i amb més fill buffers no baixa: un altre recurs comença a limitar els blocs en camí."
+              "en": "Right: a block every 12 / 4 = 3 cycles would give 0.75; the simulation gives 0.83: another resource limits the blocks on the way. (The cache has 4 lines, and it cannot have more fill buffers than lines.)",
+              "es": "Correcto: un bloque cada 12 / 4 = 3 ciclos daría 0,75; la simulación da 0,83: otro recurso limita los bloques en camino. (La cache tiene 4 líneas, y no puede tener más fill buffers que líneas.)",
+              "ca": "Correcte: un bloc cada 12 / 4 = 3 cicles donaria 0,75; la simulació dona 0,83: un altre recurs limita els blocs en camí. (La cache té 4 línies, i no pot tenir més fill buffers que línies.)"
             },
             "wrong": {
               "en": "Simulate, and read Cycles/Alg Oper in the Simulation panel.",
@@ -3143,9 +3143,9 @@
           "ca": "Les línies de la cache"
         },
         "description": {
-          "en": "<p>With 4 or more fill buffers the program SUM-simd stays at 0.83 cycles per sum. A miss needs also a <b>line of the cache</b>, where its block is written when it arrives: the line is busy (<b>r</b>) while the block is on the way.</p><p>The processor has now <b>8 fill buffers</b>. Explore the <b>Timeline</b>: unfold <b>▸ Memory</b>, <b>▸ Cache</b> and <b>▸ Fill</b>.</p><p>&bull; How many fill buffers are busy, and how many lines are receiving a block?<br>&bull; What do the LOADs wait for now (<b>!</b>)?<br>&bull; How often does a line receive a new block?</p>",
-          "es": "<p>Con 4 fill buffers o más, el programa SUM-simd se queda en 0,83 ciclos por suma. Un fallo también necesita una <b>línea de la cache</b>, donde se escribe su bloque cuando llega: la línea está ocupada (<b>r</b>) mientras el bloque está en camino.</p><p>El procesador tiene ahora <b>8 fill buffers</b>. Explora el <b>Timeline</b>: despliega <b>▸ Memoria</b>, <b>▸ Cache</b> y <b>▸ Fill</b>.</p><p>&bull; ¿Cuántos fill buffers están ocupados, y cuántas líneas están recibiendo un bloque?<br>&bull; ¿A qué esperan ahora los LOAD (<b>!</b>)?<br>&bull; ¿Cada cuánto recibe una línea un bloque nuevo?</p>",
-          "ca": "<p>Amb 4 fill buffers o més, el programa SUM-simd es queda a 0,83 cicles per suma. Una fallada també necessita una <b>línia de la cache</b>, on s'escriu el seu bloc quan arriba: la línia està ocupada (<b>r</b>) mentre el bloc està en camí.</p><p>El processador té ara <b>8 fill buffers</b>. Explora el <b>Timeline</b>: desplega <b>▸ Memòria</b>, <b>▸ Cache</b> i <b>▸ Fill</b>.</p><p>&bull; Quants fill buffers estan ocupats, i quantes línies estan rebent un bloc?<br>&bull; A què esperen ara els LOAD (<b>!</b>)?<br>&bull; Cada quant rep una línia un bloc nou?</p>"
+          "en": "<p>With 4 fill buffers the program SUM-simd takes 0.83 cycles per sum, not 0.75. A miss needs also a <b>line of the cache</b>, where its block is written when it arrives: the line is busy (<b>r</b>) while the block is on the way. For this reason a cache cannot have more fill buffers than lines: they could never be used.</p><p>The processor has now <b>4 fill buffers</b> and <b>4 cache lines</b>. Explore the <b>Timeline</b>: unfold <b>▸ Memory</b>, <b>▸ Cache</b> and <b>▸ Fill</b>.</p><p>&bull; How many fill buffers are busy, and how many lines are receiving a block?<br>&bull; What do the LOADs wait for (<b>!</b>): a fill buffer or a line?<br>&bull; How often does a fill buffer receive a new block? And a line?</p>",
+          "es": "<p>Con 4 fill buffers el programa SUM-simd tarda 0,83 ciclos por suma, no 0,75. Un fallo también necesita una <b>línea de la cache</b>, donde se escribe su bloque cuando llega: la línea está ocupada (<b>r</b>) mientras el bloque está en camino. Por eso una cache no puede tener más fill buffers que líneas: nunca se podrían usar.</p><p>El procesador tiene ahora <b>4 fill buffers</b> y <b>4 líneas de cache</b>. Explora el <b>Timeline</b>: despliega <b>▸ Memoria</b>, <b>▸ Cache</b> y <b>▸ Fill</b>.</p><p>&bull; ¿Cuántos fill buffers están ocupados, y cuántas líneas están recibiendo un bloque?<br>&bull; ¿A qué esperan los LOAD (<b>!</b>): a un fill buffer o a una línea?<br>&bull; ¿Cada cuánto recibe un fill buffer un bloque nuevo? ¿Y una línea?</p>",
+          "ca": "<p>Amb 4 fill buffers el programa SUM-simd triga 0,83 cicles per suma, no 0,75. Una fallada també necessita una <b>línia de la cache</b>, on s'escriu el seu bloc quan arriba: la línia està ocupada (<b>r</b>) mentre el bloc està en camí. Per això una cache no pot tenir més fill buffers que línies: no es podrien fer servir mai.</p><p>El processador té ara <b>4 fill buffers</b> i <b>4 línies de cache</b>. Explora el <b>Timeline</b>: desplega <b>▸ Memòria</b>, <b>▸ Cache</b> i <b>▸ Fill</b>.</p><p>&bull; Quants fill buffers estan ocupats, i quantes línies estan rebent un bloc?<br>&bull; A què esperen els LOAD (<b>!</b>): a un fill buffer o a una línia?<br>&bull; Cada quant rep un fill buffer un bloc nou? I una línia?</p>"
         },
         "exploreHint": {
           "en": "<p>Unfold <b>▸ Memory</b>, <b>▸ Cache</b> and <b>▸ Fill</b>. Click a cell <b>!</b> of a LOAD, and the cells of a line (<b>C0</b>) while it receives its block, to read their details; the arrow keys move along the row. When you are done, close this window and click ✔ Continue.</p>",
@@ -3156,7 +3156,7 @@
           "revertProcessor",
           "setProcessor:nBlocks=4",
           "setProcessor:blkSize=32",
-          "setProcessor:nFillBuffers=8",
+          "setProcessor:nFillBuffers=4",
           "selectProgram:SUM-simd",
           "setN:1000",
           "setRep:1",
@@ -3189,9 +3189,9 @@
           "ca": "Blocs en camí i línies"
         },
         "questionText": {
-          "en": "<p>Each line receives a block for <b>12 cycles</b> and gets the next one a cycle later: a block every 13 cycles. With <b>4 lines</b>, how many cycles per iteration does the arrival of the blocks allow (one block per iteration), and how many cycles per sum?</p>",
-          "es": "<p>Cada línea recibe un bloque durante <b>12 ciclos</b> y empieza a recibir el siguiente un ciclo después: un bloque cada 13 ciclos. Con <b>4 líneas</b>, ¿cuántos ciclos por iteración permite la llegada de los bloques (un bloque por iteración), y cuántos ciclos por suma?</p>",
-          "ca": "<p>Cada línia rep un bloc durant <b>12 cicles</b> i comença a rebre el següent un cicle després: un bloc cada 13 cicles. Amb <b>4 línies</b>, quants cicles per iteració permet l'arribada dels blocs (un bloc per iteració), i quants cicles per suma?</p>"
+          "en": "<p>Each line receives a block for <b>12 cycles</b> and gets the next one a cycle later: a block every 13 cycles (a fill buffer, every 12 cycles). With <b>4 lines</b>, how many cycles per iteration does the arrival of the blocks allow (one block per iteration), and how many cycles per sum?</p>",
+          "es": "<p>Cada línea recibe un bloque durante <b>12 ciclos</b> y empieza a recibir el siguiente un ciclo después: un bloque cada 13 ciclos (un fill buffer, cada 12 ciclos). Con <b>4 líneas</b>, ¿cuántos ciclos por iteración permite la llegada de los bloques (un bloque por iteración), y cuántos ciclos por suma?</p>",
+          "ca": "<p>Cada línia rep un bloc durant <b>12 cicles</b> i comença a rebre el següent un cicle després: un bloc cada 13 cicles (un fill buffer, cada 12 cicles). Amb <b>4 línies</b>, quants cicles per iteració permet l'arribada dels blocs (un bloc per iteració), i quants cicles per suma?</p>"
         },
         "numericFields": [
           {
@@ -3232,9 +3232,9 @@
               "ca": "cicles/suma"
             },
             "correct": {
-              "en": "Right: 3.25 / 4 = 0.81 cycles per sum (the simulation: 0.83). With 8 fill buffers, the lines of the cache limit the blocks on the way.",
-              "es": "Correcto: 3,25 / 4 = 0,81 ciclos por suma (la simulación: 0,83). Con 8 fill buffers, las líneas de la cache limitan los bloques en camino.",
-              "ca": "Correcte: 3,25 / 4 = 0,81 cicles per suma (la simulació: 0,83). Amb 8 fill buffers, les línies de la cache limiten els blocs en camí."
+              "en": "Right: 3.25 / 4 = 0.81 cycles per sum (the simulation: 0.83). With 4 fill buffers and 4 lines, the lines limit the blocks on the way a little more than the fill buffers.",
+              "es": "Correcto: 3,25 / 4 = 0,81 ciclos por suma (la simulación: 0,83). Con 4 fill buffers y 4 líneas, las líneas limitan los bloques en camino un poco más que los fill buffers.",
+              "ca": "Correcte: 3,25 / 4 = 0,81 cicles per suma (la simulació: 0,83). Amb 4 fill buffers i 4 línies, les línies limiten els blocs en camí una mica més que els fill buffers."
             },
             "wrong": {
               "en": "Each iteration adds 4 elements.",
@@ -3280,21 +3280,21 @@
           "processor.cache"
         ],
         "title": {
-          "en": "More lines",
-          "es": "Más líneas",
-          "ca": "Més línies"
+          "en": "More lines and fill buffers",
+          "es": "Más líneas y fill buffers",
+          "ca": "Més línies i fill buffers"
         },
         "questionText": {
-          "en": "<p>With 8 fill buffers, increase the number of <b>blocks</b> of the cache (click the <b>Memory</b> box of the Processor panel, and then <i>Configure the cache…</i>) and simulate. What time per sum do you obtain with 5, 6 and 7 blocks?</p>",
-          "es": "<p>Con 8 fill buffers, aumenta el número de <b>bloques</b> de la cache (haz clic en la caja <b>Memoria</b> del panel del procesador, y después en <i>Configurar la cache…</i>) y simula. ¿Qué tiempo por suma obtienes con 5, 6 y 7 bloques?</p>",
-          "ca": "<p>Amb 8 fill buffers, augmenta el nombre de <b>blocs</b> de la cache (fes clic a la caixa <b>Memòria</b> del panell del processador, i després a <i>Configura la cache…</i>) i simula. Quin temps per suma obtens amb 5, 6 i 7 blocs?</p>"
+          "en": "<p>Increase at the same time the number of <b>cache lines</b> and of <b>fill buffers</b> (click the <b>Memory</b> box of the Processor panel, and then <i>Configure the cache…</i>) and simulate. What time per sum do you obtain with 5, 6 and 7 lines (and as many fill buffers)?</p>",
+          "es": "<p>Aumenta a la vez el número de <b>líneas de cache</b> y de <b>fill buffers</b> (haz clic en la caja <b>Memoria</b> del panel del procesador, y después en <i>Configurar la cache…</i>) y simula. ¿Qué tiempo por suma obtienes con 5, 6 y 7 líneas (y otros tantos fill buffers)?</p>",
+          "ca": "<p>Augmenta alhora el nombre de <b>línies de cache</b> i de <b>fill buffers</b> (fes clic a la caixa <b>Memòria</b> del panell del processador, i després a <i>Configura la cache…</i>) i simula. Quin temps per suma obtens amb 5, 6 i 7 línies (i tants fill buffers com línies)?</p>"
         },
         "numericFields": [
           {
             "label": {
-              "en": "5 blocks",
-              "es": "5 bloques",
-              "ca": "5 blocs"
+              "en": "5 lines",
+              "es": "5 líneas",
+              "ca": "5 línies"
             },
             "value": 0.67,
             "tolerance": 0.02,
@@ -3316,9 +3316,9 @@
           },
           {
             "label": {
-              "en": "6 blocks",
-              "es": "6 bloques",
-              "ca": "6 blocs"
+              "en": "6 lines",
+              "es": "6 líneas",
+              "ca": "6 línies"
             },
             "value": 0.56,
             "tolerance": 0.02,
@@ -3340,9 +3340,9 @@
           },
           {
             "label": {
-              "en": "7 blocks",
-              "es": "7 bloques",
-              "ca": "7 blocs"
+              "en": "7 lines",
+              "es": "7 líneas",
+              "ca": "7 línies"
             },
             "value": 0.52,
             "tolerance": 0.02,
@@ -3367,7 +3367,7 @@
           "revertProcessor",
           "setProcessor:nBlocks=4",
           "setProcessor:blkSize=32",
-          "setProcessor:nFillBuffers=8",
+          "setProcessor:nFillBuffers=4",
           "selectProgram:SUM-simd",
           "setN:1000",
           "setRep:1",
@@ -3379,18 +3379,19 @@
         ],
         "help": {
           "hint": {
-            "en": "Click the <b>Memory</b> box, then <b>Configure the cache…</b>; change the number of blocks to 5, apply, and simulate. Then 6 and 7.",
-            "es": "Haz clic en la caja <b>Memoria</b>, y después en <b>Configurar la cache…</b>; cambia el número de bloques a 5, aplica, y simula. Después 6 y 7.",
-            "ca": "Fes clic a la caixa <b>Memòria</b>, i després a <b>Configura la cache…</b>; canvia el nombre de blocs a 5, aplica, i simula. Després 6 i 7."
+            "en": "Click the <b>Memory</b> box, then <b>Configure the cache…</b>; change the cache lines and the fill buffers to 5, apply, and simulate. Then 6 and 7.",
+            "es": "Haz clic en la caja <b>Memoria</b>, y después en <b>Configurar la cache…</b>; cambia las líneas de cache y los fill buffers a 5, aplica, y simula. Después 6 y 7.",
+            "ca": "Fes clic a la caixa <b>Memòria</b>, i després a <b>Configura la cache…</b>; canvia les línies de cache i els fill buffers a 5, aplica, i simula. Després 6 i 7."
           },
           "show": {
             "text": {
-              "en": "<p>The cache has now 5 blocks and the simulation is done: read Cycles/Alg Oper. Then 6 and 7 blocks.</p>",
-              "es": "<p>La cache tiene ahora 5 bloques y la simulación está hecha: lee Cycles/Alg Oper. Después 6 y 7 bloques.</p>",
-              "ca": "<p>La cache té ara 5 blocs i la simulació està feta: llegeix Cycles/Alg Oper. Després 6 i 7 blocs.</p>"
+              "en": "<p>The cache has now 5 lines and 5 fill buffers, and the simulation is done: read Cycles/Alg Oper. Then 6 and 7.</p>",
+              "es": "<p>La cache tiene ahora 5 líneas y 5 fill buffers, y la simulación está hecha: lee Cycles/Alg Oper. Después 6 y 7.</p>",
+              "ca": "<p>La cache té ara 5 línies i 5 fill buffers, i la simulació està feta: llegeix Cycles/Alg Oper. Després 6 i 7.</p>"
             },
             "actions": [
               "setProcessor:nBlocks=5",
+              "setProcessor:nFillBuffers=5",
               "runSimulation"
             ],
             "selector": "#cycles-per-alg-op-output, #pd-memory"
@@ -3414,9 +3415,9 @@
           "ca": "Fora d'ordre: amagar les fallades"
         },
         "description": {
-          "en": "<p>While a LOAD waits for its block, the processor goes on dispatching and executing the next iterations: up to 64 instructions in the ROB. In the program SUM-scalar the LOADs run ahead of the additions, and a miss ends before its addition needs its data: <b>the latency of the misses is hidden</b>, and the chain of additions (2 cycles per sum) is still the limit. With a smaller ROB the slack is shorter: with 32 entries, 2.9 cycles per sum; with 16, 5.5.</p><p>But hiding the latency is not enough when the data are needed faster than they arrive. The program SUM-simd needs a block every 2 cycles, and each fill buffer brings one every 12 cycles: with 2 fill buffers, a block every 6 cycles (1.51 cycles per sum instead of 0.51). <b>More blocks on the way at the same time</b> (more fill buffers) bring the data faster. A miss needs also a line of the cache while its block arrives: the blocks on the way are limited by the fill buffers <b>and</b> by the lines. With 8 fill buffers and 7 lines, the program SUM-simd takes 0.52 cycles per sum, as without misses.</p>",
-          "es": "<p>Mientras un LOAD espera su bloque, el procesador sigue despachando y ejecutando las iteraciones siguientes: hasta 64 instrucciones en el ROB. En el programa SUM-scalar los LOAD van por delante de las sumas, y un fallo acaba antes de que su suma necesite el dato: <b>la latencia de los fallos queda oculta</b>, y la cadena de sumas (2 ciclos por suma) sigue siendo el límite. Con un ROB más pequeño el margen es más corto: con 32 entradas, 2,9 ciclos por suma; con 16, 5,5.</p><p>Pero ocultar la latencia no basta cuando los datos se necesitan más deprisa de lo que llegan. El programa SUM-simd necesita un bloque cada 2 ciclos, y cada fill buffer trae uno cada 12 ciclos: con 2 fill buffers, un bloque cada 6 ciclos (1,51 ciclos por suma en lugar de 0,51). <b>Más bloques en camino a la vez</b> (más fill buffers) traen los datos más deprisa. Un fallo también necesita una línea de la cache mientras llega su bloque: los bloques en camino están limitados por los fill buffers <b>y</b> por las líneas. Con 8 fill buffers y 7 líneas, el programa SUM-simd tarda 0,52 ciclos por suma, como sin fallos.</p>",
-          "ca": "<p>Mentre un LOAD espera el seu bloc, el processador continua despatxant i executant les iteracions següents: fins a 64 instruccions al ROB. Al programa SUM-scalar els LOAD van per davant de les sumes, i una fallada acaba abans que la seva suma necessiti la dada: <b>la latència de les fallades queda amagada</b>, i la cadena de sumes (2 cicles per suma) continua sent el límit. Amb un ROB més petit el marge és més curt: amb 32 entrades, 2,9 cicles per suma; amb 16, 5,5.</p><p>Però amagar la latència no és suficient quan les dades es necessiten més de pressa del que arriben. El programa SUM-simd necessita un bloc cada 2 cicles, i cada fill buffer en porta un cada 12 cicles: amb 2 fill buffers, un bloc cada 6 cicles (1,51 cicles per suma en lloc de 0,51). <b>Més blocs en camí alhora</b> (més fill buffers) porten les dades més de pressa. Una fallada també necessita una línia de la cache mentre arriba el seu bloc: els blocs en camí estan limitats pels fill buffers <b>i</b> per les línies. Amb 8 fill buffers i 7 línies, el programa SUM-simd triga 0,52 cicles per suma, com sense fallades.</p>"
+          "en": "<p>While a LOAD waits for its block, the processor goes on dispatching and executing the next iterations: up to 64 instructions in the ROB. In the program SUM-scalar the LOADs run ahead of the additions, and a miss ends before its addition needs its data: <b>the latency of the misses is hidden</b>, and the chain of additions (2 cycles per sum) is still the limit. With a smaller ROB the slack is shorter: with 32 entries, 2.9 cycles per sum; with 16, 5.5.</p><p>But hiding the latency is not enough when the data are needed faster than they arrive. The program SUM-simd needs a block every 2 cycles, and each fill buffer brings one every 12 cycles: with 2 fill buffers, a block every 6 cycles (1.51 cycles per sum instead of 0.51). <b>More blocks on the way at the same time</b> (more fill buffers) bring the data faster. A miss needs also a line of the cache while its block arrives: the blocks on the way are limited by the fill buffers <b>and</b> by the lines. With 7 fill buffers and 7 lines, the program SUM-simd takes 0.52 cycles per sum, as without misses.</p>",
+          "es": "<p>Mientras un LOAD espera su bloque, el procesador sigue despachando y ejecutando las iteraciones siguientes: hasta 64 instrucciones en el ROB. En el programa SUM-scalar los LOAD van por delante de las sumas, y un fallo acaba antes de que su suma necesite el dato: <b>la latencia de los fallos queda oculta</b>, y la cadena de sumas (2 ciclos por suma) sigue siendo el límite. Con un ROB más pequeño el margen es más corto: con 32 entradas, 2,9 ciclos por suma; con 16, 5,5.</p><p>Pero ocultar la latencia no basta cuando los datos se necesitan más deprisa de lo que llegan. El programa SUM-simd necesita un bloque cada 2 ciclos, y cada fill buffer trae uno cada 12 ciclos: con 2 fill buffers, un bloque cada 6 ciclos (1,51 ciclos por suma en lugar de 0,51). <b>Más bloques en camino a la vez</b> (más fill buffers) traen los datos más deprisa. Un fallo también necesita una línea de la cache mientras llega su bloque: los bloques en camino están limitados por los fill buffers <b>y</b> por las líneas. Con 7 fill buffers y 7 líneas, el programa SUM-simd tarda 0,52 ciclos por suma, como sin fallos.</p>",
+          "ca": "<p>Mentre un LOAD espera el seu bloc, el processador continua despatxant i executant les iteracions següents: fins a 64 instruccions al ROB. Al programa SUM-scalar els LOAD van per davant de les sumes, i una fallada acaba abans que la seva suma necessiti la dada: <b>la latència de les fallades queda amagada</b>, i la cadena de sumes (2 cicles per suma) continua sent el límit. Amb un ROB més petit el marge és més curt: amb 32 entrades, 2,9 cicles per suma; amb 16, 5,5.</p><p>Però amagar la latència no és suficient quan les dades es necessiten més de pressa del que arriben. El programa SUM-simd necessita un bloc cada 2 cicles, i cada fill buffer en porta un cada 12 cicles: amb 2 fill buffers, un bloc cada 6 cicles (1,51 cicles per suma en lloc de 0,51). <b>Més blocs en camí alhora</b> (més fill buffers) porten les dades més de pressa. Una fallada també necessita una línia de la cache mentre arriba el seu bloc: els blocs en camí estan limitats pels fill buffers <b>i</b> per les línies. Amb 7 fill buffers i 7 línies, el programa SUM-simd triga 0,52 cicles per suma, com sense fallades.</p>"
         },
         "actions": [
           "revertProcessor",

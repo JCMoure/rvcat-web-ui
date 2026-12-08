@@ -188,6 +188,13 @@
       data.mPenalty = Number(data.mIssueTime)
       console.warn('💻⚠️ MissPenalty was raised to mIssueTime.')
     }
+    // no more fill / write buffers than lines of the cache (they could never be used)
+    const lines = Number(data.nBlocks) || 0
+    for (const key of ['nFillBuffers', 'nWriteBuffers'])
+      if (lines > 0 && data[key] > lines) {
+        data[key] = lines
+        console.warn(`💻⚠️ ${key} was lowered to the number of cache lines.`)
+      }
   }
 
 // ---- Changes made in the panel: save with a name (local list + JSON file), or revert ----

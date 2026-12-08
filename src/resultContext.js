@@ -109,7 +109,7 @@ export function resultContextLines(context) {
     lines.splice(1, 0, `${t('Simulation')}: ${t('scheduler')} ${sim.sched}` +
       (sim.speculation ? ` · ${t('after a misprediction')}: ${sim.speculation === 'wrong-path' ? t('wrong path executed') : t('dispatch stalls')}` : ''))
   if (p.nBlocks > 0) {
-    lines.push(`  Cache: ${p.nBlocks} ${t('blocks')} × ${p.blkSize} B · ${t('Miss penalty')} ${p.mPenalty} · ${t('Issue time')} ${p.mIssueTime}`)
+    lines.push(`  Cache: ${p.nBlocks} ${t('lines')} × ${p.blkSize} B · ${t('Miss penalty')} ${p.mPenalty} · ${t('Issue time')} ${p.mIssueTime}`)
     lines.push(`         Fill buffers ${p.nFillBuffers} · Write buffers ${p.nWriteBuffers} · rThru ${p.rThru}` +
                (p.nStoreBuffers ? ` · SB ${p.nStoreBuffers}` : '') +
                (p.prefetchDistance > 0 ? ` · ${t('prefetch')} D ${p.prefetchDistance}` : ''))

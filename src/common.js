@@ -13,9 +13,11 @@ export function createMemoryAddressColorMap(addresses = []) {
   const uniqueAddresses = [...new Set(addresses.filter(Number.isSafeInteger))]
     .sort((a, b) => a - b)
 
+  // (the golden angle between neighbouring blocks, and three levels of lightness: two blocks next
+  // to each other, in the addresses or in a row of the timeline, have clearly different colours)
   return new Map(uniqueAddresses.map((address, index) => [
     address,
-    `hsl(${Math.round(index * 360 / uniqueAddresses.length)}, 70%, 82%)`
+    `hsl(${Math.round(index * 137.508) % 360}, ${[78, 62, 70][index % 3]}%, ${[80, 70, 88][index % 3]}%)`
   ]))
 }
 
@@ -42,8 +44,8 @@ export function getAllowedCacheBlockSizes(instructionList = []) {
 
 // Parameters of the cache (the window of the Processor panel), with their limits
 export const CACHE_FIELDS = [
-  { key: 'nBlocks',       label: 'Blocks',                    min: 0, max: 32 },
-  { key: 'blkSize',       label: 'Block size (bytes)' },
+  { key: 'nBlocks',       label: 'Cache lines',               min: 0, max: 32 },
+  { key: 'blkSize',       label: 'Memory block size (bytes)' },
   { key: 'mPenalty',      label: 'Miss penalty (cycles)',     min: 1, max: 99 },
   { key: 'mIssueTime',    label: 'Memory issue time (cycles)', min: 1, max: 99 },
   { key: 'nFillBuffers',  label: 'Fill buffers',              min: 1, max: 32 },
@@ -74,6 +76,11 @@ export function validateCacheConfig(cfg, instructionList = [], edited = 'mPenalt
       errors.blkSize = { text: "No block size can hold this program's largest {size}-byte memory access", args: { size: getLargestMemoryAccessSize(instructionList) } }
     else if (!allowed.includes(size))
       errors.blkSize = { text: 'One of {sizes} bytes (at least the largest memory access of the program)', args: { sizes: allowed.join(', ') } }
+    // a miss takes a line of the cache and a fill buffer (and a dirty victim, a write buffer): more
+    // buffers than lines could never be used
+    for (const key of ['nFillBuffers', 'nWriteBuffers'])
+      if (!errors[key] && !errors.nBlocks && int(cfg[key]) > int(cfg.nBlocks))
+        errors[key] = { text: 'It cannot be greater than the number of cache lines ({n})', args: { n: int(cfg.nBlocks) } }
     if (!errors.mPenalty && !errors.mIssueTime && int(cfg.mPenalty) < int(cfg.mIssueTime)) {
       if (edited === 'mIssueTime')
         errors.mIssueTime = { text: 'It cannot be greater than the miss penalty ({n})', args: { n: int(cfg.mPenalty) } }

@@ -10,7 +10,7 @@
     "es": "<p>Una búsqueda binaria cuyos LOAD dependen unos de otros: por qué no ayudan el ROB ni el prefetcher por hardware, y qué gana y qué cuesta el prefetch por software (distancia, fill buffers, contaminación).</p>",
     "ca": "<p>Una cerca binària els LOAD de la qual depenen els uns dels altres: per què no ajuden ni el ROB ni el prefetcher per maquinari, i què guanya i què costa el prefetch per programari (distància, fill buffers, contaminació).</p>"
   },
-  "version": 8,
+  "version": 9,
   "programs": [
     {
       "name": "BSEARCH",
@@ -64,6 +64,12 @@
           "role": "condition",
           "type": "INT",
           "size": "word"
+        },
+        {
+          "name": "b_new",
+          "role": "data",
+          "type": "INT",
+          "size": "word"
         }
       ],
       "instruction_list": [
@@ -107,14 +113,26 @@
           "cLine": 6
         },
         {
-          "text": "b = lt ? b+h : b",
+          "text": "b_new = b+h",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "b_new",
+          "source1": "b",
+          "source2": "h",
+          "source3": "",
+          "constant": "",
+          "cLine": 6
+        },
+        {
+          "text": "b = lt ? b_new : b",
           "type": "INT",
           "oper": "ARITH",
           "size": "word",
           "destin": "b",
           "source1": "lt",
-          "source2": "b",
-          "source3": "h",
+          "source2": "b_new",
+          "source3": "b",
           "constant": "",
           "cLine": 6
         },
@@ -215,6 +233,12 @@
           "role": "condition",
           "type": "INT",
           "size": "word"
+        },
+        {
+          "name": "b_new",
+          "role": "data",
+          "type": "INT",
+          "size": "word"
         }
       ],
       "instruction_list": [
@@ -292,14 +316,26 @@
           "cLine": 8
         },
         {
-          "text": "b = lt ? b+h : b",
+          "text": "b_new = b+h",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "b_new",
+          "source1": "b",
+          "source2": "h",
+          "source3": "",
+          "constant": "",
+          "cLine": 8
+        },
+        {
+          "text": "b = lt ? b_new : b",
           "type": "INT",
           "oper": "ARITH",
           "size": "word",
           "destin": "b",
           "source1": "lt",
-          "source2": "b",
-          "source3": "h",
+          "source2": "b_new",
+          "source3": "b",
           "constant": "",
           "cLine": 8
         },
@@ -398,6 +434,12 @@
         {
           "name": "c",
           "role": "condition",
+          "type": "INT",
+          "size": "word"
+        },
+        {
+          "name": "b_new",
+          "role": "data",
           "type": "INT",
           "size": "word"
         }
@@ -511,14 +553,26 @@
           "cLine": 10
         },
         {
-          "text": "b = lt ? b+h : b",
+          "text": "b_new = b+h",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "b_new",
+          "source1": "b",
+          "source2": "h",
+          "source3": "",
+          "constant": "",
+          "cLine": 10
+        },
+        {
+          "text": "b = lt ? b_new : b",
           "type": "INT",
           "oper": "ARITH",
           "size": "word",
           "destin": "b",
           "source1": "lt",
-          "source2": "b",
-          "source3": "h",
+          "source2": "b_new",
+          "source3": "b",
           "constant": "",
           "cLine": 10
         },
@@ -649,6 +703,12 @@
           "role": "read-only",
           "type": "INT",
           "size": "word"
+        },
+        {
+          "name": "b_new",
+          "role": "data",
+          "type": "INT",
+          "size": "word"
         }
       ],
       "instruction_list": [
@@ -692,14 +752,26 @@
           "cLine": 8
         },
         {
-          "text": "b = lt ? b+h : b",
+          "text": "b_new = b+h",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "b_new",
+          "source1": "b",
+          "source2": "h",
+          "source3": "",
+          "constant": "",
+          "cLine": 8
+        },
+        {
+          "text": "b = lt ? b_new : b",
           "type": "INT",
           "oper": "ARITH",
           "size": "word",
           "destin": "b",
           "source1": "lt",
-          "source2": "b",
-          "source3": "h",
+          "source2": "b_new",
+          "source3": "b",
           "constant": "",
           "cLine": 8
         },
@@ -926,6 +998,12 @@
           "role": "read-only",
           "type": "INT",
           "size": "word"
+        },
+        {
+          "name": "b_new",
+          "role": "data",
+          "type": "INT",
+          "size": "word"
         }
       ],
       "instruction_list": [
@@ -1003,14 +1081,26 @@
           "cLine": 10
         },
         {
-          "text": "b = lt ? b+h : b",
+          "text": "b_new = b+h",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "b_new",
+          "source1": "b",
+          "source2": "h",
+          "source3": "",
+          "constant": "",
+          "cLine": 10
+        },
+        {
+          "text": "b = lt ? b_new : b",
           "type": "INT",
           "oper": "ARITH",
           "size": "word",
           "destin": "b",
           "source1": "lt",
-          "source2": "b",
-          "source3": "h",
+          "source2": "b_new",
+          "source3": "b",
           "constant": "",
           "cLine": 10
         },
@@ -1237,6 +1327,12 @@
           "role": "read-only",
           "type": "INT",
           "size": "word"
+        },
+        {
+          "name": "b_new",
+          "role": "data",
+          "type": "INT",
+          "size": "word"
         }
       ],
       "instruction_list": [
@@ -1348,14 +1444,26 @@
           "cLine": 12
         },
         {
-          "text": "b = lt ? b+h : b",
+          "text": "b_new = b+h",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "b_new",
+          "source1": "b",
+          "source2": "h",
+          "source3": "",
+          "constant": "",
+          "cLine": 12
+        },
+        {
+          "text": "b = lt ? b_new : b",
           "type": "INT",
           "oper": "ARITH",
           "size": "word",
           "destin": "b",
           "source1": "lt",
-          "source2": "b",
-          "source3": "h",
+          "source2": "b_new",
+          "source3": "b",
           "constant": "",
           "cLine": 12
         },
@@ -1678,9 +1786,9 @@
           "ca": "Lliçó 3: prefetch per programari en una cerca binària"
         },
         "description": {
-          "en": "<p>The function <b>search</b> looks for a key in a sorted vector A of <b>2<sup>16</sup> = 65,536 ints</b> (256 KB): each iteration compares the key with the middle element of the interval, and keeps one half. After N = 16 iterations, b is the position of the key.</p><p>The cache of the processor has 32 lines of 64 bytes (2 KB): almost all the vector is in main memory. Each iteration reads <b>one element far from the previous one</b>, so most of the reads miss, and nobody can guess the next address... except the program itself.</p><p><b>Contents</b> of the lesson: do its three parts in order. At the end of each part you come back to this card.</p>",
-          "es": "<p>La función <b>search</b> busca una clave en un vector ordenado A de <b>2<sup>16</sup> = 65.536 ints</b> (256 KB): cada iteración compara la clave con el elemento central del intervalo y se queda con una mitad. Después de N = 16 iteraciones, b es la posición de la clave.</p><p>La cache del procesador tiene 32 líneas de 64 bytes (2 KB): casi todo el vector está en la memoria principal. Cada iteración lee <b>un elemento lejos del anterior</b>, así que la mayoría de las lecturas fallan, y nadie puede adivinar la dirección siguiente... salvo el propio programa.</p><p><b>Contenido</b> de la lección: haz sus tres partes en orden. Al final de cada parte vuelves a esta tarjeta.</p>",
-          "ca": "<p>La funció <b>search</b> busca una clau en un vector ordenat A de <b>2<sup>16</sup> = 65.536 ints</b> (256 KB): cada iteració compara la clau amb l'element central de l'interval i es queda amb una meitat. Després de N = 16 iteracions, b és la posició de la clau.</p><p>La cache del processador té 32 línies de 64 bytes (2 KB): gairebé tot el vector és a la memòria principal. Cada iteració llegeix <b>un element lluny de l'anterior</b>, així que la majoria de les lectures fallen, i ningú no pot endevinar l'adreça següent... tret del mateix programa.</p><p><b>Contingut</b> de la lliçó: fes les seves tres parts en ordre. Al final de cada part tornes a aquesta targeta.</p>"
+          "en": "<p>The function <b>search</b> looks for a key in a sorted vector A of <b>2<sup>16</sup> = 65,536 ints</b> (256 KB): each iteration compares the key with the middle element of the interval, and keeps one half. After N = 16 iterations, b is the position of the key.</p><p>The cache of the processor has 32 lines of 64 bytes (2 KB): only a very small part of the vector can be kept in the cache memory. Each iteration reads <b>one element far from the previous one</b>, so most of the reads miss the cache, and nobody can guess the next address... except the program itself.</p><p><b>Contents</b> of the lesson: do its three parts in order. At the end of each part you come back to this card.</p>",
+          "es": "<p>La función <b>search</b> busca una clave en un vector ordenado A de <b>2<sup>16</sup> = 65.536 ints</b> (256 KB): cada iteración compara la clave con el elemento central del intervalo y se queda con una mitad. Después de N = 16 iteraciones, b es la posición de la clave.</p><p>La cache del procesador tiene 32 líneas de 64 bytes (2 KB): solo una parte muy pequeña del vector puede guardarse en la memoria cache. Cada iteración lee <b>un elemento lejos del anterior</b>, así que la mayoría de las lecturas fallan en la cache, y nadie puede adivinar la dirección siguiente... salvo el propio programa.</p><p><b>Contenido</b> de la lección: haz sus tres partes en orden. Al final de cada parte vuelves a esta tarjeta.</p>",
+          "ca": "<p>La funció <b>search</b> busca una clau en un vector ordenat A de <b>2<sup>16</sup> = 65.536 ints</b> (256 KB): cada iteració compara la clau amb l'element central de l'interval i es queda amb una meitat. Després de N = 16 iteracions, b és la posició de la clau.</p><p>La cache del processador té 32 línies de 64 bytes (2 KB): només una part molt petita del vector es pot desar a la memòria cache. Cada iteració llegeix <b>un element lluny de l'anterior</b>, així que la majoria de les lectures fallen a la cache, i ningú no pot endevinar l'adreça següent... tret del mateix programa.</p><p><b>Contingut</b> de la lliçó: fes les seves tres parts en ordre. Al final de cada part tornes a aquesta targeta.</p>"
         },
         "actions": [
           "revertProcessor",
@@ -1755,9 +1863,9 @@
           "ca": "Una cadena a través de la memòria"
         },
         "description": {
-          "en": "<p>Look at the instructions of the program BSEARCH. The compiler does not use a conditional branch: <b>b = lt ? b+h : b</b> is a conditional move (cmov), so there are no mispredictions.</p><p>But there is a chain: the LOAD <b>t = A[b+h]</b> needs b; the comparison needs t; the cmov gives the new b, which the LOAD of the next iteration needs. <b>The address of each LOAD depends on the data read by the previous LOAD.</b></p>",
-          "es": "<p>Mira las instrucciones del programa BSEARCH. El compilador no usa un salto condicional: <b>b = lt ? b+h : b</b> es un movimiento condicional (cmov), así que no hay malas predicciones.</p><p>Pero hay una cadena: el LOAD <b>t = A[b+h]</b> necesita b; la comparación necesita t; el cmov da la b nueva, que necesita el LOAD de la iteración siguiente. <b>La dirección de cada LOAD depende del dato leído por el LOAD anterior.</b></p>",
-          "ca": "<p>Mira les instruccions del programa BSEARCH. El compilador no fa servir un salt condicional: <b>b = lt ? b+h : b</b> és un moviment condicional (cmov), així que no hi ha males prediccions.</p><p>Però hi ha una cadena: el LOAD <b>t = A[b+h]</b> necessita b; la comparació necessita t; el cmov dona la b nova, que necessita el LOAD de la iteració següent. <b>L'adreça de cada LOAD depèn de la dada llegida pel LOAD anterior.</b></p>"
+          "en": "<p>Look at the instructions of the program BSEARCH. The compiler does not use a conditional branch: <b>b_new = b+h</b> computes the start of the upper half, and <b>b = lt ? b_new : b</b> is a conditional move (cmov) that chooses between b_new and b, so there are no mispredictions.</p><p>But there is a chain: the LOAD <b>t = A[b+h]</b> needs b; the comparison needs t; the cmov gives the new b, which the LOAD of the next iteration needs. <b>The address of each LOAD depends on the data read by the previous LOAD.</b></p><p>In the Program panel, the chain is marked: in each instruction, its <span style=\"background:#fde0dc;color:#8e1b1b;padding:0 3px;border-radius:3px\">input</span> in the chain and its <span style=\"background:#dce8fb;color:#0d3c8c;padding:0 3px;border-radius:3px\">output</span>. The addition b_new = b+h is out of the chain: it only needs b and h, and the cmov does not wait for it longer than for lt.</p>",
+          "es": "<p>Mira las instrucciones del programa BSEARCH. El compilador no usa un salto condicional: <b>b_new = b+h</b> calcula el principio de la mitad superior, y <b>b = lt ? b_new : b</b> es un movimiento condicional (cmov) que elige entre b_new y b, así que no hay malas predicciones.</p><p>Pero hay una cadena: el LOAD <b>t = A[b+h]</b> necesita b; la comparación necesita t; el cmov da la b nueva, que necesita el LOAD de la iteración siguiente. <b>La dirección de cada LOAD depende del dato leído por el LOAD anterior.</b></p><p>En el panel del programa, la cadena está marcada: en cada instrucción, su <span style=\"background:#fde0dc;color:#8e1b1b;padding:0 3px;border-radius:3px\">entrada</span> en la cadena y su <span style=\"background:#dce8fb;color:#0d3c8c;padding:0 3px;border-radius:3px\">salida</span>. La suma b_new = b+h está fuera de la cadena: solo necesita b y h, y el cmov no la espera más que a lt.</p>",
+          "ca": "<p>Mira les instruccions del programa BSEARCH. El compilador no fa servir un salt condicional: <b>b_new = b+h</b> calcula el principi de la meitat superior, i <b>b = lt ? b_new : b</b> és un moviment condicional (cmov) que tria entre b_new i b, així que no hi ha males prediccions.</p><p>Però hi ha una cadena: el LOAD <b>t = A[b+h]</b> necessita b; la comparació necessita t; el cmov dona la b nova, que necessita el LOAD de la iteració següent. <b>L'adreça de cada LOAD depèn de la dada llegida pel LOAD anterior.</b></p><p>Al panell del programa, la cadena està marcada: a cada instrucció, la seva <span style=\"background:#fde0dc;color:#8e1b1b;padding:0 3px;border-radius:3px\">entrada</span> a la cadena i la seva <span style=\"background:#dce8fb;color:#0d3c8c;padding:0 3px;border-radius:3px\">sortida</span>. La suma b_new = b+h és fora de la cadena: només necessita b i h, i el cmov no l'espera més que lt.</p>"
         },
         "actions": [
           "revertProcessor",
@@ -1771,6 +1879,11 @@
         ],
         "next": [
           "q-chain"
+        ],
+        "chain": [
+          1,
+          2,
+          4
         ]
       },
       {
@@ -1791,9 +1904,9 @@
           "ca": "El temps mínim"
         },
         "questionText": {
-          "en": "<p>The <b>Static Analysis</b> panel assumes that every LOAD hits. What is the <b>minimum time per iteration</b> of the program BSEARCH? The dependence graph shows one iteration; close it to see the bounds.</p>",
-          "es": "<p>El panel de <b>Análisis estático</b> supone que todos los LOAD aciertan. ¿Cuál es el <b>tiempo mínimo por iteración</b> del programa BSEARCH? El grafo de dependencias muestra una iteración; ciérralo para ver las cotas.</p>",
-          "ca": "<p>El panell d'<b>Anàlisi estàtica</b> suposa que tots els LOAD encerten. Quin és el <b>temps mínim per iteració</b> del programa BSEARCH? El graf de dependències mostra una iteració; tanca'l per veure les cotes.</p>"
+          "en": "<p>The <b>Static Analysis</b> panel assumes that every LOAD hits. What is the <b>minimum time per iteration</b> of the program BSEARCH?</p>",
+          "es": "<p>El panel de <b>Análisis estático</b> supone que todos los LOAD aciertan. ¿Cuál es el <b>tiempo mínimo por iteración</b> del programa BSEARCH?</p>",
+          "ca": "<p>El panell d'<b>Anàlisi estàtica</b> suposa que tots els LOAD encerten. Quin és el <b>temps mínim per iteració</b> del programa BSEARCH?</p>"
         },
         "numericFields": [
           {
@@ -1854,7 +1967,8 @@
         ],
         "next": [
           "q-base"
-        ]
+        ],
+        "graphWindow": "bottom-left"
       },
       {
         "id": "q-base",
@@ -2412,7 +2526,8 @@
           "sidePanel:hide",
           "switchTo:timelineComponent",
           "timeline:view=detailed",
-          "timeline:critical=off"
+          "timeline:critical=off",
+          "timeline:details=off"
         ],
         "next": [
           "q-pf2"
@@ -2447,7 +2562,7 @@
               "es": "Ciclos de reloj",
               "ca": "Cicles de rellotge"
             },
-            "value": 141,
+            "value": 142,
             "tolerance": 3,
             "unit": {
               "en": "cycles",
@@ -2455,9 +2570,9 @@
               "ca": "cicles"
             },
             "correct": {
-              "en": "Right: 141 cycles, close to the 112 of the chain with hits: almost all the prefetches arrive in time (1 late).",
-              "es": "Correcto: 141 ciclos, cerca de los 112 de la cadena con aciertos: casi todos los prefetches llegan a tiempo (1 tardío).",
-              "ca": "Correcte: 141 cicles, a prop dels 112 de la cadena amb encerts: gairebé tots els prefetches arriben a temps (1 tardà)."
+              "en": "Right: 142 cycles, close to the 112 of the chain with hits: almost all the prefetches arrive in time (1 late).",
+              "es": "Correcto: 142 ciclos, cerca de los 112 de la cadena con aciertos: casi todos los prefetches llegan a tiempo (1 tardío).",
+              "ca": "Correcte: 142 cicles, a prop dels 112 de la cadena amb encerts: gairebé tots els prefetches arriben a temps (1 tardà)."
             },
             "wrong": {
               "en": "Simulate, and read Clock cycles in the Simulation panel.",
@@ -2581,9 +2696,9 @@
               "target": "#cycles-output",
               "ms": 2200,
               "say": {
-                "en": "With 8 fill buffers: <b>141 cycles</b>.",
-                "es": "Con 8 fill buffers: <b>141 ciclos</b>.",
-                "ca": "Amb 8 fill buffers: <b>141 cicles</b>."
+                "en": "With 8 fill buffers: <b>142 cycles</b>.",
+                "es": "Con 8 fill buffers: <b>142 ciclos</b>.",
+                "ca": "Amb 8 fill buffers: <b>142 cicles</b>."
               }
             },
             {
@@ -2652,9 +2767,9 @@
               "target": "#cycles-output",
               "ms": 2200,
               "say": {
-                "en": "With 4 fill buffers: <b>173 cycles</b>.",
-                "es": "Con 4 fill buffers: <b>173 ciclos</b>.",
-                "ca": "Amb 4 fill buffers: <b>173 cicles</b>."
+                "en": "With 4 fill buffers: <b>174 cycles</b>.",
+                "es": "Con 4 fill buffers: <b>174 ciclos</b>.",
+                "ca": "Amb 4 fill buffers: <b>174 cicles</b>."
               }
             },
             {
@@ -2723,9 +2838,9 @@
               "target": "#cycles-output",
               "ms": 2200,
               "say": {
-                "en": "With 2 fill buffers: <b>279 cycles</b>.",
-                "es": "Con 2 fill buffers: <b>279 ciclos</b>.",
-                "ca": "Amb 2 fill buffers: <b>279 cicles</b>."
+                "en": "With 2 fill buffers: <b>244 cycles</b>.",
+                "es": "Con 2 fill buffers: <b>244 ciclos</b>.",
+                "ca": "Amb 2 fill buffers: <b>244 cicles</b>."
               }
             },
             {
@@ -2743,9 +2858,9 @@
               "target": ".results-table",
               "ms": 5500,
               "say": {
-                "en": "The stored results, in order: 8, 4 and 2 fill buffers give 8.81, 10.81 and 17.44 cycles per iteration (141, 173 and 279 cycles). Without prefetching, the program BSEARCH took 16.25 (260 cycles).",
-                "es": "Los resultados guardados, en orden: 8, 4 y 2 fill buffers dan 8,81, 10,81 y 17,44 ciclos por iteración (141, 173 y 279 ciclos). Sin prefetch, el programa BSEARCH tardaba 16,25 (260 ciclos).",
-                "ca": "Els resultats desats, en ordre: 8, 4 i 2 fill buffers donen 8,81, 10,81 i 17,44 cicles per iteració (141, 173 i 279 cicles). Sense prefetch, el programa BSEARCH trigava 16,25 (260 cicles)."
+                "en": "The stored results, in order: 8, 4 and 2 fill buffers give 8.88, 10.88 and 15.25 cycles per iteration (142, 174 and 244 cycles). Without prefetching, the program BSEARCH took 16.25 (260 cycles).",
+                "es": "Los resultados guardados, en orden: 8, 4 y 2 fill buffers dan 8,88, 10,88 y 15,25 ciclos por iteración (142, 174 y 244 ciclos). Sin prefetch, el programa BSEARCH tardaba 16,25 (260 ciclos).",
+                "ca": "Els resultats desats, en ordre: 8, 4 i 2 fill buffers donen 8,88, 10,88 i 15,25 cicles per iteració (142, 174 i 244 cicles). Sense prefetch, el programa BSEARCH trigava 16,25 (260 cicles)."
               }
             }
           ],
@@ -2783,22 +2898,22 @@
           "ca": "I els fill buffers?"
         },
         "questionText": {
-          "en": "<p>With 4 fill buffers, the program BSEARCH-pf2 takes 173 cycles, and with 2, 279: worse than without prefetching (260). Why?</p>",
-          "es": "<p>Con 4 fill buffers, el programa BSEARCH-pf2 tarda 173 ciclos, y con 2, 279: peor que sin prefetch (260). ¿Por qué?</p>",
-          "ca": "<p>Amb 4 fill buffers, el programa BSEARCH-pf2 triga 173 cicles, i amb 2, 279: pitjor que sense prefetch (260). Per què?</p>"
+          "en": "<p>With 4 fill buffers, the program BSEARCH-pf2 takes 174 cycles, and with 2, 244: almost as without prefetching (260). Why does prefetching gain so little with 2 fill buffers?</p>",
+          "es": "<p>Con 4 fill buffers, el programa BSEARCH-pf2 tarda 174 ciclos, y con 2, 244: casi como sin prefetch (260). ¿Por qué el prefetch gana tan poco con 2 fill buffers?</p>",
+          "ca": "<p>Amb 4 fill buffers, el programa BSEARCH-pf2 triga 174 cicles, i amb 2, 244: gairebé com sense prefetch (260). Per què el prefetch guanya tan poc amb 2 fill buffers?</p>"
         },
         "answers": [
           {
             "text": {
-              "en": "Each iteration sends up to 4 prefetch requests, and each one keeps a fill buffer about 13 cycles: with few fill buffers the prefetches wait and arrive late, and the requests that will not be used take the fill buffers that the misses of the LOADs need",
-              "es": "Cada iteración envía hasta 4 peticiones de prefetch, y cada una ocupa un fill buffer unos 13 ciclos: con pocos fill buffers los prefetch esperan y llegan tarde, y las peticiones que no se usarán ocupan los fill buffers que necesitan los fallos de los LOAD",
-              "ca": "Cada iteració envia fins a 4 peticions de prefetch, i cadascuna ocupa un fill buffer uns 13 cicles: amb pocs fill buffers els prefetch esperen i arriben tard, i les peticions que no es faran servir ocupen els fill buffers que necessiten les fallades dels LOAD"
+              "en": "Each iteration sends up to 4 prefetch requests, and each one keeps a fill buffer about 13 cycles: with few fill buffers the prefetches wait for one, and a PREFETCH that waits is cancelled when a LOAD misses (the misses of the LOADs have priority): few blocks are prefetched, and the LOADs miss again",
+              "es": "Cada iteración envía hasta 4 peticiones de prefetch, y cada una ocupa un fill buffer unos 13 ciclos: con pocos fill buffers los prefetch esperan uno, y un PREFETCH que espera se anula cuando falla un LOAD (los fallos de los LOAD tienen prioridad): se traen pocos bloques por adelantado, y los LOAD vuelven a fallar",
+              "ca": "Cada iteració envia fins a 4 peticions de prefetch, i cadascuna ocupa un fill buffer uns 13 cicles: amb pocs fill buffers els prefetch n'esperen un, i un PREFETCH que espera s'anul·la quan falla un LOAD (les fallades dels LOAD tenen prioritat): es porten pocs blocs per avançat, i els LOAD tornen a fallar"
             },
             "isCorrect": true,
             "explanation": {
-              "en": "Yes: the fill buffers limit the requests in progress. With 2, the 3 useless prefetches of each iteration delay the miss of the LOAD, and prefetching is worse than nothing.",
-              "es": "Sí: los fill buffers limitan las peticiones en curso. Con 2, los 3 prefetch inútiles de cada iteración retrasan el fallo del LOAD, y el prefetch es peor que nada.",
-              "ca": "Sí: els fill buffers limiten les peticions en curs. Amb 2, els 3 prefetch inútils de cada iteració retarden la fallada del LOAD, i el prefetch és pitjor que res."
+              "en": "Yes: the fill buffers limit the requests in progress. With 2, 27 of the 64 PREFETCH are cancelled and only 15 requests reach memory (3 useful): most LOADs miss as without prefetching.",
+              "es": "Sí: los fill buffers limitan las peticiones en curso. Con 2, se anulan 27 de los 64 PREFETCH y solo 15 peticiones llegan a la memoria (3 útiles): la mayoría de los LOAD fallan como sin prefetch.",
+              "ca": "Sí: els fill buffers limiten les peticions en curs. Amb 2, s'anul·len 27 dels 64 PREFETCH i només 15 peticions arriben a la memòria (3 útils): la majoria dels LOAD fallen com sense prefetch."
             }
           },
           {
@@ -2830,9 +2945,9 @@
         ],
         "help": {
           "hint": {
-            "en": "How many requests does each iteration of the program BSEARCH-pf2 send, and how many of them are used? How long does each one keep its fill buffer?",
-            "es": "¿Cuántas peticiones envía cada iteración del programa BSEARCH-pf2, y cuántas se usan? ¿Cuánto tiempo ocupa cada una su fill buffer?",
-            "ca": "Quantes peticions envia cada iteració del programa BSEARCH-pf2, i quantes se'n fan servir? Quant de temps ocupa cadascuna el seu fill buffer?"
+            "en": "How many requests does each iteration of the program BSEARCH-pf2 send, and how many of them are used? How long does each one keep its fill buffer? Look at the line PREFETCH instructions of the Simulation panel: requests and cancelled.",
+            "es": "¿Cuántas peticiones envía cada iteración del programa BSEARCH-pf2, y cuántas se usan? ¿Cuánto tiempo ocupa cada una su fill buffer? Mira la línea PREFETCH instructions del panel de simulación: peticiones y anulados.",
+            "ca": "Quantes peticions envia cada iteració del programa BSEARCH-pf2, i quantes se'n fan servir? Quant de temps ocupa cadascuna el seu fill buffer? Mira la línia PREFETCH instructions del panell de simulació: peticions i anul·lats."
           }
         },
         "actions": [
@@ -2861,9 +2976,9 @@
           "ca": "Conclusions"
         },
         "description": {
-          "en": "<p>The program itself knows the possible addresses of the next iterations, and can request them with <b>PREFETCH</b> instructions, which do not wait for their block. One iteration ahead (program BSEARCH-pf1), a search goes from 260 to <b>156 cycles</b>, but most prefetches are late: the 7 cycles of an iteration are less than the 12 of memory. Two iterations ahead (program BSEARCH-pf2), the blocks arrive in time: <b>141 cycles</b>, close to the 112 of the chain with hits.</p><p>The rule: iterations ahead × time per iteration ≥ latency of memory. But k iterations ahead there are 2<sup>k</sup> candidates and only one is right: 3 of every 4 requests of the program BSEARCH-pf2 are not used, and they take the fill buffers. With 4 fill buffers it takes 173 cycles, and with 2, <b>279</b>: worse than without prefetching.</p>",
-          "es": "<p>El propio programa conoce las direcciones posibles de las iteraciones siguientes, y puede pedirlas con instrucciones <b>PREFETCH</b>, que no esperan a su bloque. Una iteración por delante (programa BSEARCH-pf1), una búsqueda pasa de 260 a <b>156 ciclos</b>, pero la mayoría de los prefetch llegan tarde: los 7 ciclos de una iteración son menos que los 12 de la memoria. Dos iteraciones por delante (programa BSEARCH-pf2), los bloques llegan a tiempo: <b>141 ciclos</b>, cerca de los 112 de la cadena con aciertos.</p><p>La regla: iteraciones por delante × tiempo por iteración ≥ latencia de la memoria. Pero k iteraciones por delante hay 2<sup>k</sup> candidatos y solo uno es el bueno: 3 de cada 4 peticiones del programa BSEARCH-pf2 no se usan, y ocupan los fill buffers. Con 4 fill buffers tarda 173 ciclos, y con 2, <b>279</b>: peor que sin prefetch.</p>",
-          "ca": "<p>El mateix programa coneix les adreces possibles de les iteracions següents, i les pot demanar amb instruccions <b>PREFETCH</b>, que no esperen el seu bloc. Una iteració per davant (programa BSEARCH-pf1), una cerca passa de 260 a <b>156 cicles</b>, però la majoria dels prefetch arriben tard: els 7 cicles d'una iteració són menys que els 12 de la memòria. Dues iteracions per davant (programa BSEARCH-pf2), els blocs arriben a temps: <b>141 cicles</b>, a prop dels 112 de la cadena amb encerts.</p><p>La regla: iteracions per davant × temps per iteració ≥ latència de la memòria. Però k iteracions per davant hi ha 2<sup>k</sup> candidats i només un és el bo: 3 de cada 4 peticions del programa BSEARCH-pf2 no es fan servir, i ocupen els fill buffers. Amb 4 fill buffers triga 173 cicles, i amb 2, <b>279</b>: pitjor que sense prefetch.</p>"
+          "en": "<p>The program itself knows the possible addresses of the next iterations, and can request them with <b>PREFETCH</b> instructions, which do not wait for their block. One iteration ahead (program BSEARCH-pf1), a search goes from 260 to <b>156 cycles</b>, but most prefetches are late: the 7 cycles of an iteration are less than the 12 of memory. Two iterations ahead (program BSEARCH-pf2), the blocks arrive in time: <b>142 cycles</b>, close to the 112 of the chain with hits.</p><p>The rule: iterations ahead × time per iteration ≥ latency of memory. But k iterations ahead there are 2<sup>k</sup> candidates and only one is right: 3 of every 4 requests of the program BSEARCH-pf2 are not used, and they take the fill buffers. With 4 fill buffers it takes 174 cycles, and with 2, <b>244</b>: almost as without prefetching, because a PREFETCH that waits for a fill buffer is cancelled when a LOAD misses.</p>",
+          "es": "<p>El propio programa conoce las direcciones posibles de las iteraciones siguientes, y puede pedirlas con instrucciones <b>PREFETCH</b>, que no esperan a su bloque. Una iteración por delante (programa BSEARCH-pf1), una búsqueda pasa de 260 a <b>156 ciclos</b>, pero la mayoría de los prefetch llegan tarde: los 7 ciclos de una iteración son menos que los 12 de la memoria. Dos iteraciones por delante (programa BSEARCH-pf2), los bloques llegan a tiempo: <b>142 ciclos</b>, cerca de los 112 de la cadena con aciertos.</p><p>La regla: iteraciones por delante × tiempo por iteración ≥ latencia de la memoria. Pero k iteraciones por delante hay 2<sup>k</sup> candidatos y solo uno es el bueno: 3 de cada 4 peticiones del programa BSEARCH-pf2 no se usan, y ocupan los fill buffers. Con 4 fill buffers tarda 174 ciclos, y con 2, <b>244</b>: casi como sin prefetch, porque un PREFETCH que espera un fill buffer se anula cuando falla un LOAD.</p>",
+          "ca": "<p>El mateix programa coneix les adreces possibles de les iteracions següents, i les pot demanar amb instruccions <b>PREFETCH</b>, que no esperen el seu bloc. Una iteració per davant (programa BSEARCH-pf1), una cerca passa de 260 a <b>156 cicles</b>, però la majoria dels prefetch arriben tard: els 7 cicles d'una iteració són menys que els 12 de la memòria. Dues iteracions per davant (programa BSEARCH-pf2), els blocs arriben a temps: <b>142 cicles</b>, a prop dels 112 de la cadena amb encerts.</p><p>La regla: iteracions per davant × temps per iteració ≥ latència de la memòria. Però k iteracions per davant hi ha 2<sup>k</sup> candidats i només un és el bo: 3 de cada 4 peticions del programa BSEARCH-pf2 no es fan servir, i ocupen els fill buffers. Amb 4 fill buffers triga 174 cicles, i amb 2, <b>244</b>: gairebé com sense prefetch, perquè un PREFETCH que espera un fill buffer s'anul·la quan falla un LOAD.</p>"
         },
         "actions": [
           "hide:processor",
@@ -2899,9 +3014,9 @@
           "ca": "Moltes cerques"
         },
         "description": {
-          "en": "<p>A program usually searches many keys in the same vector. The program <b>BSEARCH20</b> receives a vector IN of 20 keys and writes in a vector OUT the position of each one (or of the smallest element greater than the key): an outer loop around the search (its C code is in the Program panel). RVCAT simulates the outer loop with <b>Rep = 20</b>: after the inner loop, instructions 7–13 write OUT[i], increment i, read the next key IN[i], prepare b and n for the next search, and jump back. The processor has 8 fill buffers again.</p><p>Two things change. The first iterations of all the searches read the same elements (the middle of the vector, then one of the two quarters...): their blocks <b>stay in the cache</b>. And the searches are independent: while one search waits for a miss, the ROB can already hold the next one.</p>",
-          "es": "<p>Un programa suele buscar muchas claves en el mismo vector. El programa <b>BSEARCH20</b> recibe un vector IN de 20 claves y escribe en un vector OUT la posición de cada una (o la del menor elemento mayor que la clave): un bucle externo alrededor de la búsqueda (su código C está en el panel del programa). RVCAT simula el bucle externo con <b>Rep = 20</b>: después del bucle interno, las instrucciones 7–13 escriben OUT[i], incrementan i, leen la clave siguiente IN[i], preparan b y n para la búsqueda siguiente, y saltan al principio. El procesador vuelve a tener 8 fill buffers.</p><p>Cambian dos cosas. Las primeras iteraciones de todas las búsquedas leen los mismos elementos (el centro del vector, después uno de los dos cuartos...): sus bloques <b>se quedan en la cache</b>. Y las búsquedas son independientes: mientras una búsqueda espera un fallo, el ROB ya puede tener la siguiente.</p>",
-          "ca": "<p>Un programa sol cercar moltes claus al mateix vector. El programa <b>BSEARCH20</b> rep un vector IN de 20 claus i escriu en un vector OUT la posició de cadascuna (o la del menor element més gran que la clau): un bucle extern al voltant de la cerca (el seu codi C és al panell del programa). RVCAT simula el bucle extern amb <b>Rep = 20</b>: després del bucle intern, les instruccions 7–13 escriuen OUT[i], incrementen i, llegeixen la clau següent IN[i], preparen b i n per a la cerca següent, i salten al principi. El processador torna a tenir 8 fill buffers.</p><p>Canvien dues coses. Les primeres iteracions de totes les cerques llegeixen els mateixos elements (el centre del vector, després un dels dos quarts...): els seus blocs <b>es queden a la cache</b>. I les cerques són independents: mentre una cerca espera una fallada, el ROB ja pot tenir la següent.</p>"
+          "en": "<p>A program usually searches many keys in the same vector. The program <b>BSEARCH20</b> receives a vector IN of 20 keys and writes in a vector OUT the position of each one (or of the smallest element greater than the key): an outer loop around the search (its C code is in the Program panel). RVCAT simulates the outer loop with <b>Rep = 20</b>: after the inner loop, instructions 8–14 write OUT[i], increment i, read the next key IN[i], prepare b and n for the next search, and jump back. The processor has 8 fill buffers again.</p><p>Two things change. The first iterations of all the searches read the same elements (the middle of the vector, then one of the two quarters...): their blocks <b>stay in the cache</b>. And the searches are independent: while one search waits for a miss, the ROB can already hold the next one.</p>",
+          "es": "<p>Un programa suele buscar muchas claves en el mismo vector. El programa <b>BSEARCH20</b> recibe un vector IN de 20 claves y escribe en un vector OUT la posición de cada una (o la del menor elemento mayor que la clave): un bucle externo alrededor de la búsqueda (su código C está en el panel del programa). RVCAT simula el bucle externo con <b>Rep = 20</b>: después del bucle interno, las instrucciones 8–14 escriben OUT[i], incrementan i, leen la clave siguiente IN[i], preparan b y n para la búsqueda siguiente, y saltan al principio. El procesador vuelve a tener 8 fill buffers.</p><p>Cambian dos cosas. Las primeras iteraciones de todas las búsquedas leen los mismos elementos (el centro del vector, después uno de los dos cuartos...): sus bloques <b>se quedan en la cache</b>. Y las búsquedas son independientes: mientras una búsqueda espera un fallo, el ROB ya puede tener la siguiente.</p>",
+          "ca": "<p>Un programa sol cercar moltes claus al mateix vector. El programa <b>BSEARCH20</b> rep un vector IN de 20 claus i escriu en un vector OUT la posició de cadascuna (o la del menor element més gran que la clau): un bucle extern al voltant de la cerca (el seu codi C és al panell del programa). RVCAT simula el bucle extern amb <b>Rep = 20</b>: després del bucle intern, les instruccions 8–14 escriuen OUT[i], incrementen i, llegeixen la clau següent IN[i], preparen b i n per a la cerca següent, i salten al principi. El processador torna a tenir 8 fill buffers.</p><p>Canvien dues coses. Les primeres iteracions de totes les cerques llegeixen els mateixos elements (el centre del vector, després un dels dos quarts...): els seus blocs <b>es queden a la cache</b>. I les cerques són independents: mentre una cerca espera una fallada, el ROB ja pot tenir la següent.</p>"
         },
         "actions": [
           "hide:processor",
@@ -2947,7 +3062,7 @@
               "es": "Tiempo por iteración",
               "ca": "Temps per iteració"
             },
-            "value": 9.97,
+            "value": 10.95,
             "tolerance": 0.05,
             "unit": {
               "en": "cycles/iter",
@@ -2955,9 +3070,9 @@
               "ca": "cicles/iter"
             },
             "correct": {
-              "en": "Right: 9.97, much less than 16.25. Look at Misses per repetition: the first search has 14 (12 of A, and IN and OUT), the next ones about 10, because the top of the tree stays in the cache; and the ROB overlaps the end of a search with the start of the next one.",
-              "es": "Correcto: 9,97, mucho menos que 16,25. Mira Fallos por repetición: la primera búsqueda tiene 14 (12 de A, e IN y OUT), las siguientes unos 10, porque la parte de arriba del árbol se queda en la cache; y el ROB solapa el final de una búsqueda con el principio de la siguiente.",
-              "ca": "Correcte: 9,97, molt menys que 16,25. Mira Fallades per repetició: la primera cerca en té 14 (12 d'A, i IN i OUT), les següents unes 10, perquè la part de dalt de l'arbre es queda a la cache; i el ROB solapa el final d'una cerca amb el principi de la següent."
+              "en": "Right: 10.95, much less than 16.25. Look at Misses per repetition: the first search has 14 (12 of A, and IN and OUT), the next ones about 10, because the top of the tree stays in the cache; and the ROB overlaps the end of a search with the start of the next one.",
+              "es": "Correcto: 10,95, mucho menos que 16,25. Mira Fallos por repetición: la primera búsqueda tiene 14 (12 de A, e IN y OUT), las siguientes unos 10, porque la parte de arriba del árbol se queda en la cache; y el ROB solapa el final de una búsqueda con el principio de la siguiente.",
+              "ca": "Correcte: 10,95, molt menys que 16,25. Mira Fallades per repetició: la primera cerca en té 14 (12 d'A, i IN i OUT), les següents unes 10, perquè la part de dalt de l'arbre es queda a la cache; i el ROB solapa el final d'una cerca amb el principi de la següent."
             },
             "wrong": {
               "en": "Simulate, and read Cycles/iter in the Simulation panel.",
@@ -3025,7 +3140,7 @@
               "es": "Tiempo por iteración",
               "ca": "Temps per iteració"
             },
-            "value": 6.46,
+            "value": 6.92,
             "tolerance": 0.05,
             "unit": {
               "en": "cycles/iter",
@@ -3033,9 +3148,9 @@
               "ca": "cicles/iter"
             },
             "correct": {
-              "en": "Right: 6.46, 1.54 times faster than 9.97 (with one search it was 1.67): part of the latency was already hidden by the cache and by the ROB.",
-              "es": "Correcto: 6,46, 1,54 veces más rápido que 9,97 (con una búsqueda era 1,67): parte de la latencia ya la ocultaban la cache y el ROB.",
-              "ca": "Correcte: 6,46, 1,54 vegades més ràpid que 9,97 (amb una cerca era 1,67): part de la latència ja l'amagaven la cache i el ROB."
+              "en": "Right: 6.92, 1.58 times faster than 10.95 (with one search it was 1.67): part of the latency was already hidden by the cache and by the ROB.",
+              "es": "Correcto: 6,92, 1,58 veces más rápido que 10,95 (con una búsqueda era 1,67): parte de la latencia ya la ocultaban la cache y el ROB.",
+              "ca": "Correcte: 6,92, 1,58 vegades més ràpid que 10,95 (amb una cerca era 1,67): part de la latència ja l'amagaven la cache i el ROB."
             },
             "wrong": {
               "en": "Simulate, and read Cycles/iter in the Simulation panel.",
@@ -3092,9 +3207,9 @@
           "ca": "I dues iteracions per davant?"
         },
         "questionText": {
-          "en": "<p>Simulate the program BSEARCH20-pf2 (with the 4 prefetches of the program BSEARCH-pf2). What is the time per iteration? With one search, the program BSEARCH-pf2 was faster than the program BSEARCH-pf1 (141 cycles against 156).</p>",
-          "es": "<p>Simula el programa BSEARCH20-pf2 (con los 4 prefetch del programa BSEARCH-pf2). ¿Cuál es el tiempo por iteración? Con una búsqueda, el programa BSEARCH-pf2 era más rápido que el programa BSEARCH-pf1 (141 ciclos frente a 156).</p>",
-          "ca": "<p>Simula el programa BSEARCH20-pf2 (amb els 4 prefetch del programa BSEARCH-pf2). Quin és el temps per iteració? Amb una cerca, el programa BSEARCH-pf2 era més ràpid que el programa BSEARCH-pf1 (141 cicles davant de 156).</p>"
+          "en": "<p>Simulate the program BSEARCH20-pf2 (with the 4 prefetches of the program BSEARCH-pf2). What is the time per iteration? With one search, the program BSEARCH-pf2 was faster than the program BSEARCH-pf1 (142 cycles against 156).</p>",
+          "es": "<p>Simula el programa BSEARCH20-pf2 (con los 4 prefetch del programa BSEARCH-pf2). ¿Cuál es el tiempo por iteración? Con una búsqueda, el programa BSEARCH-pf2 era más rápido que el programa BSEARCH-pf1 (142 ciclos frente a 156).</p>",
+          "ca": "<p>Simula el programa BSEARCH20-pf2 (amb els 4 prefetch del programa BSEARCH-pf2). Quin és el temps per iteració? Amb una cerca, el programa BSEARCH-pf2 era més ràpid que el programa BSEARCH-pf1 (142 cicles davant de 156).</p>"
         },
         "numericFields": [
           {
@@ -3103,7 +3218,7 @@
               "es": "Tiempo por iteración",
               "ca": "Temps per iteració"
             },
-            "value": 7.48,
+            "value": 7.68,
             "tolerance": 0.05,
             "unit": {
               "en": "cycles/iter",
@@ -3111,9 +3226,9 @@
               "ca": "cicles/iter"
             },
             "correct": {
-              "en": "Right: 7.48, slower than the program BSEARCH20-pf1 (6.46) with 20 searches.",
-              "es": "Correcto: 7,48, más lento que el programa BSEARCH20-pf1 (6,46) con 20 búsquedas.",
-              "ca": "Correcte: 7,48, més lent que el programa BSEARCH20-pf1 (6,46) amb 20 cerques."
+              "en": "Right: 7.68, slower than the program BSEARCH20-pf1 (6.92) with 20 searches.",
+              "es": "Correcto: 7,68, más lento que el programa BSEARCH20-pf1 (6,92) con 20 búsquedas.",
+              "ca": "Correcte: 7,68, més lent que el programa BSEARCH20-pf1 (6,92) amb 20 cerques."
             },
             "wrong": {
               "en": "Simulate, and read Cycles/iter in the Simulation panel.",
@@ -3261,9 +3376,9 @@
           "ca": "Conclusions"
         },
         "description": {
-          "en": "<p>With <b>20 searches</b> in the same vector (program BSEARCH20), the top of the tree (the first elements that every search reads) stays in the cache, and the ROB overlaps the end of a search with the start of the next one: without prefetching, the time per iteration goes from 16.25 to <b>9.97</b> cycles.</p><p>Prefetching still helps, but less: the program BSEARCH20-pf1 takes 6.46 cycles per iteration (1.54 times faster; with one search it was 1.67). And the program BSEARCH20-pf2 is now <b>slower</b> (7.48): its prefetched blocks that are never used <b>pollute the cache</b> and evict the top of the tree, so every search misses again in its first iterations. The best prefetch distance depends on the context.</p>",
-          "es": "<p>Con <b>20 búsquedas</b> en el mismo vector (programa BSEARCH20), la parte de arriba del árbol (los primeros elementos que lee cada búsqueda) se queda en la cache, y el ROB solapa el final de una búsqueda con el principio de la siguiente: sin prefetch, el tiempo por iteración pasa de 16,25 a <b>9,97</b> ciclos.</p><p>El prefetch sigue ayudando, pero menos: el programa BSEARCH20-pf1 tarda 6,46 ciclos por iteración (1,54 veces más rápido; con una búsqueda era 1,67). Y el programa BSEARCH20-pf2 ahora es <b>más lento</b> (7,48): sus bloques traídos que nunca se usan <b>contaminan la cache</b> y expulsan la parte de arriba del árbol, así que cada búsqueda vuelve a fallar en sus primeras iteraciones. La mejor distancia de prefetch depende del contexto.</p>",
-          "ca": "<p>Amb <b>20 cerques</b> al mateix vector (programa BSEARCH20), la part de dalt de l'arbre (els primers elements que llegeix cada cerca) es queda a la cache, i el ROB solapa el final d'una cerca amb el principi de la següent: sense prefetch, el temps per iteració passa de 16,25 a <b>9,97</b> cicles.</p><p>El prefetch continua ajudant, però menys: el programa BSEARCH20-pf1 triga 6,46 cicles per iteració (1,54 vegades més ràpid; amb una cerca era 1,67). I el programa BSEARCH20-pf2 ara és <b>més lent</b> (7,48): els seus blocs portats que no es fan servir mai <b>contaminen la cache</b> i expulsen la part de dalt de l'arbre, així que cada cerca torna a fallar a les seves primeres iteracions. La millor distància de prefetch depèn del context.</p>"
+          "en": "<p>With <b>20 searches</b> in the same vector (program BSEARCH20), the top of the tree (the first elements that every search reads) stays in the cache, and the ROB overlaps the end of a search with the start of the next one: without prefetching, the time per iteration goes from 16.25 to <b>10.95</b> cycles.</p><p>Prefetching still helps, but less: the program BSEARCH20-pf1 takes 6.92 cycles per iteration (1.58 times faster; with one search it was 1.67). And the program BSEARCH20-pf2 is now <b>slower</b> (7.68): its prefetched blocks that are never used <b>pollute the cache</b> and evict the top of the tree, so every search misses again in its first iterations. The best prefetch distance depends on the context.</p>",
+          "es": "<p>Con <b>20 búsquedas</b> en el mismo vector (programa BSEARCH20), la parte de arriba del árbol (los primeros elementos que lee cada búsqueda) se queda en la cache, y el ROB solapa el final de una búsqueda con el principio de la siguiente: sin prefetch, el tiempo por iteración pasa de 16,25 a <b>10,95</b> ciclos.</p><p>El prefetch sigue ayudando, pero menos: el programa BSEARCH20-pf1 tarda 6,92 ciclos por iteración (1,58 veces más rápido; con una búsqueda era 1,67). Y el programa BSEARCH20-pf2 ahora es <b>más lento</b> (7,68): sus bloques traídos que nunca se usan <b>contaminan la cache</b> y expulsan la parte de arriba del árbol, así que cada búsqueda vuelve a fallar en sus primeras iteraciones. La mejor distancia de prefetch depende del contexto.</p>",
+          "ca": "<p>Amb <b>20 cerques</b> al mateix vector (programa BSEARCH20), la part de dalt de l'arbre (els primers elements que llegeix cada cerca) es queda a la cache, i el ROB solapa el final d'una cerca amb el principi de la següent: sense prefetch, el temps per iteració passa de 16,25 a <b>10,95</b> cicles.</p><p>El prefetch continua ajudant, però menys: el programa BSEARCH20-pf1 triga 6,92 cicles per iteració (1,58 vegades més ràpid; amb una cerca era 1,67). I el programa BSEARCH20-pf2 ara és <b>més lent</b> (7,68): els seus blocs portats que no es fan servir mai <b>contaminen la cache</b> i expulsen la part de dalt de l'arbre, així que cada cerca torna a fallar a les seves primeres iteracions. La millor distància de prefetch depèn del context.</p>"
         },
         "actions": [
           "sidePanel:show",

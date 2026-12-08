@@ -10,7 +10,7 @@
     "es": "<p>Los accesos de cinco programas a la cache, uno a uno y sin tiempo: fallos en frío y de capacidad, localidad espacial y temporal, strides, y una matriz guardada por filas o por columnas.</p>",
     "ca": "<p>Els accessos de cinc programes a la cache, un a un i sense temps: fallades en fred i de capacitat, localitat espacial i temporal, strides, i una matriu desada per files o per columnes.</p>"
   },
-  "version": 17,
+  "version": 18,
   "programs": [
     {
       "name": "Base",
@@ -1396,6 +1396,8 @@
           "switchTo:cacheTraceComponent",
           "sidePanel:show",
           "setProcessor:nBlocks=1",
+          "setProcessor:nFillBuffers=1",
+          "setProcessor:nWriteBuffers=1",
           "cacheTrace:step=0"
         ],
         "next": [

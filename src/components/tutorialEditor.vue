@@ -477,8 +477,8 @@ const validationInputSelectors = [
   { label: 'Check INT on Port0',    value: '#Port0-INT-check' },
   { label: 'Check BRANCH  on Port0', value: '#Port0-BRANCH-check' },
 
-  { label: 'Number of Blocks in cache',  value: '#cache-blocks' },
-  { label: 'Size of cache blocks',       value: '#block-size' },
+  { label: 'Number of cache lines',     value: '#cache-blocks' },
+  { label: 'Size of memory blocks',      value: '#block-size' },
   { label: 'Cache miss penalty',         value: '#miss-penalty' },
   { label: 'Cache miss issue time',      value: '#miss-issue-time' },
 

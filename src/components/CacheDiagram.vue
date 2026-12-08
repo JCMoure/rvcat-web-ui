@@ -53,7 +53,7 @@
       <g :class="{ 'cd-hl': hl('cache') }">
         <rect x="400" y="46" width="160" height="174" rx="8" class="cd-box cd-cache" />
         <text x="480" y="71" class="cd-title">{{ t('L1 cache') }}</text>
-        <text x="480" y="94" class="cd-value">{{ v('nBlocks') }} × {{ v('blkSize') }} B</text>
+        <text x="480" y="94" class="cd-value">{{ v('nBlocks') }} {{ t('lines') }} × {{ v('blkSize') }} B</text>
         <g v-for="k in 5" :key="k">
           <rect x="425" :y="88 + 21 * k" width="110" height="14" class="cd-line" />
         </g>
@@ -95,7 +95,7 @@
       <line x1="340" y1="188" x2="398" y2="188" class="cd-path" marker-end="url(#cd-arrow)" />
       <text x="282" y="238" class="cd-note">{{ t('written after retiring, in order: up to {n}/cycle if same block', { n: mem.stores }) }}</text>
 
-      <!-- cache -> fill buffers (miss, RFO); fill buffers -> cache (the block is installed) -->
+      <!-- cache -> fill buffers (miss); fill buffers -> cache (the block is installed) -->
       <line x1="560" y1="64" x2="638" y2="64" class="cd-path" marker-end="url(#cd-arrow)" />
       <text x="599" y="57" class="cd-note">{{ t('miss') }}</text>
       <line x1="638" y1="90" x2="560" y2="90" class="cd-path" marker-end="url(#cd-arrow)" />
@@ -117,10 +117,6 @@
       <text x="710" y="240" class="cd-note">{{ t('dirty block replaced') }}</text>
       <line x1="780" y1="193" x2="844" y2="193" class="cd-path" marker-end="url(#cd-arrow)" />
       <text x="812" y="186" class="cd-note">{{ t('write') }}</text>
-
-      <!-- a STORE that misses requests its block when it executes (RFO) -->
-      <path d="M 114 180 C 160 140, 360 134, 398 134" class="cd-path cd-rfo" marker-end="url(#cd-arrow)" />
-      <text x="262" y="129" class="cd-note cd-rfo-text">{{ t('STORE: RFO when it executes') }}</text>
     </g>
     <text v-if="noCache" x="480" y="135" class="cd-nocache">{{ t('No cache: every access takes the latency of its instruction') }}</text>
   </svg>
@@ -145,8 +141,6 @@
   .cd-path  { stroke: #4a5a73; stroke-width: 1.6; fill: none; }
   .cd-head  { fill: #4a5a73; }
   .cd-return { stroke-dasharray: 6 3; }
-  .cd-rfo    { stroke-dasharray: 3 3; stroke: #c77700; }
-  .cd-rfo-text { fill: #8a5300; }
   /* the element of the field being edited */
   .cd-hl > rect:first-child { stroke-width: 3.5; filter: drop-shadow(0 0 4px rgba(26, 79, 179, 0.5)); }
   .cd-hl-path .cd-path { stroke: #1a4fb3; stroke-width: 3; }

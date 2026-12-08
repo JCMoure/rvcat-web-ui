@@ -15,7 +15,7 @@ export const CSV_COLUMNS = [
   'Name', 'Program', 'Processor', 'N', 'Calls', 'Iterations', 'Instructions', 'Cycles',
   'Cycles/iter', 'Instr/Alg Oper', 'Cycles/Alg Oper', 'Speedup', 'IPC', 'Mispred/iter',
   'Primary misses', 'Secondary misses', 'MM transfers',
-  'Dispatch', 'Retire', 'ROB', 'Cache blocks', 'Block size', 'Scheduler', 'Mispredictions',
+  'Dispatch', 'Retire', 'ROB', 'Cache lines', 'Block size', 'Scheduler', 'Mispredictions',
 ]
 
 // rows: [{ name, result }] in the order of the table; referenceName: result used for the speedup

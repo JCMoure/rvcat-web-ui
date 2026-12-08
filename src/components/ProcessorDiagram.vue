@@ -156,7 +156,7 @@
     const v = p.value
     if (!hasCache.value) return [t('No cache: every memory access takes the latency of its instruction.')]
     const list = [
-      t('L1 data cache: {blocks} blocks of {size} bytes ({total} bytes).', { blocks: v.nBlocks, size: v.blkSize, total: v.nBlocks * v.blkSize }),
+      t('L1 data cache: {blocks} lines, memory blocks of {size} bytes ({total} bytes).', { blocks: v.nBlocks, size: v.blkSize, total: v.nBlocks * v.blkSize }),
       t('Main memory: a miss brings its block in {penalty} cycles; the memory accepts a request every {issue} cycle(s).', { penalty: v.mPenalty ?? 10, issue: v.mIssueTime ?? 1 }),
       t('Fill buffers: {fill}, the blocks that can be on the way at the same time; up to {ret} waiting LOAD(s) receive their data per cycle.', { fill: v.nFillBuffers ?? 2, ret: v.rThru ?? 1 }),
     ]

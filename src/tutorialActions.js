@@ -16,7 +16,7 @@ export const TUTORIAL_ACTIONS = [
   ['openGraph',                'open the dependence graph window'],
   ['graphOption:KEY=VALUE',    'option of the dependence graph: iters=1..7, nonCyclic, latencies, text (whole instruction text), inputs (constants and inputs) = on|off'],
   ['closeGraph',               'close the dependence graph window'],
-  ['timeline:critical=on|off', 'what the timeline shows in the lesson: critical, ports, cache, cacheRows (unfold the cache lines) (on/off), cycles=NUMBER (only the first cycles; all: every cycle), or width=FRACTION (the timeline ends at that fraction of the window width); view=compact|critical|detailed (the view of the timeline; critical: compact, only the critical path)'],
+  ['timeline:critical=on|off', 'what the timeline shows in the lesson: critical, ports, cache, cacheRows (unfold the cache lines) (on/off), cycles=NUMBER (only the first cycles; all: every cycle), or width=FRACTION (the timeline ends at that fraction of the window width); view=compact|critical|detailed (the view of the timeline; critical: compact, only the critical path); details=on|off (the panel of details)'],
   ['expandPorts',              '(no effect: the diagram of the processor always shows the operation types of the ports)'],
   ['collapsePorts',            '(no effect: the diagram of the processor always shows the operation types of the ports)'],
   ['setLatency:TYPE.OPER=N',   'change a latency of the current processor (all ports)'],
@@ -177,6 +177,12 @@ export function createActionRunner(ctx) {
         simState.timelineView = a.value === 'compact' || a.value === 'critical' ? 'compact' : 'detailed'
         simState.timelineCriticalOnly = a.value === 'critical'
         await sleep(600)
+        return
+      }
+      if (a.key === 'details') {          // timeline:details=on|off (the panel of details, detailed view)
+        await waitUntil(() => $('#timeline-details') || $('#timeline-details-open'), 4000)
+        const button = a.value === 'off' ? $('#timeline-details .details-close') : $('#timeline-details-open')
+        if (button) { clickElement(button); await sleep(200) }
         return
       }
       const value = a.key === 'cycles' || a.key === 'width' ? Number(a.value) || null : a.value !== 'off'
