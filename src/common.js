@@ -15,10 +15,39 @@ export function createMemoryAddressColorMap(addresses = []) {
 
   // (the golden angle between neighbouring blocks, and three levels of lightness: two blocks next
   // to each other, in the addresses or in a row of the timeline, have clearly different colours)
-  return new Map(uniqueAddresses.map((address, index) => [
-    address,
-    `hsl(${Math.round(index * 137.508) % 360}, ${[78, 62, 70][index % 3]}%, ${[80, 70, 88][index % 3]}%)`
-  ]))
+  return new Map(uniqueAddresses.map((address, index) => [address, memoryColor(index)]))
+}
+
+const memoryHue = (index) => Math.round(index * 137.508) % 360
+const memoryColor = (index) =>
+  `hsl(${memoryHue(index)}, ${[78, 62, 70][index % 3]}%, ${[80, 70, 88][index % 3]}%)`
+const MIN_HUE_DISTANCE = 60
+
+// The colours of the blocks in the order in which they appear (sequence: the blocks of the requests
+// to MM, by time): each new block gets the next colour of the golden-angle series whose hue is far
+// (at least MIN_HUE_DISTANCE degrees) from the colours of the requests just before and just after it,
+// so that two consecutive requests always have clearly different colours. The other addresses (in
+// the cache or the buffers, never requested) get the next colours.
+export function createSequenceColorMap(sequence = [], others = []) {
+  const indexOf = new Map()
+  let next = 0
+  const far = (k, neighbour) => {
+    if (!indexOf.has(neighbour)) return true
+    const d = Math.abs(memoryHue(k) - memoryHue(indexOf.get(neighbour))) % 360
+    return Math.min(d, 360 - d) >= MIN_HUE_DISTANCE
+  }
+  const items = sequence.filter(Number.isSafeInteger)
+  items.forEach((address, i) => {
+    if (indexOf.has(address)) return
+    let k = next
+    // (a few tries: the series goes round the circle in steps of 137.5 degrees)
+    for (let tries = 0; tries < 8 && !(far(k, items[i - 1]) && far(k, items[i + 1])); tries++) k++
+    indexOf.set(address, k)
+    next = Math.max(next, k) + 1
+  })
+  for (const address of [...new Set(others.filter(Number.isSafeInteger))].sort((a, b) => a - b))
+    if (!indexOf.has(address)) indexOf.set(address, next++)
+  return new Map([...indexOf].map(([address, k]) => [address, memoryColor(k)]))
 }
 
 export function getLargestMemoryAccessSize(instructionList = []) {

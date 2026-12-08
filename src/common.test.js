@@ -3,6 +3,7 @@ import {
   createTutorialStepId,
   charToProcessingState,
   createMemoryAddressColorMap,
+  createSequenceColorMap,
   getAllowedCacheBlockSizes,
   getLargestMemoryAccessSize,
   getUnsupportedInstructions,
@@ -104,6 +105,21 @@ describe('timeline state tooltips', () => {
     expect(colors.get(8)).not.toBe(colors.get(16))
     expect(colors.get(0)).toBe(createMemoryAddressColorMap([8, 16, 0]).get(0))
     expect(colors.has(null)).toBe(false)
+  })
+})
+
+describe('the colours of the requests to MM', () => {
+  it('gives consecutive requests clearly different hues', () => {
+    const hue = (c) => Number(/hsl\((\d+)/.exec(c)[1])
+    const sequence = [64, 0, 192, 64, 128, 0, 320, 256, 64, 448, 384]
+    const colors = createSequenceColorMap(sequence, [512, 64])
+    for (let i = 1; i < sequence.length; i++) {
+      if (sequence[i] === sequence[i - 1]) continue
+      const d = Math.abs(hue(colors.get(sequence[i])) - hue(colors.get(sequence[i - 1])))
+      expect(Math.min(d, 360 - d)).toBeGreaterThanOrEqual(60)
+    }
+    expect(colors.has(512)).toBe(true)
+    expect(new Set(colors.values()).size).toBe(colors.size)
   })
 })
 

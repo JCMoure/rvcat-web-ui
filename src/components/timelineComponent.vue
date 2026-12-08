@@ -5,7 +5,7 @@
   import HelpComponent                    from '@/components/helpComponent.vue'
   import {
     charToProcessingState,
-    createMemoryAddressColorMap,
+    createSequenceColorMap,
     getLogicalElementCount,
     getUnsupportedInstructions,
     validateProgram,
@@ -68,6 +68,8 @@
   // Sizes of the cells (px): 14 × 20 at the base size of the text (16 px), scaled with the text of
   // the page (A−/A+). The first column shows the number of the instruction and, with Text, its text.
   const TEXT_CHARS = 16          // longest instruction text shown (longer ones are cut with …)
+  // a miss that waits to be admitted (RVCAT): its cells show f until it gets its fill buffer
+  const QUEUED_STATES = ['queued_fill', 'queued_line', 'queued_write']
   // The compact view: cells of 5 × 12, no letters; the first column gives only the number of the
   // instruction (and the names of the resources)
   const isCompact = () => simState.timelineView === 'compact'
@@ -1032,11 +1034,10 @@
       ...fillBuffersByCycle.flatMap(slots => slots),
       ...writeBuffersByCycle.flatMap(slots => slots)
     ].filter(slot => slot?.valid).map(slot => slot.address)
-    const memoryAddressColors = createMemoryAddressColorMap([
-      ...memoryRequests.map(request => request.address),
-      ...cacheAddresses,
-      ...bufferAddresses
-    ])
+    // (consecutive requests of the row MM: clearly different colours)
+    const memoryAddressColors = createSequenceColorMap(
+      [...memoryRequests].sort((a, b) => a.cycle - b.cycle).map(request => request.address),
+      [...cacheAddresses, ...bufferAddresses])
     const cacheStatesByCycle = []
     let cacheSnapshotIndex = 0
     let cacheLines = []
@@ -1484,7 +1485,7 @@
       })
     }
     // the oldest store of the store buffer: what it waits for (head_state of RVCAT)
-    const SB_HEAD_MARK = { queued_fill: 'f', queued_line: '!', queued_write: '!', waiting_writeback: '!', waiting_mm: '!', reading: ':' }
+    const SB_HEAD_MARK = { queued_fill: 'f', queued_line: 'f', queued_write: 'f', waiting_writeback: '!', waiting_mm: '!', reading: ':' }
     const SB_HEAD_TEXT = {
       queued_fill:       'the oldest store {s} waits for a free fill buffer',
       queued_line:       'the oldest store {s} waits for a free line of the cache',
@@ -1800,10 +1801,10 @@
         initRow: initRowList[i],
         lengthRow: lengthRowList[i],
         char: ch,
-        // the character shown: after the first ! of a miss, the cycles in which it waits for a free
-        // fill buffer show f (RVCAT gives ! for all of them)
-        shown: ch === '!' && states[i - startCycle - 1] === '!' &&
-               waitDetails.get(`${rowIdx}:${i}`)?.buffer_state === 'queued_fill' ? 'f' : ch,
+        // the character shown: the cycles in which a miss waits to be admitted (a fill buffer, or
+        // else a line of the cache or a write buffer) show f, from the cycle of the miss: it shows !
+        // from the cycle in which it gets its fill buffer (RVCAT gives ! for all of them)
+        shown: ch === '!' && QUEUED_STATES.includes(waitDetails.get(`${rowIdx}:${i}`)?.buffer_state) ? 'f' : ch,
         first_exec_stage: ch === 'E' && states[i - startCycle - 1] !== 'E',
         critical: criticalCycles.includes(i - startCycle),
         port: portByInstructionCycle.get(`${rowIdx}:${i}`) ?? port,
@@ -2143,7 +2144,7 @@
     if (m.prefetch)
       return where + ': ' + (m.result === 'requested'
         ? t('the block is requested to MM (the PREFETCH waits for a fill buffer, not for the block)')
-        : m.result === 'cancelled' ? t('it waited for a fill buffer, and it was cancelled: the block is not requested')
+        : m.result === 'cancelled' ? t('it could not get a fill buffer while a miss of a LOAD or a STORE waited, and it was cancelled: the block is not requested')
         : t('the block is in the cache or on the way: nothing to do'))
     return where + ': ' + (m.store   // a STORE accesses the cache from the store buffer, after it retires
       ? (m.result === 'hit' ? t('its block is in the cache when it is written') : t('write miss: its block is requested when it is written, after it retires'))
@@ -2274,7 +2275,24 @@
     const runs = blockRuns(block)
     const seed = runs.find(r => (r.res === res || res.members?.includes(r.res) || (res.port === null && r.request)) &&
                                 col >= r.start && col <= r.end)
-    if (!seed) return []
+    return seed ? episodeFrom(runs, seed) : []
+  }
+  // the episode of a memory instruction (a LOAD, a STORE or a PREFETCH): the fill buffer that
+  // brings its block for it, or else its request to MM, or else (a hit) the line that holds the
+  // block in the cycle col
+  function rowEpisode(row, col) {
+    const m = memoryInfo(row)
+    if (!m) return null
+    const runs = blockRuns(m.block)
+    const waitsIn = (r) => { for (let c = r.start; c <= r.end; c++) if ((slotOf(r.res, c)?.instruction_indices ?? []).includes(row)) return true; return false }
+    const seed = runs.find(r => r.res.bufferType === 'fill' && waitsIn(r)) ??
+                 runs.find(r => r.request && r.request.operation !== 'write' &&
+                                (r.request.instruction_index === row || r.request.prefetch_index === row || (r.request.instruction_indices ?? []).includes(row))) ??
+                 runs.find(r => r.res.cacheLineIndex !== undefined && col >= r.start && col <= r.end)
+    return seed ? { block: m.block, store: m.store, episode: episodeFrom(runs, seed) } : { block: m.block, store: m.store, episode: [] }
+  }
+  // a run and the runs that touch it, and the ones that touch them
+  function episodeFrom(runs, seed) {
     const episode = [seed]
     const touches = (a, b) => a.start <= b.end + 1 && b.start <= a.end + 1
     for (let grown = true; grown;) {
@@ -2320,8 +2338,8 @@
   // line: the block arrives; line -> write buffer: a dirty victim; write buffer -> MM: it is
   // written), and the waits of the instructions that use it (lilac). It gives the rows of those
   // instructions (pinCell shows the oldest one)
-  function markBlockEpisode(ctx, block, res, col) {
-    const episode = blockEpisode(block, res, col)
+  function markBlockEpisode(ctx, block, res, col, given = null) {
+    const episode = given ?? blockEpisode(block, res, col)
     if (!episode.length) return []
     for (const r of episode) for (let c = r.start; c <= r.end; c++) markResCell(ctx, r.res, c)
     const kindOf = (r) => r.request ? (r.request.operation === 'write' ? 'mm-write' : 'mm-read')
@@ -2349,7 +2367,11 @@
     const blockOfRow = new Map()
     const rows = new Set()
     for (const c of interactiveCells) {
-      if (c.cellType || c.rowIdx < 0 || c.colIdx < first || c.colIdx > last || !c.char || !'!2:@'.includes(c.char)) continue
+      if (c.cellType || c.rowIdx < 0 || c.colIdx < first - 1 || c.colIdx > last || !c.char) continue
+      // (the waits; and the W of a PREFETCH: the cycle in which its request gets a fill buffer)
+      const pfW = c.char === 'W' && instrKind(c.instrIdx) === 'prefetch'
+      if (!'!2:@'.includes(c.char) && !pfW) continue
+      if (c.colIdx < first && !pfW) continue
       if (!blockOfRow.has(c.rowIdx)) blockOfRow.set(c.rowIdx, memoryInfo(c.rowIdx)?.block ?? null)
       if (blockOfRow.get(c.rowIdx) !== block) continue
       markCell(ctx, c.rowIdx, c.colIdx, 'block')
@@ -2364,6 +2386,15 @@
     const ctx = document.createElement('canvas').getContext('2d')     // (a scratch canvas: only the rows)
     if (!ctx) return []
     return blocksOfResourceCell(res, cell.colIdx).flatMap(b => markBlockEpisode(ctx, b, res, cell.colIdx)).sort((a, b) => a - b)
+  }
+  // the entry of a STORE in the store buffer: from its dispatch until it is written into the cache
+  function markStoreEntry(ctx, row) {
+    const sb = resourceLayout.find(r => r.storeBuffer)
+    const cells = rowCells(row)
+    if (!sb || !cells.length) return
+    const first = Math.min(...cells.map(c => c.colIdx)), last = Math.max(...cells.map(c => c.colIdx))
+    for (let col = 0; col < totalCycles; col++)
+      if ((col >= first && col <= last) || sb.snapshots[col]?.retired?.includes(row)) markResCell(ctx, sb, col)
   }
   // the instruction that requested the block of a secondary miss (its primary miss: a LOAD, a STORE
   // of the store buffer or a PREFETCH), and its cell of the miss
@@ -2406,6 +2437,8 @@
     }
     const cols = onlyCol === null ? [...Array(totalCycles).keys()] : [onlyCol]
     for (const [ri, res] of resourceLayout.entries()) {
+      // (a group unfolded: its rows (the line, the buffer) are marked, not the row of the group)
+      if (res.members?.some(member => resourceLayout.includes(member))) continue
       const y = padY + (ri + 1) * cellH
       for (const col of cols) {
         let on = false
@@ -2755,6 +2788,13 @@
     const kind = instrKind(cell.instrIdx)
     if (kind === 'load' && ((cell.char === 'E' && execCycleOf(cell) === 1) || ['!', '2', ':', '@'].includes(cell.char)))
       markMemory(ctx, row, col)
+    // a LOAD, a STORE or a PREFETCH from E to W: the whole episode of its block in the rows of the
+    // memory (as a cell of those rows), and the entry of a STORE in the store buffer
+    if (['load', 'store', 'prefetch'].includes(kind) && 'E!2:@W'.includes(cell.char) && cacheEnabled.value) {
+      const ep = rowEpisode(row, col)
+      if (ep?.episode.length) markBlockEpisode(ctx, ep.block, null, col, ep.episode)
+      if (ep?.store) markStoreEntry(ctx, row)
+    }
     if (kind === 'load' && ['2', ':'].includes(cell.char) && cacheEnabled.value) {
       const primary = primaryOf(row)
       if (primary) {
@@ -2873,10 +2913,10 @@
         const pf = kind === 'prefetch' && cacheEnabled.value ? prefetchPlacement(cell.rowIdx) : null
         const m = pf ? memoryInfo(cell.rowIdx) : null
         if (!pf || !m) return formatProcessingTooltip(cell)
-        const waits = cell.shown === 'f' || cell.waitDetail?.buffer_state === 'queued_fill' ||
+        const waits = cell.shown === 'f' || QUEUED_STATES.includes(cell.waitDetail?.buffer_state) ||
                       !pf.fill || pf.fill.col > cell.colIdx + 1
         return hitMissLabel('miss') + ': ' + t('block {a}', { a: blockName(m.block) }) + ' · ' + (waits
-          ? t('no fill buffer is free: it waits for one (f)')
+          ? queuedText(cell.waitDetail?.buffer_state)
           : t('it gets fill buffer {f}; the block will be placed in cache line {l}',
               { f: `F${pf.fill.res.bufferIndex}`, l: pf.line ? `C${pf.line.res.cacheLineIndex}` : '?' }))
       }
@@ -2891,7 +2931,7 @@
       }
       case '-': {
         if (cell.waitDetail?.reason === 'prefetch-cancelled')
-          return hitMissLabel('miss') + ': ' + t('the PREFETCH is cancelled: a LOAD or a STORE missed while it waited for a fill buffer (they have priority)')
+          return hitMissLabel('miss') + ': ' + t('the PREFETCH is cancelled: it cannot get a fill buffer, and a miss of a LOAD or a STORE waits for one (they have priority)')
         const b = retireBlocker(cell)
         return b ? t('Waits to retire: {who} has not finished', { who: label(b.rowIdx) })
                  : t('Waits to retire: the older instructions retire first (retire width {n})', { n: p.retire })
@@ -2930,17 +2970,17 @@
         if (kind === 'branch') return t('Retire: the branch leaves the ROB, in program order. It has no result for the registers.')
         return t('Retire: the instruction leaves the ROB, in program order, and its result updates the registers (up to {n} per cycle).', { n: p.retire })
       case '-': return cell.waitDetail?.reason === 'prefetch-cancelled'
-        ? t('The PREFETCH is cancelled: it was waiting for a fill buffer, and a LOAD or a STORE missed. The misses of the LOADs and the STOREs have priority: the PREFETCH does not request its block, and it is done without W; it waits to retire.')
+        ? t('The PREFETCH is cancelled: it cannot get a fill buffer, and a miss of a LOAD or a STORE waits to be admitted. The misses of the LOADs and the STOREs have priority: the PREFETCH does not request its block, and it is done without W; it waits to retire.')
         : t('It has finished, but it waits to retire: the instructions retire in program order, so it waits for the older ones.')
       case '.': return t('It waits for the data of an older instruction (in blue). It can start to execute in the cycle after the last cycle of that instruction (bypass).') +
         (kind === 'store' ? ' ' + t('In RVCAT a STORE waits for its address and its data before it executes. A real processor handles them separately (STA and STD): it computes the address as soon as its operands are ready, and the data can arrive later.') : '')
       case '*': return d?.reason === 'issue-bandwidth'
         ? t('Its operands are ready, but the issue width is full in this cycle.')
         : t('Its operands are ready, but every port that can execute it is busy in this cycle: the older instructions have priority (in orange, the ones that use them).')
-      case '!': if (kind === 'prefetch') return t('Cache MISS: the block of the PREFETCH is not in the cache nor coming. It requests it to the main memory when it gets a free fill buffer (marked: the fill buffer it gets and the line of the cache where the block will be placed). It does not wait for the block.')
+      case '!': if (kind === 'prefetch') return t('Cache MISS: the block of the PREFETCH is not in the cache nor coming, and no fill buffer is free (f). When it gets one, it requests its block to the main memory and it is done (W): it does not wait for the block. If a miss of a LOAD or a STORE waits for a fill buffer, the PREFETCH is cancelled (-).')
         return cell.shown === 'f'
-        ? t('No fill buffer is free: the miss cannot request its block yet. The LOAD waits (it keeps its entries of the ROB and of the load queue, and the dispatch goes on); the misses get a fill buffer in the order in which they were detected (the stores of the store buffer too), when one is freed.')
-        : t('Cache miss: its block is not in the cache. The miss is admitted when there are a free fill buffer and a free line of the cache (if the line holds a dirty block, a free write buffer too), in the order in which the misses were detected; while it waits for a fill buffer, its cells show f (for the other resources, !). Then it waits for the block (:).')
+        ? t('The miss cannot request its block yet: it waits to be admitted. A miss is admitted when there are a free fill buffer and a free line of the cache (if the line holds a dirty block, a free write buffer too), in the order in which the misses were detected (the stores of the store buffer too). The LOAD waits (it keeps its entries of the ROB and of the load queue, and the dispatch goes on).')
+        : t('Cache miss: its block is not in the cache. The miss is admitted when there are a free fill buffer and a free line of the cache (if the line holds a dirty block, a free write buffer too), in the order in which the misses were detected; while it waits to be admitted, its cells show f, and ! from the cycle in which it gets its fill buffer. Then it waits for the block (:).')
       case '2': return t('Secondary miss: its block is not in the cache, but an older miss to the same block has already been detected; it will share its fill buffer and waits for that block (! while that miss waits to be admitted, : while the block is coming).')
       case ':': return t('Its block is coming from the main memory (it has a fill buffer): it waits until the block arrives.')
       case '@': return t('Its block has arrived, but the return throughput of the cache limits how many waiting LOAD instructions receive their data per cycle: it waits its turn, by age.')
@@ -3316,6 +3356,13 @@
   // A wait for the memory (! after the first one, :): what it waits for, in this cycle
   // the kind of miss of a LOAD: Cache MISS (it requested its block) or 2ary MISS (it was coming)
   const missLabel = (row) => memoryInfo(row)?.result === 'secondary' ? t('2ary MISS') : t('Cache MISS')
+  // a miss that waits to be admitted (f): what it waits for (only the oldest one can wait for a
+  // line of the cache or a write buffer; the ones behind it wait for a fill buffer)
+  function queuedText(state) {
+    if (state === 'queued_line') return t('a fill buffer is free, but no cache line: it waits for one (f)')
+    if (state === 'queued_write') return t('a fill buffer is free, but the line to replace is dirty and no write buffer is free: it waits for one (f)')
+    return t('no fill buffer is free: it waits for one (f)')
+  }
   const lowerFirst = (text) => text ? text.charAt(0).toLocaleLowerCase() + text.slice(1) : text
   function cacheWaitText(detail, col = null, row = null) {
     const a = blockName(detail.block_address), blockAddress = detail.block_address
@@ -3343,12 +3390,12 @@
         return t('2ary MISS: block {a}', { a: blockName(a) }) +
                (f ? ' · ' + t('it shares fill buffer {f}', { f }) + (l ? ` (${t('cache line {l}', { l })})` : '') : '')
       if (cell.shown === 'f')
-        return missLabel(cell.rowIdx) + ': ' + t('block {a}', { a: blockName(a) }) + ' · ' + t('no fill buffer is free: it waits for one (f)')
+        return missLabel(cell.rowIdx) + ': ' + t('block {a}', { a: blockName(a) }) + ' · ' + queuedText(detail.buffer_state)
       const assigned = f && l ? t('fill buffer {f} and cache line {l} assigned', { f, l })
                      : f ? t('fill buffer {f} assigned', { f }) : ''
       const firstMiss = instrCell(cell.rowIdx, col - 1)?.char !== '!'
-      if (firstMiss && detail.buffer_state === 'queued_fill')
-        return t('Cache MISS: block {a}', { a: blockName(a) }) + ' · ' + t('no fill buffer is free: it waits for one (f)')
+      if (firstMiss && QUEUED_STATES.includes(detail.buffer_state))
+        return t('Cache MISS: block {a}', { a: blockName(a) }) + ' · ' + queuedText(detail.buffer_state)
       if (!detail.buffer_state || detail.buffer_state === 'reading')
         return (firstMiss ? t('Cache MISS: block {a}', { a: blockName(a) }) : missLabel(cell.rowIdx) + ': ' + t('admitted: block {a}', { a: blockName(a) })) +
                (assigned ? ' · ' + assigned : '')

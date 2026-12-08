@@ -162,9 +162,9 @@ The mask is an extra source of the store (a data dependence). In the editor it i
 **PREFETCH** (type `MEM`, oper `PREFETCH`, no destination) is a software prefetch (`__builtin_prefetch`). It runs in the ports of `MEM.LOAD` with its latency: it is not an operation of the ports of the processor. In the cache:
 
 - if its block is in the cache or on the way, it does nothing;
-- otherwise it requests the block like a miss, and it waits for a fill buffer (and a line);
-- it is done as soon as its request gets the fill buffer: it does not wait for the block. The block is marked as prefetched until a LOAD uses it;
-- the misses of the LOADs and STOREs have priority: they are admitted first, and a PREFETCH that has already waited for a fill buffer is **cancelled** while a LOAD or a STORE misses. It does not request its block, and it retires without W (the timeline shows `-`).
+- otherwise it requests the block like a miss, and it waits for a fill buffer (and a line): the timeline shows `f`;
+- it is done (W) in the cycle in which its request gets the fill buffer: it does not wait for the block. The block is marked as prefetched until a LOAD uses it;
+- the misses of the LOADs and STOREs have priority: they are admitted first, and a PREFETCH that cannot get a fill buffer while a miss of a LOAD or a STORE waits to be admitted is **cancelled** (at once, or as soon as such a miss appears). It does not request its block, and it retires without W (the timeline shows `-`).
 
 The results count the PREFETCH instructions executed, the blocks they requested to MM, and of those the useful ones (a LOAD hit the block), the late ones (a LOAD waited for the block on the way) and the ones not used; and the cancelled ones (`sw_prefetch`). The hardware prefetcher (`prefetchDistance`) has its own counters.
 
