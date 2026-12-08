@@ -90,7 +90,10 @@
   // State seen by the tutorials (validations and actions)
   watch([graphOpen, selectedChain], ([open, chain]) => {
     simState.analysisView = { graphOpen: open, chain: chain?.variable ?? null }
+    // its instructions, marked in the Program panel (inputs and outputs of the chain)
+    simState.chainSelected = chain ? chain.chain.map(c => c.index) : null
   }, { immediate: true })
+  onUnmounted(() => { simState.chainSelected = null })
 
   function selectChain(row) {
     if (selectedChainKey.value === row.key) {   // second click: show the whole graph again

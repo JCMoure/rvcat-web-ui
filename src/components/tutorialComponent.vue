@@ -1386,6 +1386,8 @@ watch(() => [isActive.value, currentStep.value], () => {
   // options of the simulation fixed while the card is shown (e.g. { "speculation": "wrong-path" })
   simState.lessonLock = isActive.value && step ? [...(step.lock ?? [])] : []
   simState.lessonSimulation = isActive.value && step?.simulation ? { ...step.simulation } : null
+  // "chain": [1, 2, 4], the instructions of a cyclic chain, marked in the Program panel while the card is shown
+  simState.chainCard = isActive.value && Array.isArray(step?.chain) ? [...step.chain] : null
   // "focus": the panels of the simulator are blurred and cannot be used: only the card is read
   document.body.classList.toggle('tutorial-focus', isActive.value && !!step?.focus)
   if (!(isActive.value && step?.sideWidth === 'card')) simState.sideWidthRequest = null

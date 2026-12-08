@@ -13,6 +13,7 @@
   import { programDraftFrom }                                         from '@/editDrafts'
   import { getCriticalityStyle } from '@/criticalityColors'
   import { uiLocked }             from '@/authorMode'
+  import { chainMarks }           from '@/chainMarks'
   const simState = inject('simulationState');
 
   // ---- Lessons: only the programs of the lesson (and those saved during it), and its locks ----
@@ -288,8 +289,33 @@
   // timeline (simState.dependenceHighlight): in the waiting instruction, the variables it reads
   // (right of "="); in an instruction it waits for, the variable it writes (left of "=")
   const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+  // the marks of a cyclic chain (the one of the card shown, or the one selected in the Static Analysis
+  // panel): in each instruction of the chain, its input (red) and its output (blue)
+  const chainMarksNow = computed(() => {
+    const idx = simState.chainCard ?? simState.chainSelected
+    return idx ? chainMarks(simState.simulatedProcess?.instruction_list ?? [], idx) : {}
+  })
   function textParts(text, index) {
     const dep = tl.dep
+    const chain = chainMarksNow.value[index]
+    if (chain && !dep && text) {
+      const eq = text.indexOf('=')
+      const [left, right] = eq >= 0 && text[eq + 1] !== '=' ? [text.slice(0, eq + 1), text.slice(eq + 1)] : ['', text]
+      const mark = (s, names, cls) => {
+        if (!names.length) return [{ text: s }]
+        const re = new RegExp(`\\b(${names.map(escapeRe).join('|')})\\b`, 'g')
+        const parts = []
+        let last = 0
+        for (const m of s.matchAll(re)) {
+          if (m.index > last) parts.push({ text: s.slice(last, m.index) })
+          parts.push({ text: m[0], cls })
+          last = m.index + m[0].length
+        }
+        if (last < s.length) parts.push({ text: s.slice(last) })
+        return parts
+      }
+      return [...mark(left, chain.out ? [chain.out] : [], 'chain-out'), ...mark(right, chain.in, 'chain-in')]
+    }
     const waiting  = dep && index === tl.idx
     const producer = dep?.producers?.includes(index)
     if (!dep || dep.kind === 'port' || (!waiting && !producer && !dep.consumers?.includes(index)) || !text) return [{ text }]   // (a port conflict: no variables)
@@ -764,7 +790,7 @@
                   :class="{ 'conditional-instr': blockDepth[index] > 0 }"
                   :style="blockDepth[index] ? { paddingLeft: `${1.4 * blockDepth[index]}em` } : null">
                 <span v-for="(part, k) in textParts(inst.text, index)" :key="k"
-                      :class="{ 'dep-var': part.mark }">{{ part.text }}</span>
+                      :class="part.cls ?? { 'dep-var': part.mark }">{{ part.text }}</span>
               </td>
               <td class="type-col" v-if="shownView === 0" :title="t('Instruction type')">
                 {{ inst.type }}
@@ -834,6 +860,9 @@
   tr.dep-producer td { background: #e7f0fb; }
   tr.port-conflict td { background: #fff0e0; }
   tr.dep-consumer td { background: #e6f4e7; }
+  /* a cyclic chain: the input of each instruction (red) and its output (blue) */
+  .chain-in  { background: #fde0dc; color: #8e1b1b; border-radius: 3px; padding: 0 2px; font-weight: 700; }
+  .chain-out { background: #dce8fb; color: #0d3c8c; border-radius: 3px; padding: 0 2px; font-weight: 700; }
   .dep-var { background: #cfe0f7; color: #0d47a1; border-radius: 3px; padding: 0 2px; font-weight: 600; }
   .instructions-table td.cell-focus { outline: 3px solid #e65100; outline-offset: -3px; background: #ffe0b2 !important; font-weight: 700; }
   .instructions-table td.conditional-instr { text-align: left; border-left: 3px dashed #9aa7b8; }

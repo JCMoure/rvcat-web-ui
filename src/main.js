@@ -29,6 +29,8 @@ const SimulationState = reactive({
   timelineReleaseNonce: 0,
   cacheTraceRequest:   null,      // a tutorial card asks the Cache panel for a step, the prediction mode or the grid
   cacheTraceInstr:     null,      // { index, next }: the instruction of the access shown by the Cache panel (Program panel)
+  chainCard:           null,      // the instructions of a cyclic chain marked by the card shown ("chain": [1, 2, 4])
+  chainSelected:       null,      // the instructions of the chain selected in the Static Analysis panel
   cacheTracePlaying:   false,     // the Cache panel is playing the accesses (▶▶)
   cacheTraceStep:      0,         // the access shown by the Cache panel (0: none or the totals)
   cacheTraceReady:     0,         // incremented by the Cache panel when it has a new trace
