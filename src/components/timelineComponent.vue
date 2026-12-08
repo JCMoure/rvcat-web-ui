@@ -3241,7 +3241,59 @@
     }
     lastArrowAt = now
   }
+  // ---- The status line: a text that does not fit can be moved (◀ ▶, the wheel) or seen whole ----
+  const statusLine = ref(null), statusScroll = ref(null)
+  const statusOverflow = ref(false), statusAtStart = ref(true), statusAtEnd = ref(false)
+  const statusPopup = ref(null)          // { parts, style }: the text when it was opened
+  function updateStatusOverflow() {
+    const el = statusScroll.value
+    statusOverflow.value = !!el && el.scrollWidth > el.clientWidth + 1
+    statusAtStart.value = !el || el.scrollLeft <= 0
+    statusAtEnd.value = !el || el.scrollLeft + el.clientWidth >= el.scrollWidth - 1
+  }
+  function scrollStatus(dir) {
+    const el = statusScroll.value
+    if (el) el.scrollBy({ left: dir * Math.max(40, el.clientWidth * 0.6), behavior: 'smooth' })
+  }
+  function onStatusWheel(e) {
+    const el = statusScroll.value
+    if (!el || !statusOverflow.value) return
+    e.preventDefault()
+    el.scrollLeft += Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY
+  }
+  function openStatusPopup() {
+    const box = statusLine.value?.getBoundingClientRect()
+    if (!box || !statusText.value) return
+    statusPopup.value = {
+      parts: statusText.value.split(STATUS_SEPARATOR).map(s => s.trim()).filter(Boolean),
+      style: { top: `${Math.round(box.bottom + 2)}px`, left: `${Math.round(box.left + 8)}px`,
+               maxWidth: `${Math.max(240, Math.round(box.width - 16))}px` },
+    }
+  }
+  function closeStatusPopupOutside(e) {
+    if (statusPopup.value && !e.target.closest?.('#timeline-status-popup, #timeline-status')) statusPopup.value = null
+  }
+  watch(statusText, async () => {
+    await nextTick()
+    if (statusScroll.value) statusScroll.value.scrollLeft = 0
+    updateStatusOverflow()
+  })
+  watch(pinned, (p) => { if (!p) statusPopup.value = null })
+  let statusResize = null
+  onMounted(() => {
+    document.addEventListener('mousedown', closeStatusPopupOutside)
+    if (typeof ResizeObserver !== 'undefined' && statusLine.value) {
+      statusResize = new ResizeObserver(() => updateStatusOverflow())
+      statusResize.observe(statusLine.value)
+    }
+  })
+  onUnmounted(() => {
+    document.removeEventListener('mousedown', closeStatusPopupOutside)
+    statusResize?.disconnect()
+  })
+
   function onKeyDown(e) {
+    if (e.key === 'Escape' && statusPopup.value) { statusPopup.value = null; return }
     if (e.key === 'Escape' && pinned.value) return releasePin()
     if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return
     if (!timeline.value || !timelineCanvas.value?.offsetParent) return
@@ -3619,8 +3671,11 @@
       {{ timelineError }}
     </div>
     <!-- What the pointer shows (or the pinned cell): one line -->
-    <div class="timeline-status" id="timeline-status" :class="{ pinned: !!pinned }">
-      <span v-if="statusText">{{ pinned ? '📌 ' : '' }}<span v-for="(hm, k) in hitMissParts(statusText)" :key="k" :class="hm.cls">{{ hm.text }}</span></span>
+    <div class="timeline-status" id="timeline-status" ref="statusLine" :class="{ pinned: !!pinned }">
+      <span v-if="statusText" ref="statusScroll" class="status-text" :class="{ clickable: statusOverflow && pinned }"
+            @scroll="updateStatusOverflow" @wheel="onStatusWheel" @click="statusOverflow && pinned && openStatusPopup()"
+            :title="statusOverflow ? (pinned ? t('Click: the whole text in a window. Wheel or ◀ ▶: move the text.') : t('The text does not fit: click the cell to pin it, and then you can read the whole text.')) : ''"
+        >{{ pinned ? '📌 ' : '' }}<span v-for="(hm, k) in hitMissParts(statusText)" :key="k" :class="hm.cls">{{ hm.text }}</span></span>
       <!-- critical path only: the colours of the links -->
       <span v-else-if="simState.timelineView === 'compact' && simState.timelineCriticalOnly" class="status-hint compact-legend">
         <span class="cl" style="background:#555"></span>{{ t('execution (E)') }}
@@ -3640,10 +3695,20 @@
         <span class="dbl">· {{ t('double click: detailed view') }}</span>
       </span>
       <span v-else class="status-hint">{{ t('Point at a cell to see its relations; click it to pin it and see its explanation.') }}</span>
-      <!-- the model of the cache: the help of the Processor panel, at its section -->
-      <a v-if="cacheEnabled" href="#" class="cache-help-link" id="timeline-cache-help"
-         @click.prevent="simState.helpRequest = { topic: 'cache', nonce: Date.now() }"
-         :title="t('Open the help of the cache (Processor panel): issue time, miss penalty, buffers')">{{ t('cache model') }}</a>
+      <!-- a text that does not fit: move it, or see it whole (a pinned cell; else a mark) -->
+      <span v-if="statusText && statusOverflow && pinned" class="status-scroll" id="timeline-status-scroll">
+        <button type="button" :disabled="statusAtStart" @click="scrollStatus(-1)" :title="t('Back: the start of the text')">◀</button>
+        <button type="button" :disabled="statusAtEnd" @click="scrollStatus(1)" :title="t('Forward: the rest of the text')">▶</button>
+        <button type="button" @click="openStatusPopup()" :title="t('The whole text in a window')">⤢</button>
+      </span>
+      <span v-else-if="statusText && statusOverflow" class="status-more"
+            :title="t('The text does not fit: click the cell to pin it, and then you can read the whole text.')">⋯</span>
+    </div>
+    <!-- the whole text of the line, one part per line -->
+    <div v-if="statusPopup" class="status-popup" id="timeline-status-popup" role="dialog" :style="statusPopup.style"
+         @click.stop>
+      <button type="button" class="status-popup-close" @click="statusPopup = null" :title="t('Close (Esc)')">×</button>
+      <div v-for="(part, i) in statusPopup.parts" :key="i" class="status-popup-part"><span v-for="(hm, k) in hitMissParts(part)" :key="k" :class="hm.cls">{{ hm.text }}</span></div>
     </div>
     <div class="timeline-body">
       <div class="output-block-wrapper" id="canvas-container">
@@ -3803,9 +3868,27 @@
     flex-wrap: nowrap;
   }
   .timeline-status > span { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-  .cache-help-link {
-    flex: none; font-size: 0.875rem; color: #1a4fb3; text-decoration: underline; cursor: pointer;
+  .timeline-status > .status-text { scrollbar-width: none; text-overflow: clip; }   /* (◀ ▶ ⋯ say that it does not fit) */
+  .timeline-status > .status-text.clickable { cursor: zoom-in; }
+  .timeline-status > .status-scroll, .timeline-status > .status-more { flex: none; display: flex; gap: 2px; }
+  .status-scroll button {
+    font-size: 0.75rem; line-height: 1; padding: 2px 6px; border: 1px solid #c5cfdc; border-radius: 3px;
+    background: #fff; color: #1a4fb3; cursor: pointer;
   }
+  .status-scroll button:hover:not(:disabled) { background: #e3f2fd; }
+  .status-scroll button:disabled { opacity: 0.35; cursor: default; }
+  .status-more { color: #777; font-weight: bold; cursor: help; }
+  .status-popup {
+    position: fixed; z-index: 1000; padding: 8px 28px 8px 12px; font-size: 0.9375rem; line-height: 1.45;
+    color: #1f2a3a; background: #fffdf3; border: 1px solid #d9c98a; border-radius: 4px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18); white-space: normal; overflow-wrap: anywhere;
+  }
+  .status-popup-part + .status-popup-part { margin-top: 3px; padding-top: 3px; border-top: 1px dotted #e2d7a8; }
+  .status-popup-close {
+    position: absolute; top: 2px; right: 4px; border: none; background: none; font-size: 1.1rem;
+    line-height: 1; color: #666; cursor: pointer;
+  }
+  .status-popup-close:hover { color: #000; }
   .compact-legend .cl {
     display: inline-block; width: 14px; height: 10px; margin: 0 4px 0 12px; vertical-align: middle; border-radius: 2px;
   }
