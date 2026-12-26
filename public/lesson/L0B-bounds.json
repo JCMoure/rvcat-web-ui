@@ -1816,9 +1816,9 @@
           "ca": "Quatre números, un temps"
         },
         "questionText": {
-          "en": "<p>An iteration of <span class=\"prog\">V3</span> needs: chain, 2 cycles; loads, 4; additions, 4; dispatch, 2.75.</p><p><b>How long does it take, at least?</b></p>",
-          "es": "<p>Una iteración de <span class=\"prog\">V3</span> necesita: cadena, 2 ciclos; cargas, 4; sumas, 4; dispatch, 2,75.</p><p><b>¿Cuánto tarda, como mínimo?</b></p>",
-          "ca": "<p>Una iteració de <span class=\"prog\">V3</span> necessita: cadena, 2 cicles; càrregues, 4; sumes, 4; dispatch, 2,75.</p><p><b>Quant triga, com a mínim?</b></p>"
+          "en": "<p>An iteration of <span class=\"prog\">V3</span> needs: longest chain of dependences, 2 cycles; loads, 4; additions, 4; dispatch, 2.75.</p><p><b>How many cycles does each iteration take, at least, on average?</b></p>",
+          "es": "<p>Una iteración de <span class=\"prog\">V3</span> necesita: cadena de dependencias más larga, 2 ciclos; cargas, 4; sumas, 4; dispatch, 2,75.</p><p><b>¿Cuántos ciclos tarda cada iteración, como mínimo, de media?</b></p>",
+          "ca": "<p>Una iteració de <span class=\"prog\">V3</span> necessita: cadena de dependències més llarga, 2 cicles; càrregues, 4; sumes, 4; dispatch, 2,75.</p><p><b>Quants cicles triga cada iteració, com a mínim, de mitjana?</b></p>"
         },
         "answerMode": "single",
         "answers": [
@@ -1830,9 +1830,9 @@
             },
             "isCorrect": true,
             "explanation": {
-              "en": "Yes: all of them work at the same time. 4 cycles for 2 operations are <b>2 cycles per operation</b>: what the simulator measured, and the rule of Lesson 1 could not explain.",
-              "es": "Sí: todos trabajan a la vez. 4 ciclos para 2 operaciones son <b>2 ciclos por operación</b>: lo que midió el simulador, y la regla de la Lección 1 no podía explicar.",
-              "ca": "Sí: tots treballen alhora. 4 cicles per a 2 operacions són <b>2 cicles per operació</b>: el que va mesurar el simulador, i la regla de la Lliçó 1 no podia explicar."
+              "en": "Yes: all of them work at the same time. 4 cycles for 2 operations are <b>2 cycles per operation</b>: what the simulator measured and the rule of Lesson 1 could not explain.",
+              "es": "Sí: todos trabajan a la vez. 4 ciclos para 2 operaciones son <b>2 ciclos por operación</b>: lo que midió el simulador y no podía explicar la regla de la Lección 1.",
+              "ca": "Sí: tots treballen alhora. 4 cicles per a 2 operacions són <b>2 cicles per operació</b>: el que va mesurar el simulador i no podia explicar la regla de la Lliçó 1."
             }
           },
           {
@@ -1877,7 +1877,7 @@
         ],
         "help": {
           "hint": {
-            "en": "Think of a kitchen: one person cooks, another one washes up, at the same time. When can the next meal start?",
+            "en": "Think of a kitchen: one person cooks, another one washes up, at the same time. How often can a meal come out?",
             "es": "Piensa en una cocina: una persona cocina y otra friega, a la vez. ¿Cada cuánto puede salir un menú?",
             "ca": "Pensa en una cuina: una persona cuina i una altra renta els plats, alhora. Cada quant pot sortir un menú?"
           },
