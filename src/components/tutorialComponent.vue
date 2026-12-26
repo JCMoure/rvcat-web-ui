@@ -956,6 +956,8 @@ function fixedPlace(step, width, height) {
     // "bottom-left" / "bottom-right": at the bottom of the window, at the left / right side of the simulator
     case 'bottom-left':  return { left: (main?.left ?? 0) + VIEWPORT_MARGIN, top: bottom }
     case 'bottom-right': return { left: (main?.right ?? window.innerWidth) - width - VIEWPORT_MARGIN, top: bottom }
+    // "top-left": at the top left of the simulator
+    case 'top-left':     return { left: (main?.left ?? 0) + VIEWPORT_MARGIN, top: (main?.top ?? HEADER_HEIGHT) + VIEWPORT_MARGIN }
   }
   return null
 }
@@ -1075,7 +1077,8 @@ const positionCurrentTooltip = async () => {
     else if (!isBig.value && !layout.w && !h) {
       // (the width of the file, with the size of the text of the page: A-/A+)
       const scale = Math.max(1, textScale.value), free = (ref?.refRect.width ?? MAX_CARD_WIDTH * scale) - 2 * VIEWPORT_MARGIN
-      const maxWidth = Math.min(window.innerWidth - 2 * VIEWPORT_MARGIN, Math.max(w ?? 0, free))
+      // ("wMax": the widest the card may be, in px with the normal text, e.g. not to cover a window beside it)
+      const maxWidth = Math.min(window.innerWidth - 2 * VIEWPORT_MARGIN, Math.max(w ?? 0, free), Number(step.wMax) * scale || Infinity)
       const options = cardOptions(el, { width: w && w * scale, maxWidth, scale, cases: stepCases(step, el), place })
       best = chooseFit(options,
                        window.innerHeight * (centred ? 0.85 : 0.65), window.innerHeight - HEADER_HEIGHT - VIEWPORT_MARGIN)
@@ -1151,7 +1154,7 @@ function replaceIfCovering() {
   const el = contentRef.value
   if (!step || !el || isQuestionStep.value || measuring.value || actionsRunning.value) return
   if (Number.isFinite(step.x_pos) && Number.isFinite(step.y_pos)) return
-  if (['center', 'bottom-center', 'bottom-left', 'bottom-right', 'top-right'].includes(step.position)) return   // a fixed place in the window
+  if (['center', 'bottom-center', 'bottom-left', 'bottom-right', 'top-right', 'top-left'].includes(step.position)) return   // a fixed place in the window
   const place = cardReference(step)
   if (!place) return
   const r = el.getBoundingClientRect()

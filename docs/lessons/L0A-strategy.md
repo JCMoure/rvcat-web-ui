@@ -226,6 +226,9 @@ it the paradox of part 1.
   pins the last E of [2,5] and goes back with Shift+Enter to the beginning, counting 6 additions and 2 other
   instructions (`walk-sum`); from the last load, [2,4], the way goes through i = i + 1 twice (`walk-load`): the
   other chain, short. `critical` names the path and shows it in red (nothing to explore: it is seen at once).
+  Two terms, kept apart from here on: the **critical path** is the one of the real execution (the timeline,
+  it may contain other events, such as waits for a port); the **longest chain of dependences** (the longest
+  path) is a property of the program. With resources to spare, the first follows the second; the recaps say so.
 - **Awareness**: the red path goes through the links that the student followed: the additions of `sum`.
 
 ### 4.3 What if the loads took 20 cycles? (`slow-loads`, `fast-add`)

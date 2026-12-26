@@ -50,10 +50,11 @@ Common fields:
 | `next` | List of ids of the next cards (`[]`: the end). Two or more: buttons, with `nextLabels` *T* (one per id). |
 | `actions` | Actions run when the card is shown (§5). |
 | `showMe` | Actions of the ▶ Show me button. |
-| `position` | `bottom`, `top`, `left`, `right`, `center`, `bottom-center` (+ `xShift`), `bottom-left`, `bottom-right`, `top-right`, `under-timeline` (under what the Timeline draws, without covering it, and as wide as each paragraph needs to be in one line), `inside-top`, `inside-bottom`, `inside-left`, `inside-right`, `inside-top-left`. A question with `right` / `left` is a side panel. |
+| `position` | `bottom`, `top`, `left`, `right`, `center`, `bottom-center` (+ `xShift`), `bottom-left`, `bottom-right`, `top-right`, `top-left`, `under-timeline` (under what the Timeline draws, without covering it, and as wide as each paragraph needs to be in one line), `inside-top`, `inside-bottom`, `inside-left`, `inside-right`, `inside-top-left`. A question with `right` / `left` is a side panel. |
 | `anchor` | Selector used to place the card (e.g. `#right-panel`). |
 | `selector` | Element highlighted while the card is shown. |
 | `wWidth`, `wHeight` | Size in px with the normal print (`wWidth: "rightPanel"`: as wide as the right panel). RVCAT enlarges the print and the width if there is free space; `wHeight` prevents it. Then it makes the card up to 15&nbsp;% wider if that saves a line to some paragraph and adds none to the others (e.g. a paragraph of 3 lines whose last line has two words): measured in each language and size of the print, so the author does not adjust `wWidth` for it (src/cardFit.js, `fewerLines`). |
+| `wMax` | The widest the card may be (px, with the normal print): the enlargement does not pass it (e.g. a card beside the dependence graph window). |
 | `lock`, `allow` | §2. |
 | `simulation` | Options fixed while the card is shown, e.g. `{ "speculation": "wrong-path" }`. |
 | `validation` | Condition to go on: `{type: "simulation_done"}`, `{type: "button_clicked", selector}`, `{type: "results_stored", value: ["Base","V1"]}`, `{type: "program_selected", value}`, `{type: "architecture_selected", value}`, `{type: "chain_selected", value: "sum"}`, `{type: "graph_open"}`, `{type: "element_closed", selector}`, `{type: "input_value", selector, value}`, `{type: "input_value_min", selector, minValue}`. |

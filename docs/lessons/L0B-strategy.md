@@ -48,6 +48,8 @@ for a free port.
   in cycles 2, 3, 4 and 5. Looks for the reason in the row of the port P1.
 - **Awareness**: closes the part with a row not seen yet, [1,6], that waits first for its data and then for
   a port: says who took it.
+- **Terms** (as in Lesson 1): the longest chain of dependences gives only a minimum; the critical path of the
+  execution (the timeline) also goes through waits for a port. The recaps (`recap-1`, `summary`) keep them apart.
 
 ## Part 2. What each resource can do (5–8 min)
 

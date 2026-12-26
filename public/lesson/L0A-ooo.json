@@ -4105,9 +4105,9 @@
           "ca": "El camí crític"
         },
         "description": {
-          "en": "<p>The timeline marks in red what you have just done: from the last instruction, backwards, who each one was waiting for. It is the <b><span style=\"color:#c62828\">critical path</span></b>, and its additions are those of your chain.</p><p>Everything outside the red path had finished before anybody needed it.</p>",
-          "es": "<p>El timeline marca en rojo lo que acabas de hacer: desde la última instrucción, hacia atrás, a quién esperaba cada una. Es el <b><span style=\"color:#c62828\">camino crítico</span></b>, y sus sumas son las de tu cadena.</p><p>Todo lo que está fuera del camino rojo había acabado antes de que alguien lo necesitara.</p>",
-          "ca": "<p>El timeline marca en vermell el que acabes de fer: des de l'última instrucció, cap enrere, qui esperava cadascuna. És el <b><span style=\"color:#c62828\">camí crític</span></b>, i les seves sumes són les de la teva cadena.</p><p>Tot el que és fora del camí vermell havia acabat abans que ningú ho necessités.</p>"
+          "en": "<p>The timeline marks in red what you have just done: from the last instruction, backwards, who each one was waiting for. It is the <b><span style=\"color:#c62828\">critical path</span></b> of the real execution of the program, and its additions are those of your chain of dependences (the longest path).</p><p>Everything outside the red path had finished before anybody needed it.</p>",
+          "es": "<p>El timeline marca en rojo lo que acabas de hacer: desde la última instrucción, hacia atrás, a quién esperaba cada una. Es el <b><span style=\"color:#c62828\">camino crítico</span></b> de la ejecución real del programa, y sus sumas son las de tu cadena de dependencias (el camino más largo).</p><p>Todo lo que está fuera del camino rojo había acabado antes de que alguien lo necesitara.</p>",
+          "ca": "<p>El timeline marca en vermell el que acabes de fer: des de l'última instrucció, cap enrere, qui esperava cadascuna. És el <b><span style=\"color:#c62828\">camí crític</span></b> de l'execució real del programa, i les seves sumes són les de la teva cadena de dependències (el camí més llarg).</p><p>Tot el que és fora del camí vermell havia acabat abans que ningú ho necessités.</p>"
         },
         "anchor": "#right-panel",
         "position": "inside-right",
@@ -4393,9 +4393,9 @@
                 []
               ],
               "text": {
-                "en": "<p>From then on, the critical path is the chain of additions.</p><p data-seq=\"6\"><b>2 + 2 cycles per iteration</b>: the same 4 cycles as with loads of 4 cycles.</p>",
-                "es": "<p>A partir de ahí, el camino crítico es la cadena de sumas.</p><p data-seq=\"6\"><b>2 + 2 ciclos por iteración</b>: los mismos 4 ciclos que con cargas de 4 ciclos.</p>",
-                "ca": "<p>A partir d'aquí, el camí crític és la cadena de sumes.</p><p data-seq=\"6\"><b>2 + 2 cicles per iteració</b>: els mateixos 4 cicles que amb càrregues de 4 cicles.</p>"
+                "en": "<p>From then on, the critical path follows the chain of additions.</p><p data-seq=\"6\"><b>2 + 2 cycles per iteration</b>: the same 4 cycles as with loads of 4 cycles.</p>",
+                "es": "<p>A partir de ahí, el camino crítico sigue la cadena de sumas.</p><p data-seq=\"6\"><b>2 + 2 ciclos por iteración</b>: los mismos 4 ciclos que con cargas de 4 ciclos.</p>",
+                "ca": "<p>A partir d'aquí, el camí crític segueix la cadena de sumes.</p><p data-seq=\"6\"><b>2 + 2 cicles per iteració</b>: els mateixos 4 cicles que amb càrregues de 4 cicles.</p>"
               }
             }
           ],
@@ -4736,8 +4736,9 @@
           "es": "<p>Cada fila es una cadena entre iteraciones: la de sum, <b>4&nbsp;ciclos</b>, y la de i, <b>1&nbsp;ciclo</b>. La marca <b>max</b> señala la más larga: la que marca el tiempo.</p><p>Un clic en una fila muestra su cadena; un segundo clic, otra vez todo el grafo.</p>",
           "ca": "<p>Cada fila és una cadena entre iteracions: la de sum, <b>4&nbsp;cicles</b>, i la d'i, <b>1&nbsp;cicle</b>. La marca <b>max</b> assenyala la més llarga: la que marca el temps.</p><p>Un clic en una fila mostra la seva cadena; un segon clic, un altre cop tot el graf.</p>"
         },
-        "position": "bottom-left",
-        "wWidth": 600,
+        "position": "top-left",
+        "wWidth": 520,
+      "wMax": 560,
         "actions": [
           "revertProcessor",
           "sidePanel:show",
@@ -4861,9 +4862,9 @@
               "ca": "<b>El temps del bucle el marca el ritme amb què se segueixen les iteracions</b>, no el que dura cadascuna, perquè se solapen. A <span class=\"prog\">Base</span> una iteració dura 8 cicles, però cada nova només n'afegeix 4; a <span class=\"prog\">V1</span>, 2."
             },
             {
-              "en": "<b>That pace is set by the critical path: the longest chain of dependences that goes from one iteration to the next.</b> It is found by going backwards from the end, to whoever gave the last data. With several chains, the longest decides (the one of sum, not the one of i). What is off it costs nothing, even if it is slow: with loads of 20 cycles, the loop still takes 4.",
-              "es": "<b>Ese ritmo lo marca el camino crítico: la cadena de dependencias más larga que pasa de una iteración a la siguiente.</b> Se encuentra yendo hacia atrás desde el final, a quien dio el último dato. Si hay varias cadenas, decide la más larga (la de sum, no la de i). Lo que está fuera no cuesta nada, aunque sea lento: con cargas de 20 ciclos, el bucle sigue en 4.",
-              "ca": "<b>Aquest ritme el marca el camí crític: la cadena de dependències més llarga que passa d'una iteració a la següent.</b> Es troba anant cap enrere des del final, a qui va donar l'última dada. Si hi ha diverses cadenes, decideix la més llarga (la de sum, no la d'i). El que és fora no costa res, encara que sigui lent: amb càrregues de 20 cicles, el bucle continua en 4."
+              "en": "<b>That pace is set by the critical path of the execution; with resources to spare, it follows the longest chain of dependences that goes from one iteration to the next.</b> It is found by going backwards from the end, to whoever gave the last data. With several chains, the longest decides (the one of sum, not the one of i). What is off it costs nothing, even if it is slow: with loads of 20 cycles, the loop still takes 4.",
+              "es": "<b>Ese ritmo lo marca el camino crítico de la ejecución; con recursos de sobra, sigue la cadena de dependencias más larga que pasa de una iteración a la siguiente.</b> Se encuentra yendo hacia atrás desde el final, a quien dio el último dato. Si hay varias cadenas, decide la más larga (la de sum, no la de i). Lo que está fuera no cuesta nada, aunque sea lento: con cargas de 20 ciclos, el bucle sigue en 4.",
+              "ca": "<b>Aquest ritme el marca el camí crític de l'execució; amb recursos de sobres, segueix la cadena de dependències més llarga que passa d'una iteració a la següent.</b> Es troba anant cap enrere des del final, a qui va donar l'última dada. Si hi ha diverses cadenes, decideix la més llarga (la de sum, no la d'i). El que és fora no costa res, encara que sigui lent: amb càrregues de 20 cicles, el bucle continua en 4."
             },
             {
               "en": "<b>To speed up a loop, the chain must be shortened</b>: cycles per operation = latency of the chain ÷ operations per iteration. This explains the paradox: <span class=\"prog\">V1</span> takes one addition out of the chain and takes half the time; <span class=\"prog\">V2</span> saves instructions, but all of them off the chain, and takes the same time.",
@@ -5100,9 +5101,9 @@
               "ca": "<b>Comptar instruccions no explica el temps</b>: el processador executa cada instrucció tan bon punt té les seves dades, fora d'ordre, i així solapa moltes instruccions i moltes iteracions. A <span class=\"prog\">Base</span>, una iteració dura 8 cicles, però cada nova només n'afegeix 4."
             },
             {
-              "en": "<b>The time is set by the critical path: the longest chain of dependences that goes from one iteration to the next.</b> Cycles per operation = latency of the chain ÷ operations per iteration. What is off the chain costs nothing, even if it is slow.",
-              "es": "<b>El tiempo lo marca el camino crítico: la cadena de dependencias más larga que pasa de una iteración a la siguiente.</b> Ciclos por operación = latencia de la cadena ÷ operaciones por iteración. Lo que está fuera no cuesta nada, aunque sea lento.",
-              "ca": "<b>El temps el marca el camí crític: la cadena de dependències més llarga que passa d'una iteració a la següent.</b> Cicles per operació = latència de la cadena ÷ operacions per iteració. El que és fora no costa res, encara que sigui lent."
+              "en": "<b>The time is set by the critical path of the execution; with resources to spare, it follows the longest chain of dependences that goes from one iteration to the next.</b> Cycles per operation = latency of the chain ÷ operations per iteration. What is off the chain costs nothing, even if it is slow.",
+              "es": "<b>El tiempo lo marca el camino crítico de la ejecución; con recursos de sobra, sigue la cadena de dependencias más larga que pasa de una iteración a la siguiente.</b> Ciclos por operación = latencia de la cadena ÷ operaciones por iteración. Lo que está fuera no cuesta nada, aunque sea lento.",
+              "ca": "<b>El temps el marca el camí crític de l'execució; amb recursos de sobres, segueix la cadena de dependències més llarga que passa d'una iteració a la següent.</b> Cicles per operació = latència de la cadena ÷ operacions per iteració. El que és fora no costa res, encara que sigui lent."
             },
             {
               "en": "<b>To speed up a loop, its chain must be shortened, not its instructions removed</b>: <span class=\"prog\">V1</span> shortens it and takes half the time; <span class=\"prog\">V2</span> removes other instructions and takes the same; <span class=\"prog\">V3</span> joins the two ideas and takes a quarter. And the rule holds only with resources to spare: with many operations per iteration, the resources limit.",
