@@ -1428,9 +1428,9 @@
           "ca": "cicle"
         },
         "numericCorrect": {
-          "en": "Yes: the last one starts in cycle 100 and executes in 100, 101, 102 and 103. About 1 cycle for each load, not 4: <b>the capacity of a port is one instruction per cycle, whatever its latency</b>.",
-          "es": "Sí: la última empieza en el ciclo 100 y se ejecuta en el 100, 101, 102 y 103. Alrededor de 1 ciclo por carga, no 4: <b>la capacidad de un puerto es de una instrucción por ciclo, sea cual sea su latencia</b>.",
-          "ca": "Sí: l'última comença al cicle 100 i s'executa al 100, 101, 102 i 103. Al voltant d'1 cicle per càrrega, no 4: <b>la capacitat d'un port és d'una instrucció per cicle, sigui quina sigui la seva latència</b>."
+          "en": "Yes: the last one starts in cycle 100 and executes in 100, 101, 102 and 103. About 1 cycle for each load, not 4: <b>the capacity of a port (its throughput) is one instruction per cycle, whatever its latency</b>.",
+          "es": "Sí: la última empieza en el ciclo 100 y se ejecuta en el 100, 101, 102 y 103. Alrededor de 1 ciclo por carga, no 4: <b>la capacidad de un puerto (su throughput) es de una instrucción por ciclo, sea cual sea su latencia</b>.",
+          "ca": "Sí: l'última comença al cicle 100 i s'executa al 100, 101, 102 i 103. Al voltant d'1 cicle per càrrega, no 4: <b>la capacitat d'un port (el seu throughput) és d'una instrucció per cicle, sigui quina sigui la seva latència</b>."
         },
         "numericWrong": {
           "en": "In which cycle does load number 100 <b>start</b>? And how many cycles does it execute, counting that one? (400 would be without overlapping them.)",
@@ -1473,9 +1473,9 @@
           105
         ],
         "numericClose": {
-          "en": "Almost right: the last one starts in cycle 100 and executes in 100, 101, 102 and 103, so it finishes in 103. About 1 cycle for each load, not 4: <b>the capacity of a port is one instruction per cycle, whatever its latency</b>.",
-          "es": "Casi correcto: la última empieza en el ciclo 100 y se ejecuta en el 100, 101, 102 y 103, así que acaba en el 103. Alrededor de 1 ciclo por carga, no 4: <b>la capacidad de un puerto es de una instrucción por ciclo, sea cual sea su latencia</b>.",
-          "ca": "Gairebé correcte: l'última comença al cicle 100 i s'executa al 100, 101, 102 i 103, així que acaba al 103. Al voltant d'1 cicle per càrrega, no 4: <b>la capacitat d'un port és d'una instrucció per cicle, sigui quina sigui la seva latència</b>."
+          "en": "Almost right: the last one starts in cycle 100 and executes in 100, 101, 102 and 103, so it finishes in 103. About 1 cycle for each load, not 4: <b>the capacity of a port (its throughput) is one instruction per cycle, whatever its latency</b>.",
+          "es": "Casi correcto: la última empieza en el ciclo 100 y se ejecuta en el 100, 101, 102 y 103, así que acaba en el 103. Alrededor de 1 ciclo por carga, no 4: <b>la capacidad de un puerto (su throughput) es de una instrucción por ciclo, sea cual sea su latencia</b>.",
+          "ca": "Gairebé correcte: l'última comença al cicle 100 i s'executa al 100, 101, 102 i 103, així que acaba al 103. Al voltant d'1 cicle per càrrega, no 4: <b>la capacitat d'un port (el seu throughput) és d'una instrucció per cicle, sigui quina sigui la seva latència</b>."
         }
       },
       {
@@ -1642,9 +1642,9 @@
           },
           "ideas": [
             {
-              "en": "<b>A pipelined port starts one instruction per cycle, although each one takes several.</b> The latency says how long one instruction takes; the throughput, how many can start per cycle. So four loads are executing at the same time in P1, each one in a different stage.",
-              "es": "<b>Un puerto segmentado empieza una instrucción por ciclo, aunque cada una tarde varios.</b> La latencia dice cuánto tarda una instrucción; el throughput, cuántas pueden empezar por ciclo. Por eso en P1 se ejecutan cuatro cargas a la vez, cada una en una etapa distinta.",
-              "ca": "<b>Un port segmentat comença una instrucció per cicle, encara que cadascuna en trigui uns quants.</b> La latència diu quant triga una instrucció; el throughput, quantes en poden començar per cicle. Per això a P1 s'executen quatre càrregues alhora, cadascuna en una etapa diferent."
+              "en": "<b>A pipelined port starts one instruction per cycle, although each one takes several.</b> The latency says how long one instruction takes; the throughput, how many start per cycle. So P1 executes four loads at the same time, each one in a stage.",
+              "es": "<b>Un puerto segmentado empieza una instrucción por ciclo, aunque cada una tarde varios.</b> La latencia dice cuánto tarda una instrucción; el throughput, cuántas empiezan por ciclo. Así, P1 ejecuta cuatro cargas a la vez, cada una en una etapa.",
+              "ca": "<b>Un port segmentat comença una instrucció per cicle, encara que cadascuna en trigui uns quants.</b> La latència diu quant triga una instrucció; el throughput, quantes en comencen per cicle. Així, P1 executa quatre càrregues alhora, cadascuna en una etapa."
             },
             {
               "en": "<b>With many independent instructions, the throughput decides, not the latency.</b> 100 loads in one port take about 100 cycles (they end in cycle 103), not 400. The latency is noticed only once, at the end.",
@@ -1652,16 +1652,16 @@
               "ca": "<b>Amb moltes instruccions independents, decideix el throughput, no la latència.</b> 100 càrregues en un port triguen uns 100 cicles (acaben al 103), no 400. La latència només es nota una vegada, al final."
             },
             {
-              "en": "<b>The limits of a processor are read in its configuration.</b> For each type of instruction, how many ports execute it: here, 1 for MEM, 1 for FLOAT and 3 for INT. For all the instructions together, the width of dispatch and of retire: 4. Each number is the maximum that can start or enter per cycle.",
-              "es": "<b>Los límites de un procesador se leen en su configuración.</b> Para cada tipo de instrucción, cuántos puertos lo ejecutan: aquí, 1 para MEM, 1 para FLOAT y 3 para INT. Para todas las instrucciones juntas, el ancho de dispatch y de retire: 4. Cada número es el máximo que puede empezar o entrar por ciclo.",
-              "ca": "<b>Els límits d'un processador es llegeixen a la seva configuració.</b> Per a cada tipus d'instrucció, quants ports l'executen: aquí, 1 per a MEM, 1 per a FLOAT i 3 per a INT. Per a totes les instruccions juntes, l'amplada de dispatch i de retire: 4. Cada número és el màxim que pot començar o entrar per cicle."
+              "en": "<b>The limits of a processor are read in its configuration.</b> For each type of instruction, how many ports execute it: here, 1 for MEM, 1 for FLOAT and 3 for INT. For all the instructions together, the width of dispatch and of retire: 4 per cycle.",
+              "es": "<b>Los límites de un procesador se leen en su configuración.</b> Para cada tipo de instrucción, cuántos puertos lo ejecutan: aquí, 1 para MEM, 1 para FLOAT y 3 para INT. Para todas las instrucciones juntas, el ancho de dispatch y de retire: 4 por ciclo.",
+              "ca": "<b>Els límits d'un processador es llegeixen a la seva configuració.</b> Per a cada tipus d'instrucció, quants ports l'executen: aquí, 1 per a MEM, 1 per a FLOAT i 3 per a INT. Per a totes les instruccions juntes, l'amplada de dispatch i de retire: 4 per cicle."
             }
           ]
         },
         "description": {
-          "en": "<p class=\"card-key\">Now you know how much each resource of a processor can do: the next part counts how much work each iteration gives it, and gets the time without simulating.</p><p class=\"card-point\"><b>Pipelined</b>: one instruction per cycle in each port, whatever its latency.</p><p class=\"card-point\"><b>Throughput, not latency</b>: many independent instructions take about one cycle each.</p><p class=\"card-point\"><b>Three limits</b>: 1 load or store and 1 float operation per cycle, and 4 instructions in all.</p>",
-          "es": "<p class=\"card-key\">Ahora sabes cuánto puede hacer cada recurso de un procesador: la parte siguiente cuenta cuánto trabajo le da cada iteración, y obtiene el tiempo sin simular.</p><p class=\"card-point\"><b>Segmentado</b>: una instrucción por ciclo en cada puerto, sea cual sea su latencia.</p><p class=\"card-point\"><b>Throughput, no latencia</b>: muchas instrucciones independientes tardan alrededor de un ciclo cada una.</p><p class=\"card-point\"><b>Tres límites</b>: 1 carga o almacenamiento y 1 operación de floats por ciclo, y 4 instrucciones en total.</p>",
-          "ca": "<p class=\"card-key\">Ara saps quant pot fer cada recurs d'un processador: la part següent compta quanta feina li dona cada iteració, i n'obté el temps sense simular.</p><p class=\"card-point\"><b>Segmentat</b>: una instrucció per cicle a cada port, sigui quina sigui la seva latència.</p><p class=\"card-point\"><b>Throughput, no latència</b>: moltes instruccions independents triguen al voltant d'un cicle cadascuna.</p><p class=\"card-point\"><b>Tres límits</b>: 1 càrrega o emmagatzematge i 1 operació de floats per cicle, i 4 instruccions en total.</p>"
+          "en": "<p class=\"card-key\">Now you know how much each resource of a processor can do: the next part counts how much work each iteration gives it, and gets the time without simulating.</p><p class=\"card-point\"><b>Pipelined</b>: one instruction per cycle in each port, whatever its latency.</p><p class=\"card-point\"><b>Throughput, not latency</b>: many independent instructions take about one cycle each, and the latency is noticed only once.</p><p class=\"card-point\"><b>The limits</b>: per cycle, 1 load or store, 1 float operation, 3 integer operations, and 4 instructions in all.</p>",
+          "es": "<p class=\"card-key\">Ahora sabes cuánto puede hacer cada recurso de un procesador: la parte siguiente cuenta cuánto trabajo le da cada iteración, y obtiene el tiempo sin simular.</p><p class=\"card-point\"><b>Segmentado</b>: una instrucción por ciclo en cada puerto, sea cual sea su latencia.</p><p class=\"card-point\"><b>Throughput, no latencia</b>: muchas instrucciones independientes tardan alrededor de un ciclo cada una, y la latencia solo se nota una vez.</p><p class=\"card-point\"><b>Los límites</b>: por ciclo, 1 carga o almacenamiento, 1 operación de floats, 3 de enteros, y 4 instrucciones en total.</p>",
+          "ca": "<p class=\"card-key\">Ara saps quant pot fer cada recurs d'un processador: la part següent compta quanta feina li dona cada iteració, i n'obté el temps sense simular.</p><p class=\"card-point\"><b>Segmentat</b>: una instrucció per cicle a cada port, amb qualsevol latència.</p><p class=\"card-point\"><b>Throughput, no latència</b>: moltes instruccions independents triguen al voltant d'un cicle cadascuna, i la latència només es nota una vegada.</p><p class=\"card-point\"><b>Els límits</b>: per cicle, 1 càrrega o emmagatzematge, 1 operació de floats, 3 d'enters, i 4 instruccions en total.</p>"
         },
         "actions": [
           "revertProcessor",

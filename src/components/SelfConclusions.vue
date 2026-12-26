@@ -124,7 +124,7 @@
             <button v-for="[level, label] in LEVELS" :key="level" class="self-level" :class="[level, { chosen: marks[k]?.level === level }]"
                     :id="`self-check-${k}-${level}`" :data-track="`self-check-${k}-${level}`" :aria-pressed="marks[k]?.level === level" @click="mark(k, level)">{{ label }}</button>
           </div>
-          <div v-if="waiting === k" class="self-ask" role="status">👆 {{ t('Click, in your text, the sentence that says it. If you do not find it, the idea is not there.') }}</div>
+          <div v-if="waiting === k" class="self-ask" role="status">👆 {{ t('Click the sentence of your text that says it. If you find none, it is not there.') }}</div>
           <div v-else-if="Number.isInteger(marks[k]?.phrase)" class="self-quote">«{{ phrases[marks[k].phrase] }}»</div>
         </li>
       </ol>

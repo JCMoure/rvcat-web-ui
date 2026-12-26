@@ -210,7 +210,7 @@ export default {
   "It is there": { es: "Está", ca: "Hi és" },
   "In part": { es: "A medias", ca: "A mitges" },
   "It is not": { es: "No está", ca: "No hi és" },
-  "Click, in your text, the sentence that says it. If you do not find it, the idea is not there.": { es: "Haz clic, en tu texto, en la frase que lo dice. Si no la encuentras, la idea no está.", ca: "Fes clic, al teu text, a la frase que ho diu. Si no la trobes, la idea no hi és." },
+  "Click the sentence of your text that says it. If you find none, it is not there.": { es: "Haz clic en la frase de tu texto que lo dice. Si no la encuentras, no está.", ca: "Fes clic a la frase del teu text que ho diu. Si no la trobes, no hi és." },
   "See the conclusions of the lesson": { es: "Ver las conclusiones de la lección", ca: "Veure les conclusions de la lliçó" },
   "Your conclusions: {yes} of {n} ideas, and {part} in part": { es: "Tus conclusiones: {yes} de {n} ideas, y {part} a medias", ca: "Les teves conclusions: {yes} de {n} idees, i {part} a mitges" },
 }
