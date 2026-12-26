@@ -483,7 +483,7 @@ import { renderTutorialText, tutorialNumber }                                   
 import { t, localized, fmtNum, locale }                                          from '@/i18n'
 import { linkTerms, firstTermsOnly }                                             from '@/glossaryLinks'
 import { cardNumbers }                                                           from '@/cardNumbers'
-import { createActionRunner, actionList, takeSnapshot, savedSnapshot, clearSnapshot } from '@/tutorialActions'
+import { createActionRunner, actionList, takeSnapshot, savedSnapshot, clearSnapshot, timelineOptionsOf } from '@/tutorialActions'
 import { processorDraftFrom, processorSignature }                               from '@/editDrafts'
 import { evaluateCondition, LESSON_PARTS }                                      from '@/lessons'
 import { uiLocked }                                                             from '@/authorMode'
@@ -2190,6 +2190,9 @@ async function applyCardState() {
   // (the simulator as the card leaves it: the cards before it and its own actions; its actions, run
   // later, change nothing then, instead of a program or a view of an older card shown for a moment)
   const after = cardState(steps, stepIndex.value + 1, initial ?? [])
+  // (the options of the timeline, all of them: one left by the card seen before, e.g. bare=on of a card
+  //  that a jump skips, would stay, and the timeline would not take clicks)
+  simState.timelineLesson = timelineOptionsOf(timelineActions(after))
   let stored = null
   try { stored = JSON.parse(localStorage.getItem(`processor.${after.processor ?? simState.processorName}`)) } catch { stored = null }
   const acts = restoreActions(after, simState, stored)

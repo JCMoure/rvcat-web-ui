@@ -51,3 +51,14 @@ describe('state of the simulator at a card', () => {
     expect(restoreActions(cardState(cards, 2), {}, null)).toEqual(['processorPanel:fold'])
   })
 })
+
+describe('options of the timeline at a card (a jump, or going back)', () => {
+  it('are those of the cards before it: bare=on of a card skipped does not stay', async () => {
+    const { timelineOptionsOf } = await import('./tutorialActions')
+    const cards = [{ id: 's', actions: ['timeline:bare=on', 'timeline:fill=on', 'timeline:cycles=36'] },
+                   { id: 'o', actions: ['timeline:bare=off', 'timeline:fill=off', 'timeline:cycles=30', 'timeline:iterations=2'] },
+                   { id: 'q', actions: ['timeline:iterations=3', 'timeline:view=compact', 'timeline:pin=off'] }]
+    expect(timelineOptionsOf(timelineActions(cardState(cards, 3)))).toEqual({ bare: false, fill: false, cycles: 30, iterations: 3 })
+    expect(timelineOptionsOf(timelineActions(cardState(cards, 1)))).toEqual({ bare: true, fill: true, cycles: 36 })
+  })
+})

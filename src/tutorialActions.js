@@ -64,6 +64,9 @@ export const isKnownAction = (text) => {
 const isTimelineOption = (a) => a?.type === 'timeline' && !['view', 'details', 'pin'].includes(a.key)
 const timelineValue = (a) => ['cycles', 'width', 'reveal', 'iterations', 'scaleIterations', 'bottomRow'].includes(a.key) ? Number(a.value) || null
   : ['brace', 'spans', 'marks'].includes(a.key) ? (a.value === 'off' ? null : a.value) : a.value !== 'off'
+// The options of the timeline (simState.timelineLesson) that a list of actions sets, and only those
+export const timelineOptionsOf = (list) =>
+  Object.fromEntries(actionList(list).map(parseAction).filter(isTimelineOption).map(a => [a.key, timelineValue(a)]))
 
 const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms))
 
