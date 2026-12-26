@@ -181,6 +181,11 @@ Parts 2 and 3 of L4 and the older lessons do not follow all of them yet; part 1 
    it ("it", "they"; in Spanish and Catalan also "lo", "la", "el"), repeat the noun: "An instruction
    changes the program state when…", not "…changes it when…". Keep the pronoun only when the space is
    really scarce. The same holds for the help and the long tooltips of the UI.
+12. **The right answer is not the longest.** A right answer clearly longer than the others gives it
+   away. Write it short and plain, and let the wrong answers say a little more (a reason, a detail that
+   sounds right): "For port P1 to be free" against "To retire in program order, after the older
+   instructions". What the right answer leaves out goes in its explanation. The same for the choices of
+   a prediction.
 
 These rules are about each card. The order of the cards comes from the strategy of the lesson
 ([strategy.md](strategy.md)), and above all from its fourth question: how does the student become aware

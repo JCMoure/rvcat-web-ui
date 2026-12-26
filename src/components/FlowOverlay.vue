@@ -31,6 +31,8 @@
       rows.set(Number(tr.dataset.flow), { top, bottom: top + tr.offsetHeight, mid: top + tr.offsetHeight / 2 })
       const strip = tr.querySelector('.flow-cell'), text = tr.querySelector('.text-cell')
       if (strip && text) {
+        // (the columns can change inside a table of the same size, e.g. with the view perf: all its cells too)
+        for (const cell of tr.children) observer?.observe(cell)
         left = table.offsetLeft + strip.offsetLeft
         right = left + strip.offsetWidth
         boxLeft = right

@@ -880,9 +880,9 @@
           "ca": "Prediu: un processador real"
         },
         "description": {
-          "en": "<p>The four programs on the new processor, with fewer resources and the same latencies.</p><p><b>Which of them will take longer than before?</b></p>",
-          "es": "<p>Los cuatro programas en el procesador nuevo, con menos recursos y las mismas latencias.</p><p><b>¿Cuáles tardarán más que antes?</b></p>",
-          "ca": "<p>Els quatre programes al processador nou, amb menys recursos i les mateixes latències.</p><p><b>Quins trigaran més que abans?</b></p>"
+          "en": "<p>On a new processor, with fewer resources and the same latencies, if one of the four programs takes longer, <b>which one would it be?</b></p>",
+          "es": "<p>En un procesador nuevo, con menos recursos y las mismas latencias, si uno de los cuatro programas tarda más tiempo, <b>¿cuál sería?</b></p>",
+          "ca": "<p>En un processador nou, amb menys recursos i les mateixes latències, si un dels quatre programes triga més temps, <b>quin seria?</b></p>"
         },
         "anchor": "#right-panel",
         "position": "inside-top-left",
@@ -898,9 +898,9 @@
         "choices": [
           {
             "label": {
-              "en": "None: the chains are the same",
-              "es": "Ninguno: las cadenas son las mismas",
-              "ca": "Cap: les cadenes són les mateixes"
+              "en": "None, the dependences are the same",
+              "es": "Ninguno, las dependencias son las mismas",
+              "ca": "Cap, les dependències són les mateixes"
             },
             "actions": [
               "runSimulation"
@@ -913,9 +913,9 @@
           },
           {
             "label": {
-              "en": "Only <span class=\"prog\">V3</span>, the fastest",
-              "es": "Solo <span class=\"prog\">V3</span>, el más rápido",
-              "ca": "Només <span class=\"prog\">V3</span>, el més ràpid"
+              "en": "<span class=\"prog\">V3</span>, the fastest",
+              "es": "<span class=\"prog\">V3</span>, el más rápido",
+              "ca": "<span class=\"prog\">V3</span>, el més ràpid"
             },
             "actions": [
               "runSimulation"
@@ -928,9 +928,9 @@
           },
           {
             "label": {
-              "en": "All four",
-              "es": "Los cuatro",
-              "ca": "Tots quatre"
+              "en": "<span class=\"prog\">Base</span> and <span class=\"prog\">V2</span>, the slowest",
+              "es": "<span class=\"prog\">Base</span> y <span class=\"prog\">V2</span>, los más lentos",
+              "ca": "<span class=\"prog\">Base</span> i <span class=\"prog\">V2</span>, els més lents"
             },
             "actions": [
               "runSimulation"
@@ -960,30 +960,30 @@
           "ca": "Càrregues que no comencen"
         },
         "questionText": {
-          "en": "<p>With resources to spare, the 4 loads started in cycle 2. Now, in cycles 2, 3, 4 and 5.</p><p><b>What are they waiting for (*)?</b></p>",
-          "es": "<p>Con recursos de sobra, las 4 cargas empezaban en el ciclo 2. Ahora, en los ciclos 2, 3, 4 y 5.</p><p><b>¿A qué esperan (*)?</b></p>",
-          "ca": "<p>Amb recursos de sobres, les 4 càrregues començaven al cicle 2. Ara, als cicles 2, 3, 4 i 5.</p><p><b>Què esperen (*)?</b></p>"
+          "en": "<p>With resources to spare, the 4 loads started at the same time, in cycle 2. Now they start in cycles 2, 3, 4 and 5.</p><p><b>What are they waiting for (*)?</b></p>",
+          "es": "<p>Con recursos de sobra, las 4 cargas empezaban simultáneamente en el ciclo 2. Ahora, empiezan en los ciclos 2, 3, 4 y 5.</p><p><b>¿A qué esperan (*)?</b></p>",
+          "ca": "<p>Amb recursos de sobres, les 4 càrregues començaven simultàniament al cicle 2. Ara comencen als cicles 2, 3, 4 i 5.</p><p><b>Què esperen (*)?</b></p>"
         },
         "answerMode": "single",
         "answers": [
           {
             "text": {
-              "en": "Their data are ready, but the only port that executes loads has just started another one",
-              "es": "Sus datos están listos, pero el único puerto que ejecuta cargas acaba de empezar otra",
-              "ca": "Les seves dades estan llestes, però l'únic port que executa càrregues n'acaba de començar una altra"
+              "en": "For port P1 to be free",
+              "es": "A que el puerto P1 esté libre",
+              "ca": "Que el port P1 estigui lliure"
             },
             "isCorrect": true,
             "explanation": {
-              "en": "Yes: all of them go through port P1, which starts one per cycle. Two causes of a wait: <b>·</b> its data, <b>*</b> a port.",
-              "es": "Sí: todas pasan por el puerto P1, que empieza una por ciclo. Dos causas de una espera: <b>·</b> sus datos, <b>*</b> un puerto.",
-              "ca": "Sí: totes passen pel port P1, que en comença una per cicle. Dues causes d'una espera: <b>·</b> les seves dades, <b>*</b> un port."
+              "en": "Yes: their data are ready, but all of them go through port P1, the only one that executes loads, and it starts one per cycle. Two causes of a wait: <b>·</b> its data, <b>*</b> a port.",
+              "es": "Sí: sus datos están listos, pero todas pasan por el puerto P1, el único que ejecuta cargas, y empieza una por ciclo. Dos causas de una espera: <b>·</b> sus datos, <b>*</b> un puerto.",
+              "ca": "Sí: les seves dades estan llestes, però totes passen pel port P1, l'únic que executa càrregues, i en comença una per cicle. Dues causes d'una espera: <b>·</b> les seves dades, <b>*</b> un port."
             }
           },
           {
             "text": {
-              "en": "Each load needs the result of the previous load",
-              "es": "Cada carga necesita el resultado de la carga anterior",
-              "ca": "Cada càrrega necessita el resultat de la càrrega anterior"
+              "en": "Each load needs the result of the load before it",
+              "es": "A que la carga anterior les dé su resultado",
+              "ca": "Que la càrrega anterior els doni el seu resultat"
             },
             "isCorrect": false,
             "explanation": {
@@ -994,9 +994,9 @@
           },
           {
             "text": {
-              "en": "The new value of i",
-              "es": "El nuevo valor de i",
-              "ca": "El nou valor de i"
+              "en": "For the new value of i, which they use to compute their address",
+              "es": "Al nuevo valor de i, que usan para calcular su dirección",
+              "ca": "El nou valor de i, que fan servir per calcular la seva adreça"
             },
             "isCorrect": false,
             "explanation": {
@@ -1007,9 +1007,9 @@
           },
           {
             "text": {
-              "en": "To retire in program order",
-              "es": "Retirarse en el orden del programa",
-              "ca": "Retirar-se en l'ordre del programa"
+              "en": "To retire in program order, after the older instructions",
+              "es": "A poder retirarse en el orden del programa, tras las más antiguas",
+              "ca": "Poder retirar-se en l'ordre del programa, després de les més antigues"
             },
             "isCorrect": false,
             "explanation": {
@@ -1046,7 +1046,8 @@
           "timeline:critical=off",
           "timeline:ports=on",
           "timeline:portRows=on",
-          "timeline:cycles=30"
+          "timeline:cycles=30",
+          "timeline:rows=2-5"
         ],
         "next": [
           "q-who"
@@ -1087,15 +1088,15 @@
         "answers": [
           {
             "text": {
-              "en": "First it waited for its loads; then [0,8] a = a + d, older, took the float port",
-              "es": "Primero esperó a sus cargas; luego [0,8] a = a + d, más antigua, ocupó el puerto de floats",
-              "ca": "Primer va esperar les seves càrregues; després [0,8] a = a + d, més antiga, va ocupar el port de floats"
+              "en": "It waited for its loads; then for the port, taken by [0,8]",
+              "es": "Esperó a sus cargas; luego, al puerto, que ocupó [0,8]",
+              "ca": "Va esperar les seves càrregues; després, el port, que va ocupar [0,8]"
             },
             "isCorrect": true,
             "explanation": {
-              "en": "Yes: its last load, [1,3], finished in cycle 10. In cycle 11 port P3 started [0,8], and [1,6] had to leave its turn. You can already tell the two causes of any wait.",
-              "es": "Sí: su última carga, [1,3], acabó en el ciclo 10. En el ciclo 11 el puerto P3 empezó [0,8], y [1,6] tuvo que ceder el turno. Ya sabes distinguir las dos causas de cualquier espera.",
-              "ca": "Sí: la seva última càrrega, [1,3], va acabar al cicle 10. Al cicle 11 el port P3 va començar [0,8], i [1,6] va haver de cedir el torn. Ja saps distingir les dues causes de qualsevol espera."
+              "en": "Yes: its last load, [1,3], finished in cycle 10. In cycle 11 port P3 started [0,8] a = a + d, which is older, and [1,6] had to leave its turn. You can already tell the two causes of any wait.",
+              "es": "Sí: su última carga, [1,3], acabó en el ciclo 10. En el ciclo 11 el puerto P3 empezó [0,8] a = a + d, más antigua, y [1,6] tuvo que ceder el turno. Ya sabes distinguir las dos causas de cualquier espera.",
+              "ca": "Sí: la seva última càrrega, [1,3], va acabar al cicle 10. Al cicle 11 el port P3 va començar [0,8] a = a + d, més antiga, i [1,6] va haver de cedir el torn. Ja saps distingir les dues causes de qualsevol espera."
             }
           },
           {
@@ -1113,9 +1114,9 @@
           },
           {
             "text": {
-              "en": "The load [1,5] took the port",
-              "es": "La carga [1,5] ocupó el puerto",
-              "ca": "La càrrega [1,5] va ocupar el port"
+              "en": "The dots are waits for its loads; the * is because the load [1,5] took the port",
+              "es": "Los puntos son esperas a sus cargas; el * es porque la carga [1,5] le ocupó el puerto",
+              "ca": "Els punts són esperes a les seves càrregues; el * és perquè la càrrega [1,5] li va ocupar el port"
             },
             "isCorrect": false,
             "explanation": {
@@ -1126,9 +1127,9 @@
           },
           {
             "text": {
-              "en": "It waited for [0,9] sum = sum + a, the chain of sum",
-              "es": "Esperaba a [0,9] sum = sum + a, la cadena de sum",
-              "ca": "Esperava [0,9] sum = sum + a, la cadena de sum"
+              "en": "It waited for [0,9] sum = sum + a, because the chain of sum goes first",
+              "es": "Esperaba a [0,9] sum = sum + a, porque la cadena de sum va primero",
+              "ca": "Esperava [0,9] sum = sum + a, perquè la cadena de sum va primer"
             },
             "isCorrect": false,
             "explanation": {
@@ -1165,11 +1166,78 @@
           "timeline:critical=off",
           "timeline:ports=on",
           "timeline:portRows=on",
-          "timeline:cycles=30"
+          "timeline:cycles=30",
+          "timeline:rows=17"
         ],
         "next": [
           "recap-1"
-        ]
+        ],
+        "doneGuide": {
+          "again": {
+            "en": "See the animation again",
+            "es": "Ver otra vez la animación",
+            "ca": "Tornar a veure l'animació"
+          },
+          "stops": [
+            {
+              "targets": [
+                {
+                  "timeline": {
+                    "cell": [
+                      17,
+                      11
+                    ]
+                  }
+                },
+                {
+                  "timeline": {
+                    "row": 8
+                  }
+                },
+                {
+                  "timeline": {
+                    "ports": true
+                  }
+                },
+                "#timeline-status"
+              ],
+              "point": true,
+              "text": {
+                "en": "<p><b>Point</b> at the * of [1,6] in cycle 11: the instruction that uses the port in that cycle, [0,8], is marked, and so is the X of port P3.</p>",
+                "es": "<p><b>Señala</b> el * de [1,6] en el ciclo 11: se marca la instrucción que usa el puerto en ese ciclo, [0,8], y también la X del puerto P3.</p>",
+                "ca": "<p><b>Assenyala</b> el * de [1,6] al cicle 11: es marca la instrucció que fa servir el port en aquest cicle, [0,8], i també la X del port P3.</p>"
+              }
+            },
+            {
+              "targets": [
+                {
+                  "timeline": {
+                    "cell": [
+                      17,
+                      11
+                    ]
+                  }
+                },
+                {
+                  "timeline": {
+                    "row": 8
+                  }
+                },
+                "#timeline-status",
+                "#timeline-details"
+              ],
+              "pin": true,
+              "actions": [
+                "timeline:details=on"
+              ],
+              "text": {
+                "en": "<p><b>Click</b> it: the panel of details names the instruction that took the port, [0,8], and explains the conflict: it is older, so it goes first.</p>",
+                "es": "<p><b>Haz clic</b> en él: el panel de detalles nombra la instrucción que ocupó el puerto, [0,8], y explica el conflicto: es más antigua, y va primero.</p>",
+                "ca": "<p><b>Fes-hi clic</b>: el panell de detalls anomena la instrucció que va ocupar el port, [0,8], i explica el conflicte: és més antiga, i va primer.</p>"
+              }
+            }
+          ]
+        }
       },
       {
         "id": "recap-1",
@@ -1268,9 +1336,9 @@
         "answers": [
           {
             "text": {
-              "en": "The port is pipelined: it starts one instruction per cycle, and each one goes on through the stages of the unit",
-              "es": "El puerto está segmentado: empieza una instrucción por ciclo, y cada una avanza por las etapas de la unidad",
-              "ca": "El port és segmentat: comença una instrucció per cicle, i cadascuna avança per les etapes de la unitat"
+              "en": "It is pipelined: it starts one load per cycle",
+              "es": "Está segmentado: empieza una carga por ciclo",
+              "ca": "És segmentat: comença una càrrega per cicle"
             },
             "isCorrect": true,
             "explanation": {
@@ -1294,9 +1362,9 @@
           },
           {
             "text": {
-              "en": "Each load uses a quarter of the port",
-              "es": "Cada carga usa la cuarta parte del puerto",
-              "ca": "Cada càrrega fa servir la quarta part del port"
+              "en": "Each load uses a quarter of the port during those cycles",
+              "es": "Cada carga usa la cuarta parte del puerto durante esos ciclos",
+              "ca": "Cada càrrega fa servir la quarta part del port durant aquests cicles"
             },
             "isCorrect": false,
             "explanation": {
@@ -1307,9 +1375,9 @@
           },
           {
             "text": {
-              "en": "It is an approximation of the timeline",
-              "es": "Es una aproximación del timeline",
-              "ca": "És una aproximació del timeline"
+              "en": "It is an approximation of the timeline, which draws the four at the same time",
+              "es": "Es una aproximación del timeline, que dibuja las cuatro a la vez",
+              "ca": "És una aproximació del timeline, que dibuixa les quatre alhora"
             },
             "isCorrect": false,
             "explanation": {
@@ -1740,22 +1808,22 @@
         "answers": [
           {
             "text": {
-              "en": "4: all of them work at the same time, and the slowest one decides",
-              "es": "4: todos trabajan a la vez, y decide el más lento",
-              "ca": "4: tots treballen alhora, i decideix el més lent"
+              "en": "4: the slowest one decides",
+              "es": "4: decide el más lento",
+              "ca": "4: decideix el més lent"
             },
             "isCorrect": true,
             "explanation": {
-              "en": "Yes: 4 cycles for 2 operations are <b>2 cycles per operation</b>: what the simulator measured, and the rule of Lesson 1 could not explain.",
-              "es": "Sí: 4 ciclos para 2 operaciones son <b>2 ciclos por operación</b>: lo que midió el simulador, y la regla de la Lección 1 no podía explicar.",
-              "ca": "Sí: 4 cicles per a 2 operacions són <b>2 cicles per operació</b>: el que va mesurar el simulador, i la regla de la Lliçó 1 no podia explicar."
+              "en": "Yes: all of them work at the same time. 4 cycles for 2 operations are <b>2 cycles per operation</b>: what the simulator measured, and the rule of Lesson 1 could not explain.",
+              "es": "Sí: todos trabajan a la vez. 4 ciclos para 2 operaciones son <b>2 ciclos por operación</b>: lo que midió el simulador, y la regla de la Lección 1 no podía explicar.",
+              "ca": "Sí: tots treballen alhora. 4 cicles per a 2 operacions són <b>2 cicles per operació</b>: el que va mesurar el simulador, i la regla de la Lliçó 1 no podia explicar."
             }
           },
           {
             "text": {
-              "en": "12.75: the sum of all of them",
-              "es": "12,75: la suma de todos",
-              "ca": "12,75: la suma de tots"
+              "en": "12.75: the sum of all of them, one after the other",
+              "es": "12,75: la suma de todos, uno detrás de otro",
+              "ca": "12,75: la suma de tots, l'un darrere l'altre"
             },
             "isCorrect": false,
             "explanation": {
@@ -1766,9 +1834,9 @@
           },
           {
             "text": {
-              "en": "2: the chain, as always",
-              "es": "2: la cadena, como siempre",
-              "ca": "2: la cadena, com sempre"
+              "en": "2: the chain, as always in Lesson 1",
+              "es": "2: la cadena, como siempre en la Lección 1",
+              "ca": "2: la cadena, com sempre a la Lliçó 1"
             },
             "isCorrect": false,
             "explanation": {
@@ -1779,9 +1847,9 @@
           },
           {
             "text": {
-              "en": "3.2: the average",
-              "es": "3,2: la media",
-              "ca": "3,2: la mitjana"
+              "en": "3.2: the average of the four",
+              "es": "3,2: la media de los cuatro",
+              "ca": "3,2: la mitjana dels quatre"
             },
             "isCorrect": false,
             "explanation": {
@@ -2740,15 +2808,15 @@
         "answers": [
           {
             "text": {
-              "en": "Another port for loads and stores",
-              "es": "Otro puerto para cargas y almacenamientos",
-              "ca": "Un altre port per a càrregues i emmagatzematges"
+              "en": "Another memory port",
+              "es": "Otro puerto de memoria",
+              "ca": "Un altre port de memòria"
             },
             "isCorrect": true,
             "explanation": {
-              "en": "Yes: it is the only one that limits. But how much will you gain?",
-              "es": "Sí: es el único que limita. Pero ¿cuánto ganarás?",
-              "ca": "Sí: és l'únic que limita. Però quant hi guanyaràs?"
+              "en": "Yes: the port for loads and stores is the only one that limits. But how much will you gain?",
+              "es": "Sí: el puerto de cargas y almacenamientos es el único que limita. Pero ¿cuánto ganarás?",
+              "ca": "Sí: el port de càrregues i emmagatzematges és l'únic que limita. Però quant hi guanyaràs?"
             }
           },
           {

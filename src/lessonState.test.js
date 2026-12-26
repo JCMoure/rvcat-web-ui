@@ -61,4 +61,10 @@ describe('options of the timeline at a card (a jump, or going back)', () => {
     expect(timelineOptionsOf(timelineActions(cardState(cards, 3)))).toEqual({ bare: false, fill: false, cycles: 30, iterations: 3 })
     expect(timelineOptionsOf(timelineActions(cardState(cards, 1)))).toEqual({ bare: true, fill: true, cycles: 36 })
   })
+  it('rows=2-5 (rows emphasised) is only for its card', async () => {
+    const { timelineOptionsOf } = await import('./tutorialActions')
+    const cards = [{ id: 'q', actions: ['timeline:cycles=30', 'timeline:rows=2-5'] }, { id: 'r', actions: [] }]
+    expect(timelineOptionsOf(['timeline:rows=2-5'])).toEqual({ rows: '2-5' })
+    expect(timelineOptionsOf(timelineActions(cardState(cards, 2)))).toEqual({ cycles: 30 })
+  })
 })

@@ -886,7 +886,7 @@
         for (const [wx, ww, dx, dw] of xs) blit(wx, sg.wy, ww, sg.wh, dx, sg.sy, dw, sg.sh)
         if (!sg.compressed || target !== canvas) blit(0, sg.wy, leftW, sg.wh, 0, sg.sy, leftW, sg.sh)
       }
-      if (target === canvas) { drawReveal(c); drawMarks(c); drawSpans(c); drawCursor(c); drawCompressedLabels(c) }
+      if (target === canvas) { drawReveal(c); drawRowMarks(c); drawMarks(c); drawSpans(c); drawCursor(c); drawCompressedLabels(c) }
       if (target === canvas) {         // the borders of the fixed parts
         c.strokeStyle = '#7a8aa3'
         c.lineWidth = 2
@@ -1036,6 +1036,44 @@
       c.strokeStyle = '#c62828'
       c.lineWidth = 2.5
       c.strokeRect(x0 + 1, y + 1, x1 - x0 - 2, h - 2)
+    }
+    c.restore()
+  }
+  // "timeline:rows=2-5,17": those rows of instructions emphasised (a band across the row and its first column
+  // framed), e.g. the rows that a question asks about
+  function drawRowMarks(c) {
+    const lesson = simState.lesson ? simState.timelineLesson : null
+    if (!lesson?.rows || isCompact()) return
+    const rows = new Set()
+    for (const s of String(lesson.rows).split(',')) {
+      const [from, to = from] = s.split('-').map(Number)
+      if (Number.isInteger(from) && Number.isInteger(to)) for (let r = from; r <= to; r++) rows.add(r)
+    }
+    // the rows seen, each with its band (up to its last cell drawn); the rows together, in one frame
+    const seen = []
+    for (const r of [...rows].sort((x, y) => x - y)) {
+      const label = interactiveCells.find(k => !k.cellType && k.rowIdx === r && k.colIdx === -1)
+      if (!label) continue
+      const rect = screenRect(label)
+      if (rect.y < view.topH - 1 || rect.y + rect.h > view.h + 1) continue
+      const ends = interactiveCells.filter(k => !k.cellType && k.rowIdx === r && k.colIdx >= 0).map(k => screenRect(k)).map(q => q.x + q.w)
+      seen.push({ ...rect, right: Math.min(view.w, Math.max(rect.x + rect.w, ...ends)) })
+    }
+    c.save()
+    for (const q of seen) {
+      c.fillStyle = 'rgba(255, 179, 0, 0.25)'
+      c.fillRect(q.x, q.y, q.right - q.x, q.h)
+      c.fillStyle = 'rgba(255, 179, 0, 0.3)'
+      c.fillRect(q.x, q.y, q.w, q.h)
+    }
+    c.strokeStyle = '#e65100'
+    c.lineWidth = 2.5
+    for (let i = 0; i < seen.length;) {
+      let j = i
+      while (j + 1 < seen.length && Math.abs(seen[j + 1].y - (seen[j].y + seen[j].h)) < 2) j++
+      const x0 = seen[i].x, x1 = Math.max(...seen.slice(i, j + 1).map(q => q.right))
+      c.strokeRect(x0 + 1.5, seen[i].y + 1, x1 - x0 - 3, seen[j].y + seen[j].h - seen[i].y - 2)
+      i = j + 1
     }
     c.restore()
   }

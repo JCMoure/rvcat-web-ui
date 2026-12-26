@@ -19,7 +19,7 @@
       <CardGuide v-if="guidePhase" :key="asGuide ? currentStep.id : guiding" :phase="guidePhase" :from="guideFrom" :total="guideTotal"
                  :class="{ 'guide-replay': simState.lesson?.replay }"
                  :stops="guidePhase === 'card' ? [cardStop] : currentStep[guiding].stops" :title="asGuide ? rt(currentStep.title) : ''" :back="asGuide && canGoBack"
-                 :rt="rtg" :run="runCardActions" :intro="guiding === 'doneGuide' ? chosenReply : ''"
+                 :rt="rtg" :run="runCardActions" :intro="guiding === 'doneGuide' ? (isQuestionStep ? t('✓ Correct!') : chosenReply) : ''"
                  @done="endGuide" @back="guideBack" @event="e => logRecord('guide', { ...e, ...(guiding === 'doneGuide' ? { after: true } : {}) })">
         <template #card>
           <div v-if="currentStep.choices?.length" class="guide-choices" id="tutorial-choices">
@@ -225,7 +225,7 @@
 
         <div class="question-body">
           <div class="question-text" v-html="rtg(currentStep?.questionText)"></div>
-          <button v-if="currentStep?.guide && taskState.guideDone" class="tutorial-btn card-demo" id="question-guide-again" data-track="guide-again" @click="guideAgain">{{ guideAgainLabel }}</button>
+          <button v-if="(currentStep?.guide && taskState.guideDone) || (currentStep?.doneGuide && taskState.doneGuideDone)" class="tutorial-btn card-demo" id="question-guide-again" data-track="guide-again" @click="guideAgain">{{ guideAgainLabel }}</button>
 
           <div v-if="currentStep?.image" class="question-image" @click="openLightbox(currentStep.image)">
             <img :src="currentStep.image" alt="Question image">
@@ -1887,14 +1887,18 @@ function awaitSimulation(on) {
 const doneGuideReady = computed(() => {
   const step = currentStep.value
   return !!step?.doneGuide && isActive.value && !taskState.value.doneGuideDone && !simState.lesson?.replay && !guiding.value &&
-         (!step.guide || !!taskState.value.guideDone) && !placing.value && !choosing.value && choiceMade.value && validationMet.value
+         (!step.guide || !!taskState.value.guideDone) && !placing.value && !choosing.value && choiceMade.value && validationMet.value &&
+         (!isQuestionStep.value || (questionAnswered.value && isQuestionCorrect.value))       // (a question: once it is answered right)
 })
 const doneGuideDue = computed(() => doneGuideReady.value || simulationAwaited.value)
 watch(doneGuideReady, (ready) => { if (ready) { awaitSimulation(false); guideFrom.value = 0; guiding.value = 'doneGuide' } })
 // a question with a guide not seen yet (not in the replay of a record: nobody would click on it)
 const questionGuideDue = computed(() => isQuestionStep.value && !!currentStep.value?.guide && !taskState.value.guideDone && !simState.lesson?.replay)
 // the button that shows it again ("again" of the guide: another text, e.g. for an animation)
-const guideAgainLabel = computed(() => currentStep.value?.guide?.again ? `🔁 ${rt(currentStep.value.guide.again)}` : `👁 ${t('See the explanation again')}`)
+const guideAgainLabel = computed(() => {
+  const again = currentStep.value?.guide?.again ?? currentStep.value?.doneGuide?.again
+  return again ? `🔁 ${rt(again)}` : `👁 ${t('See the explanation again')}`
+})
 function startGuide(from = 0) { guideFrom.value = from; guiding.value = 'guide' }
 
 // A card of style "guide": after the stops of its guide, its own stop, with its text, choices and buttons
@@ -1968,8 +1972,8 @@ function endGuide() {
 // (what an animation of the timeline hides or draws is only for its card)
 watch(currentStep, () => {
   // eslint-disable-next-line no-unused-vars
-  const { reveal, brace, cursor, spans, marks, bottomRow, ...rest } = simState.timelineLesson ?? {}
-  if (reveal || brace || spans || marks || bottomRow !== undefined) simState.timelineLesson = rest
+  const { reveal, brace, cursor, spans, marks, rows, bottomRow, ...rest } = simState.timelineLesson ?? {}
+  if (reveal || brace || spans || marks || rows || bottomRow !== undefined) simState.timelineLesson = rest
   // (the rows of some iterations: a card that does not ask for them shows all the rows)
   if (simState.timelineLesson?.iterations && !(currentStep.value?.actions ?? []).some(a => String(a).startsWith('timeline:iterations='))) {
     // eslint-disable-next-line no-unused-vars

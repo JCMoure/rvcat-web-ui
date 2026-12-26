@@ -970,9 +970,9 @@
           },
           {
             "text": {
-              "en": "Only the branch",
-              "es": "Solo el salto",
-              "ca": "Només el salt"
+              "en": "Only the branch, which goes back to the start",
+              "es": "Solo el salto, que es el que vuelve al principio",
+              "ca": "Només el salt, que és el que torna al principi"
             },
             "isCorrect": false,
             "explanation": {
@@ -983,9 +983,9 @@
           },
           {
             "text": {
-              "en": "The two loads",
-              "es": "Las dos cargas",
-              "ca": "Les dues càrregues"
+              "en": "The two loads, which read the data of each iteration",
+              "es": "Las dos cargas, que leen los datos de cada iteración",
+              "ca": "Les dues càrregues, que llegeixen les dades de cada iteració"
             },
             "isCorrect": false,
             "explanation": {
@@ -2175,9 +2175,9 @@
         "answers": [
           {
             "text": {
-              "en": "The instruction is in the execution engine, waiting for its input data (the result of a previous instruction)",
-              "es": "La instrucción está en el motor de ejecución, esperando sus datos de entrada (el resultado de una instrucción anterior)",
-              "ca": "La instrucció és al motor d'execució, esperant les seves dades d'entrada (el resultat d'una instrucció anterior)"
+              "en": "The instruction waits for its input data",
+              "es": "La instrucción espera sus datos de entrada",
+              "ca": "La instrucció espera les seves dades d'entrada"
             },
             "isCorrect": true,
             "explanation": {
@@ -2188,9 +2188,9 @@
           },
           {
             "text": {
-              "en": "The instruction is waiting to be dispatched",
-              "es": "La instrucción espera a ser despachada",
-              "ca": "La instrucció espera que la despatxin"
+              "en": "The instruction is waiting to be dispatched, because the processor is full",
+              "es": "La instrucción espera a ser despachada, porque el procesador está lleno",
+              "ca": "La instrucció espera que la despatxin, perquè el processador és ple"
             },
             "isCorrect": false,
             "explanation": {
@@ -2214,9 +2214,9 @@
           },
           {
             "text": {
-              "en": "The instruction has finished and waits to retire",
-              "es": "La instrucción ha terminado y espera a retirarse",
-              "ca": "La instrucció ha acabat i espera retirar-se"
+              "en": "The instruction has finished, and waits for its turn to retire",
+              "es": "La instrucción ha terminado, y espera a que le toque retirarse",
+              "ca": "La instrucció ha acabat, i espera que li toqui retirar-se"
             },
             "isCorrect": false,
             "explanation": {
@@ -2484,22 +2484,22 @@
         "answers": [
           {
             "text": {
-              "en": "When it entered the processor, [0,5] was connected with [0,4], the producer of its data: the tmp of [1,2] is another copy",
-              "es": "Al entrar en el procesador, [0,5] se conectó con [0,4], la productora de su dato: el tmp de [1,2] es otra copia",
-              "ca": "En entrar al processador, [0,5] es va connectar amb [0,4], la productora de la seva dada: el tmp de [1,2] és una altra còpia"
+              "en": "[0,5] uses another copy of tmp: the one of [0,4]",
+              "es": "[0,5] usa otra copia de tmp: la de [0,4]",
+              "ca": "[0,5] fa servir una altra còpia de tmp: la de [0,4]"
             },
             "isCorrect": true,
             "explanation": {
-              "en": "Yes: each result has its own place (<b><span style=\"color:#c62828\">register renaming</span></b>). Using the same name again is not a dependence; only needing its value is.",
-              "es": "Sí: cada resultado tiene su propio sitio (<b><span style=\"color:#c62828\">renombrado de registros</span></b>). Reutilizar un nombre no es una dependencia; necesitar su valor, sí.",
-              "ca": "Sí: cada resultat té el seu propi lloc (<b><span style=\"color:#c62828\">reanomenament de registres</span></b>). Reutilitzar un nom no és una dependència; necessitar-ne el valor, sí."
+              "en": "Yes: when it entered the processor, [0,5] was connected with [0,4], the producer of its data. Each result has its own place (<b><span style=\"color:#c62828\">register renaming</span></b>). Using the same name again is not a dependence; only needing its value is.",
+              "es": "Sí: al entrar en el procesador, [0,5] se conectó con [0,4], la productora de su dato. Cada resultado tiene su propio sitio (<b><span style=\"color:#c62828\">renombrado de registros</span></b>). Reutilizar un nombre no es una dependencia; necesitar su valor, sí.",
+              "ca": "Sí: en entrar al processador, [0,5] es va connectar amb [0,4], la productora de la seva dada. Cada resultat té el seu propi lloc (<b><span style=\"color:#c62828\">reanomenament de registres</span></b>). Reutilitzar un nom no és una dependència; necessitar-ne el valor, sí."
             }
           },
           {
             "text": {
-              "en": "[1,2] waits until [0,5] has read tmp",
-              "es": "[1,2] espera a que [0,5] haya leído tmp",
-              "ca": "[1,2] espera que [0,5] hagi llegit tmp"
+              "en": "[1,2] waits until [0,5] has read tmp before writing it",
+              "es": "[1,2] espera a que [0,5] haya leído tmp antes de escribirlo",
+              "ca": "[1,2] espera que [0,5] hagi llegit tmp abans d'escriure'l"
             },
             "isCorrect": false,
             "explanation": {
@@ -2629,15 +2629,15 @@
         "answers": [
           {
             "text": {
-              "en": "No: their result has been available since their last E; they only wait to retire in program order",
-              "es": "No: su resultado está disponible desde su última E; solo esperan para retirarse en el orden del programa",
-              "ca": "No: el seu resultat està disponible des de la seva última E; només esperen per retirar-se en l'ordre del programa"
+              "en": "No: their result is already available",
+              "es": "No: su resultado ya está disponible",
+              "ca": "No: el seu resultat ja està disponible"
             },
             "isCorrect": true,
             "explanation": {
-              "en": "Yes: out of order inside the execution engine (<b class=\"stage\">E</b>), in order outside the engine (<b class=\"stage\">D</b> and <b class=\"stage\">R</b>). From now on, the waits that matter are the dots.",
-              "es": "Sí: fuera de orden dentro del motor de ejecución (<b class=\"stage\">E</b>), en orden fuera del motor (<b class=\"stage\">D</b> y <b class=\"stage\">R</b>). A partir de ahora, las esperas que importan son los puntos.",
-              "ca": "Sí: fora d'ordre dins del motor d'execució (<b class=\"stage\">E</b>), en ordre fora del motor (<b class=\"stage\">D</b> i <b class=\"stage\">R</b>). A partir d'ara, les esperes que importen són els punts."
+              "en": "Yes: their result has been available since their last E; they only wait to retire in program order. Out of order inside the execution engine (<b class=\"stage\">E</b>), in order outside the engine (<b class=\"stage\">D</b> and <b class=\"stage\">R</b>). From now on, the waits that matter are the dots.",
+              "es": "Sí: está disponible desde su última E; solo esperan para retirarse en el orden del programa. Fuera de orden dentro del motor de ejecución (<b class=\"stage\">E</b>), en orden fuera del motor (<b class=\"stage\">D</b> y <b class=\"stage\">R</b>). A partir de ahora, las esperas que importan son los puntos.",
+              "ca": "Sí: està disponible des de la seva última E; només esperen per retirar-se en l'ordre del programa. Fora d'ordre dins del motor d'execució (<b class=\"stage\">E</b>), en ordre fora del motor (<b class=\"stage\">D</b> i <b class=\"stage\">R</b>). A partir d'ara, les esperes que importen són els punts."
             }
           },
           {
@@ -2668,9 +2668,9 @@
           },
           {
             "text": {
-              "en": "No: those instructions have been cancelled",
-              "es": "No: esas instrucciones se han cancelado",
-              "ca": "No: aquestes instruccions s'han cancel·lat"
+              "en": "No: those instructions have been cancelled and do nothing useful",
+              "es": "No: esas instrucciones se han cancelado y no hacen nada útil",
+              "ca": "No: aquestes instruccions s'han cancel·lat i no fan res útil"
             },
             "isCorrect": false,
             "explanation": {
@@ -3378,9 +3378,9 @@
         "answers": [
           {
             "text": {
-              "en": "The one of [0,4]: the last instruction before it, in program order, that writes tmp",
-              "es": "El de [0,4]: la última instrucción anterior, en orden de programa, que escribe tmp",
-              "ca": "El de [0,4]: l'última instrucció anterior, en ordre de programa, que escriu tmp"
+              "en": "The one of [0,4], the last one before it that writes tmp",
+              "es": "El de [0,4], la última anterior que escribe tmp",
+              "ca": "El de [0,4], l'última anterior que escriu tmp"
             },
             "isCorrect": true,
             "explanation": {
@@ -3404,9 +3404,9 @@
           },
           {
             "text": {
-              "en": "The one of [0,2], the first that writes tmp",
-              "es": "El de [0,2], la primera que escribe tmp",
-              "ca": "El de [0,2], la primera que escriu tmp"
+              "en": "The one of [0,2], the first that writes tmp in the iteration",
+              "es": "El de [0,2], la primera que escribe tmp en la iteración",
+              "ca": "El de [0,2], la primera que escriu tmp a la iteració"
             },
             "isCorrect": false,
             "explanation": {
@@ -3417,9 +3417,9 @@
           },
           {
             "text": {
-              "en": "It waits until all of them have written tmp",
-              "es": "Espera a que todas hayan escrito tmp",
-              "ca": "Espera que totes hagin escrit tmp"
+              "en": "It waits until all of them have written tmp, so as not to make a mistake",
+              "es": "Espera a que todas hayan escrito tmp, para no equivocarse",
+              "ca": "Espera que totes hagin escrit tmp, per no equivocar-se"
             },
             "isCorrect": false,
             "explanation": {
@@ -3730,9 +3730,9 @@
         "answers": [
           {
             "text": {
-              "en": "Iteration 0 also lasts 8 cycles, but the iterations follow each other every 2 cycles",
-              "es": "La iteración 0 también dura 8 ciclos, pero las iteraciones se siguen cada 2 ciclos",
-              "ca": "La iteració 0 també dura 8 cicles, però les iteracions se segueixen cada 2 cicles"
+              "en": "The iterations follow each other every 2 cycles",
+              "es": "Las iteraciones se siguen cada 2 ciclos",
+              "ca": "Les iteracions se segueixen cada 2 cicles"
             },
             "isCorrect": true,
             "explanation": {
@@ -3743,9 +3743,9 @@
           },
           {
             "text": {
-              "en": "Iteration 0 lasts half: 4 cycles",
-              "es": "La iteración 0 dura la mitad: 4 ciclos",
-              "ca": "La iteració 0 dura la meitat: 4 cicles"
+              "en": "Iteration 0 lasts half, 4 cycles, because it has fewer waits",
+              "es": "La iteración 0 dura la mitad, 4 ciclos, porque tiene menos esperas",
+              "ca": "La iteració 0 dura la meitat, 4 cicles, perquè té menys esperes"
             },
             "isCorrect": false,
             "explanation": {
@@ -3756,9 +3756,9 @@
           },
           {
             "text": {
-              "en": "The loads of <span class=\"prog\">V1</span> start earlier",
-              "es": "Las cargas de <span class=\"prog\">V1</span> empiezan antes",
-              "ca": "Les càrregues de <span class=\"prog\">V1</span> comencen abans"
+              "en": "The loads of <span class=\"prog\">V1</span> start earlier, and the addition does not wait for them",
+              "es": "Las cargas de <span class=\"prog\">V1</span> empiezan antes, y la suma no las espera",
+              "ca": "Les càrregues de <span class=\"prog\">V1</span> comencen abans, i la suma no les espera"
             },
             "isCorrect": false,
             "explanation": {
@@ -4640,9 +4640,9 @@
         "answers": [
           {
             "text": {
-              "en": "It advances at the same time as the chain of sum, and it is shorter: 1 cycle per iteration against 4",
-              "es": "Avanza a la vez que la cadena de sum, y es más corta: 1 ciclo por iteración frente a 4",
-              "ca": "Avança alhora que la cadena de sum, i és més curta: 1 cicle per iteració davant de 4"
+              "en": "It is shorter than the chain of sum, and advances at the same time",
+              "es": "Es más corta que la de sum, y avanza a la vez",
+              "ca": "És més curta que la de sum, i avança alhora"
             },
             "isCorrect": true,
             "explanation": {
@@ -4679,9 +4679,9 @@
           },
           {
             "text": {
-              "en": "Integer instructions take no time",
-              "es": "Las instrucciones enteras no tardan nada",
-              "ca": "Les instruccions enteres no triguen gens"
+              "en": "Integer instructions take no time: their latency does not count",
+              "es": "Las instrucciones enteras no tardan nada: su latencia no cuenta",
+              "ca": "Les instruccions enteres no triguen gens: la seva latència no compta"
             },
             "isCorrect": false,
             "explanation": {
@@ -4738,7 +4738,7 @@
         },
         "position": "top-left",
         "wWidth": 520,
-      "wMax": 560,
+        "wMax": 560,
         "actions": [
           "revertProcessor",
           "sidePanel:show",
@@ -4983,9 +4983,9 @@
         "answers": [
           {
             "text": {
-              "en": "To start 100 loads every cycle, among other things",
-              "es": "Empezar 100 cargas en cada ciclo, entre otras cosas",
-              "ca": "Començar 100 càrregues a cada cicle, entre altres coses"
+              "en": "To start 100 loads every cycle",
+              "es": "Empezar 100 cargas en cada ciclo",
+              "ca": "Començar 100 càrregues a cada cicle"
             },
             "isCorrect": true,
             "explanation": {
@@ -4996,9 +4996,9 @@
           },
           {
             "text": {
-              "en": "A faster float addition",
-              "es": "Una suma de floats más rápida",
-              "ca": "Una suma de floats més ràpida"
+              "en": "A faster float addition, of 1 cycle instead of 2",
+              "es": "Una suma de floats más rápida, de 1 ciclo en vez de 2",
+              "ca": "Una suma de floats més ràpida, d'1 cicle en lloc de 2"
             },
             "isCorrect": false,
             "explanation": {
@@ -5009,9 +5009,9 @@
           },
           {
             "text": {
-              "en": "Faster loads",
-              "es": "Unas cargas más rápidas",
-              "ca": "Unes càrregues més ràpides"
+              "en": "Faster loads, so that the addition does not wait",
+              "es": "Unas cargas más rápidas, para que la suma no espere",
+              "ca": "Unes càrregues més ràpides, perquè la suma no esperi"
             },
             "isCorrect": false,
             "explanation": {
