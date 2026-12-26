@@ -886,7 +886,7 @@
         for (const [wx, ww, dx, dw] of xs) blit(wx, sg.wy, ww, sg.wh, dx, sg.sy, dw, sg.sh)
         if (!sg.compressed || target !== canvas) blit(0, sg.wy, leftW, sg.wh, 0, sg.sy, leftW, sg.sh)
       }
-      if (target === canvas) { drawReveal(c); drawRowMarks(c); drawMarks(c); drawSpans(c); drawCursor(c); drawCompressedLabels(c) }
+      if (target === canvas) { drawReveal(c); drawRowMarks(c); drawColMarks(c); drawMarks(c); drawSpans(c); drawCursor(c); drawCompressedLabels(c) }
       if (target === canvas) {         // the borders of the fixed parts
         c.strokeStyle = '#7a8aa3'
         c.lineWidth = 2
@@ -1074,6 +1074,27 @@
       const x0 = seen[i].x, x1 = Math.max(...seen.slice(i, j + 1).map(q => q.right))
       c.strokeRect(x0 + 1.5, seen[i].y + 1, x1 - x0 - 3, seen[j].y + seen[j].h - seen[i].y - 2)
       i = j + 1
+    }
+    c.restore()
+  }
+  // "timeline:cols=5,8-9": those cycles emphasised (a band down the column, from its number to the last row)
+  function drawColMarks(c) {
+    const lesson = simState.lesson ? simState.timelineLesson : null
+    if (!lesson?.cols || isCompact()) return
+    const rows = interactiveCells.filter(k => !k.cellType && k.rowIdx >= 0 && k.colIdx === -1).map(screenRect)
+    if (!rows.length) return
+    const bottom = Math.min(view.h, Math.max(...rows.map(r => r.y + r.h)))
+    c.save()
+    for (const s of String(lesson.cols).split(',')) {
+      const [from, to = from] = s.split('-').map(Number)
+      if (!Number.isInteger(from) || !(to >= from)) continue
+      const x0 = screenX(view.leftW + from * cellW), x1 = screenX(view.leftW + (to + 1) * cellW)
+      if (x1 <= view.leftW + (view.gap ?? 0) || x0 >= view.w) continue
+      c.fillStyle = 'rgba(255, 179, 0, 0.25)'
+      c.fillRect(x0, 0, x1 - x0, bottom)
+      c.strokeStyle = '#e65100'
+      c.lineWidth = 2.5
+      c.strokeRect(x0 + 1, 1, x1 - x0 - 2, bottom - 2)
     }
     c.restore()
   }

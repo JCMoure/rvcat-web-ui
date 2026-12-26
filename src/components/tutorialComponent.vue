@@ -247,7 +247,7 @@
             <span v-if="currentStep?.numericUnit" class="numeric-unit">{{ localized(currentStep.numericUnit) }}</span>
             <div v-if="questionAnswered"
                  :class="['answer-feedback', isQuestionCorrect ? 'feedback-correct' : 'feedback-wrong']"
-                 v-html="rtg(isQuestionCorrect ? currentStep.numericCorrect : currentStep.numericWrong)">
+                 v-html="rtg(isQuestionCorrect ? (numericClose ? currentStep.numericClose : currentStep.numericCorrect) : currentStep.numericWrong)">
             </div>
           </div>
 
@@ -727,7 +727,9 @@ const cardNumber = computed(() => numbers.value[currentStep.value?.id] ?? String
 const plain = (html) => String(html ?? '').replace(/<[^>]*>/g, '')
 
 // Numeric questions (answerMode "number"): numericValue (a number or a live value such as
-// "{{minTime}}"), tolerance (absolute, 0.01 by default), numericCorrect / numericWrong texts
+// "{{minTime}}"), tolerance (absolute, 0.01 by default), numericCorrect / numericWrong texts;
+// numericRange [MIN, MAX]: every answer between them is right, and numericClose is the text of the ones
+// that are not the exact value ("almost right: ...")
 const numericAnswer     = ref('')
 const submittedNumeric  = ref('')        // the answer submitted (what is checked, not the input)
 const isNumericQuestion = computed(() => currentStep.value?.type === 'question' && currentStep.value.answerMode === 'number')
@@ -751,6 +753,13 @@ const canSubmit = computed(() => isMultiNumeric.value
   ? numericAnswer.value.trim() !== '' && Number.isFinite(Number(numericAnswer.value.replace(',', '.')))
   : selectedAnswers.value.length > 0)
 
+// a right answer of a numericRange that is not the exact value (its text: numericClose)
+const numericClose = computed(() => {
+  const step = currentStep.value
+  if (!isNumericQuestion.value || !step.numericClose || !questionAnswered.value) return false
+  const target = tutorialNumber(step.numericValue, simState), given = toNumber(submittedNumeric.value)
+  return target !== null && Math.abs(given - target) > Number(step.tolerance ?? 0.01) + 1e-9
+})
 const isQuestionCorrect = computed(() => {
   if (!currentStep.value || currentStep.value.type !== 'question') return false
   if (isMultiNumeric.value) {
@@ -763,6 +772,8 @@ const isQuestionCorrect = computed(() => {
     const target = tutorialNumber(currentStep.value.numericValue, simState)
     const given  = Number((questionAnswered.value ? submittedNumeric.value : numericAnswer.value).replace(',', '.'))
     const tol    = Number(currentStep.value.tolerance ?? 0.01)
+    const range  = currentStep.value.numericRange
+    if (Array.isArray(range) && Number.isFinite(given)) return given >= Number(range[0]) - 1e-9 && given <= Number(range[1]) + 1e-9
     return target !== null && Number.isFinite(given) && Math.abs(given - target) <= tol + 1e-9
   }
 
@@ -1026,7 +1037,8 @@ function questionCases(step, el) {
   const h = step.help, help = !h ? [] : [{ in: body, html: `<div class="help-box"><div class="help-buttons">${
     ['💡 ' + t('Hint'), ...(h.show ? ['👁 ' + t('Show me how')] : []), '✔ ' + t('See the solution')].map(l => `<button class="tutorial-btn help-btn">${l}</button>`).join('')}</div>${
     h.hint ? `<div class="help-text">${rt(h.hint)}</div>` : ''}${h.show?.text ? `<div class="help-text">${rt(h.show.text)}</div>` : ''}</div>` }]
-  return [good, ...(help.length ? [[...good, ...help]] : []), ...bad.map(c => [...shown, ...c, ...help, result(false), ...buttons(t('Try Again'))])]
+  const close = numbers && !fields.length && step.numericClose ? [[...shown, { in: numbers, html: feedback(true, step.numericClose) }, ...buttons(...next), result(true)]] : []
+  return [good, ...close, ...(help.length ? [[...good, ...help]] : []), ...bad.map(c => [...shown, ...c, ...help, result(false), ...buttons(t('Try Again'))])]
 }
 
 const positionCurrentTooltip = async () => {
@@ -1972,8 +1984,8 @@ function endGuide() {
 // (what an animation of the timeline hides or draws is only for its card)
 watch(currentStep, () => {
   // eslint-disable-next-line no-unused-vars
-  const { reveal, brace, cursor, spans, marks, rows, bottomRow, ...rest } = simState.timelineLesson ?? {}
-  if (reveal || brace || spans || marks || rows || bottomRow !== undefined) simState.timelineLesson = rest
+  const { reveal, brace, cursor, spans, marks, rows, cols, bottomRow, ...rest } = simState.timelineLesson ?? {}
+  if (reveal || brace || spans || marks || rows || cols || bottomRow !== undefined) simState.timelineLesson = rest
   // (the rows of some iterations: a card that does not ask for them shows all the rows)
   if (simState.timelineLesson?.iterations && !(currentStep.value?.actions ?? []).some(a => String(a).startsWith('timeline:iterations='))) {
     // eslint-disable-next-line no-unused-vars

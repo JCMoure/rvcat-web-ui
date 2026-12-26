@@ -8,7 +8,7 @@ import { PROCESSOR_DEFAULTS } from '@/resourceFields'
 
 // The options of the timeline that are only for their card (as the tutorial does when it changes of
 // card): the view Step by step, the letters shown, the brace and the rows of some iterations
-const CARD_ONLY = ['reveal', 'brace', 'cursor', 'iterations', 'scaleIterations', 'spans', 'marks', 'rows']
+const CARD_ONLY = ['reveal', 'brace', 'cursor', 'iterations', 'scaleIterations', 'spans', 'marks', 'rows', 'cols']
 export function cardState(steps, index, initialHidden = []) {
   const hidden = new Set(initialHidden)
   const st = { program: null, processor: null, overrides: {}, sidePanel: null, programView: null, sourceCode: null, processorPanel: null, N: null, rep: null, timeline: {} }

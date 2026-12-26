@@ -1035,7 +1035,7 @@
           }
         },
         "position": "right",
-        "wWidth": 460,
+        "wWidth": 400,
         "actions": [
           "revertProcessor",
           "selectProcessor:L2-CPU",
@@ -1069,7 +1069,8 @@
               }
             }
           ]
-        }
+        },
+        "wTop": 1
       },
       {
         "id": "q-who",
@@ -1400,7 +1401,8 @@
           "timeline:critical=off",
           "timeline:ports=on",
           "timeline:portRows=on",
-          "timeline:cycles=30"
+          "timeline:cycles=30",
+          "timeline:cols=5"
         ]
       },
       {
@@ -1465,7 +1467,16 @@
         ],
         "next": [
           "q-capacity"
-        ]
+        ],
+        "numericRange": [
+          100,
+          105
+        ],
+        "numericClose": {
+          "en": "Almost right: the last one starts in cycle 100 and executes in 100, 101, 102 and 103, so it finishes in 103. About 1 cycle for each load, not 4: <b>the capacity of a port is one instruction per cycle, whatever its latency</b>.",
+          "es": "Casi correcto: la última empieza en el ciclo 100 y se ejecuta en el 100, 101, 102 y 103, así que acaba en el 103. Alrededor de 1 ciclo por carga, no 4: <b>la capacidad de un puerto es de una instrucción por ciclo, sea cual sea su latencia</b>.",
+          "ca": "Gairebé correcte: l'última comença al cicle 100 i s'executa al 100, 101, 102 i 103, així que acaba al 103. Al voltant d'1 cicle per càrrega, no 4: <b>la capacitat d'un port és d'una instrucció per cicle, sigui quina sigui la seva latència</b>."
+        }
       },
       {
         "id": "q-capacity",
@@ -1485,11 +1496,11 @@
         "numericFields": [
           {
             "label": {
-              "en": "Loads and stores (MEM)",
-              "es": "Cargas y almacenamientos (MEM)",
-              "ca": "Càrregues i emmagatzematges (MEM)"
+              "en": "Integer operations (INT)",
+              "es": "Operaciones de enteros (INT)",
+              "ca": "Operacions d'enters (INT)"
             },
-            "value": 1,
+            "value": 3,
             "tolerance": 0.01,
             "unit": {
               "en": "per cycle",
@@ -1497,14 +1508,14 @@
               "ca": "per cicle"
             },
             "correct": {
-              "en": "Yes: only P1.",
-              "es": "Sí: solo P1.",
-              "ca": "Sí: només P1."
+              "en": "Yes: P0, P2 and P3. P3 also executes the floats.",
+              "es": "Sí: P0, P2 y P3. P3 también ejecuta los floats.",
+              "ca": "Sí: P0, P2 i P3. P3 també executa els floats."
             },
             "wrong": {
-              "en": "How many ports have the type MEM? Each one starts one instruction per cycle, although it takes 4.",
-              "es": "¿Cuántos puertos tienen el tipo MEM? Cada uno empieza una instrucción por ciclo, aunque tarde 4.",
-              "ca": "Quants ports tenen el tipus MEM? Cadascun comença una instrucció per cicle, encara que trigui 4."
+              "en": "How many ports have the type INT? Some of them also have other types.",
+              "es": "¿Cuántos puertos tienen el tipo INT? Algunos tienen también otros tipos.",
+              "ca": "Quants ports tenen el tipus INT? Alguns tenen també altres tipus."
             }
           },
           {
@@ -1545,9 +1556,9 @@
               "ca": "per cicle"
             },
             "correct": {
-              "en": "Yes: the width of dispatch and of retire. These three numbers are all you need for these programs.",
-              "es": "Sí: el ancho de dispatch y de retire. Estos tres números son todo lo que necesitas para estos programas.",
-              "ca": "Sí: l'amplada de dispatch i de retire. Aquests tres números són tot el que necessites per a aquests programes."
+              "en": "Yes: the width of dispatch and of retire. With 1 load per cycle (P1), these are the limits of these programs.",
+              "es": "Sí: el ancho de dispatch y de retire. Con 1 carga por ciclo (P1), son los límites de estos programas.",
+              "ca": "Sí: l'amplada de dispatch i de retire. Amb 1 càrrega per cicle (P1), són els límits d'aquests programes."
             },
             "wrong": {
               "en": "Look at the width of dispatch: no more instructions can enter in a cycle.",
@@ -1564,9 +1575,9 @@
           },
           "show": {
             "text": {
-              "en": "<p>P1 has MEM; P3 has FLOAT (and also INT). The boxes Dispatch and Retire give the widths.</p>",
-              "es": "<p>P1 tiene MEM; P3 tiene FLOAT (y también INT). Las cajas Dispatch y Retire dan los anchos.</p>",
-              "ca": "<p>P1 té MEM; P3 té FLOAT (i també INT). Les caixes Dispatch i Retire donen les amplades.</p>"
+              "en": "<p>INT is in P0, P2 and P3; FLOAT, only in P3. The boxes Dispatch and Retire give the widths.</p>",
+              "es": "<p>INT está en P0, P2 y P3; FLOAT, solo en P3. Las cajas Dispatch y Retire dan los anchos.</p>",
+              "ca": "<p>INT és a P0, P2 i P3; FLOAT, només a P3. Les caixes Dispatch i Retire donen les amplades.</p>"
             },
             "selector": "#process-panel .processor-container"
           }
@@ -1641,9 +1652,9 @@
               "ca": "<b>Amb moltes instruccions independents, decideix el throughput, no la latència.</b> 100 càrregues en un port triguen uns 100 cicles (acaben al 103), no 400. La latència només es nota una vegada, al final."
             },
             {
-              "en": "<b>The limits of a processor are read in its configuration.</b> For each type of instruction, how many ports execute it: here, 1 for MEM and 1 for FLOAT. For all the instructions together, the width of dispatch and of retire: 4. Each number is the maximum that can start or enter per cycle.",
-              "es": "<b>Los límites de un procesador se leen en su configuración.</b> Para cada tipo de instrucción, cuántos puertos lo ejecutan: aquí, 1 para MEM y 1 para FLOAT. Para todas las instrucciones juntas, el ancho de dispatch y de retire: 4. Cada número es el máximo que puede empezar o entrar por ciclo.",
-              "ca": "<b>Els límits d'un processador es llegeixen a la seva configuració.</b> Per a cada tipus d'instrucció, quants ports l'executen: aquí, 1 per a MEM i 1 per a FLOAT. Per a totes les instruccions juntes, l'amplada de dispatch i de retire: 4. Cada número és el màxim que pot començar o entrar per cicle."
+              "en": "<b>The limits of a processor are read in its configuration.</b> For each type of instruction, how many ports execute it: here, 1 for MEM, 1 for FLOAT and 3 for INT. For all the instructions together, the width of dispatch and of retire: 4. Each number is the maximum that can start or enter per cycle.",
+              "es": "<b>Los límites de un procesador se leen en su configuración.</b> Para cada tipo de instrucción, cuántos puertos lo ejecutan: aquí, 1 para MEM, 1 para FLOAT y 3 para INT. Para todas las instrucciones juntas, el ancho de dispatch y de retire: 4. Cada número es el máximo que puede empezar o entrar por ciclo.",
+              "ca": "<b>Els límits d'un processador es llegeixen a la seva configuració.</b> Per a cada tipus d'instrucció, quants ports l'executen: aquí, 1 per a MEM, 1 per a FLOAT i 3 per a INT. Per a totes les instruccions juntes, l'amplada de dispatch i de retire: 4. Cada número és el màxim que pot començar o entrar per cicle."
             }
           ]
         },
