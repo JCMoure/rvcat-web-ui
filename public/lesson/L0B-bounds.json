@@ -1693,9 +1693,9 @@
           "ca": "Quanta feina els dona una iteració?"
         },
         "questionText": {
-          "en": "<p>One iteration of <span class=\"prog\">V3</span>: count in the program panel, only in the loop, the loads, the float additions and all the instructions.</p><p><b>How many cycles does each resource need, on average?</b></p>",
-          "es": "<p>Una iteración de <span class=\"prog\">V3</span>: cuenta en el panel del programa, solo en el bucle, las cargas, las sumas de floats y todas las instrucciones.</p><p><b>¿Cuántos ciclos necesita cada recurso, de media?</b></p>",
-          "ca": "<p>Una iteració de <span class=\"prog\">V3</span>: compta al panell del programa, només al bucle, les càrregues, les sumes de floats i totes les instruccions.</p><p><b>Quants cicles necessita cada recurs, de mitjana?</b></p>"
+          "en": "<p>One iteration of <span class=\"prog\">V3</span>: count in the program panel, only in the loop, the loads, the float additions and all the instructions.</p><p><b>How many cycles does each resource need, at least, on average?</b></p>",
+          "es": "<p>Una iteración de <span class=\"prog\">V3</span>: cuenta en el panel del programa, solo en el bucle, las cargas, las sumas de floats y todas las instrucciones.</p><p><b>¿Cuántos ciclos necesita cada recurso, como mínimo, de media?</b></p>",
+          "ca": "<p>Una iteració de <span class=\"prog\">V3</span>: compta al panell del programa, només al bucle, les càrregues, les sumes de floats i totes les instruccions.</p><p><b>Quants cicles necessita cada recurs, com a mínim, de mitjana?</b></p>"
         },
         "answerMode": "numbers",
         "answers": [],
@@ -1738,14 +1738,19 @@
               "ca": "cicles/iter"
             },
             "correct": {
-              "en": "Yes: 4 ÷ 1. Although each one takes 2 cycles: the port is pipelined.",
-              "es": "Sí: 4 ÷ 1. Aunque cada una tarde 2 ciclos: el puerto está segmentado.",
-              "ca": "Sí: 4 ÷ 1. Encara que cadascuna trigui 2 cicles: el port és segmentat."
+              "en": "Yes: 4 ÷ 1. Although each one takes 2 cycles: the port is pipelined. The INT instructions can go to P0 and P2, and leave P3 to the additions.",
+              "es": "Sí: 4 ÷ 1. Aunque cada una tarde 2 ciclos: el puerto está segmentado. Las INT pueden ir a P0 y P2, y dejan P3 para las sumas.",
+              "ca": "Sí: 4 ÷ 1. Encara que cadascuna trigui 2 cicles: el port és segmentat. Les INT poden anar a P0 i P2, i deixen P3 per a les sumes."
             },
             "wrong": {
               "en": "The port is pipelined: it starts one addition per cycle, although each one takes 2.",
               "es": "El puerto está segmentado: empieza una suma por ciclo, aunque cada una tarde 2.",
               "ca": "El port és segmentat: comença una suma per cicle, encara que cadascuna trigui 2."
+            },
+            "wrongHigh": {
+              "en": "INT instructions can use P3 too, but not only P3: they can execute in another port. How many need P3, at least?",
+              "es": "Las instrucciones INT también pueden usar P3, pero no solo P3: pueden ejecutarse en otro puerto. ¿Cuántas necesitan P3, como mínimo?",
+              "ca": "Les instruccions INT també poden fer servir P3, però no només P3: es poden executar en un altre port. Quantes necessiten P3, com a mínim?"
             }
           },
           {
@@ -1775,9 +1780,9 @@
         ],
         "help": {
           "hint": {
-            "en": "For each resource: the instructions of one iteration that use it ÷ how many it can start per cycle.",
-            "es": "Para cada recurso: las instrucciones de una iteración que lo usan ÷ cuántas puede empezar por ciclo.",
-            "ca": "Per a cada recurs: les instruccions d'una iteració que el fan servir ÷ quantes en pot començar per cicle."
+            "en": "For each resource: the instructions of one iteration that must use it ÷ how many it can start per cycle.",
+            "es": "Para cada recurso: las instrucciones de una iteración que tienen que usarlo ÷ cuántas puede empezar por ciclo.",
+            "ca": "Per a cada recurs: les instruccions d'una iteració que l'han de fer servir ÷ quantes en pot començar per cicle."
           },
           "show": {
             "text": {

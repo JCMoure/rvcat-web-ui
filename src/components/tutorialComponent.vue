@@ -262,9 +262,9 @@
                 <span v-if="questionAnswered && !currentStep.predictOnly" class="answer-indicator"
                       :class="fieldCorrect(k) ? 'correct' : 'wrong'">{{ fieldCorrect(k) ? '✓' : '✗' }}</span>
               </div>
-              <div v-if="questionAnswered && !currentStep.predictOnly && (fieldCorrect(k) ? field.correct : field.wrong)"
+              <div v-if="questionAnswered && !currentStep.predictOnly && fieldFeedback(k)"
                    :class="['answer-feedback', fieldCorrect(k) ? 'feedback-correct' : 'feedback-wrong']"
-                   v-html="rtg(fieldCorrect(k) ? field.correct : field.wrong)"></div>
+                   v-html="rtg(fieldFeedback(k))"></div>
             </div>
             <div v-if="questionAnswered && currentStep.predictOnly && currentStep.savedText"
                  class="answer-feedback feedback-saved" v-html="rtg(currentStep.savedText)"></div>
@@ -746,6 +746,15 @@ function fieldCorrect(k) {
   const target = tutorialNumber(field.value, simState)
   const given  = toNumber((questionAnswered.value ? submittedNumerics.value : numericAnswers.value)[k])
   return target !== null && Number.isFinite(given) && Math.abs(given - target) <= Number(field.tolerance ?? 0.01) + 1e-9
+}
+// the feedback of field k: correct, or wrong (wrongHigh, when there is one, for an answer above the value)
+function fieldFeedback(k) {
+  const field = currentStep.value?.numericFields?.[k]
+  if (!field) return null
+  if (fieldCorrect(k)) return field.correct
+  const target = tutorialNumber(field.value, simState)
+  const given  = toNumber((questionAnswered.value ? submittedNumerics.value : numericAnswers.value)[k])
+  return (field.wrongHigh && target !== null && Number.isFinite(given) && given > target) ? field.wrongHigh : field.wrong
 }
 const canSubmit = computed(() => isMultiNumeric.value
   ? (currentStep.value.numericFields ?? []).every((_, k) => validNumber(numericAnswers.value[k]))

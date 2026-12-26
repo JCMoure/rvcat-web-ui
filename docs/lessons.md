@@ -133,7 +133,7 @@ The cards can use everything of the tutorials: `actions` (run when the card is s
 ```
 
 Several numbers in one question: `"answerMode": "numbers"` with `numericFields`, one input each, checked
-one by one (each field has its own `correct` / `wrong` text). With `"predictOnly": true` the numbers are
+one by one (each field has its own `correct` / `wrong` text, and optionally `wrongHigh`, shown instead of `wrong` when the answer is above the value). With `"predictOnly": true` the numbers are
 only saved, as a prediction, and the program cannot be simulated before (no answer is right or wrong): `savedText` is shown, and a **Change** button lets
 the student correct them later. With `"prefillFrom": "ID"` the inputs of a question start with the numbers answered in the question ID
 (e.g. a prediction checked in the next card); the student can change them before submitting. The texts of any card can show the K-th number answered in a question with

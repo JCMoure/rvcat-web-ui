@@ -80,7 +80,7 @@ Common fields:
 
 - `single` / `multiple`: `answers: [{ "text" T, "isCorrect": bool, "explanation" T }]` (single: exactly one correct).
 - `number`: `answers: []`, `numericValue` (number or `"{{liveValue}}"`), `tolerance`, `numericUnit` *T*, `numericCorrect` *T*, `numericWrong` *T*. `numericRange: [100, 105]`: every answer between them is right (without asking to try again), and `numericClose` *T* is the text when it is not the exact value ("Almost right: …"; example: `q-pipe` of `L0B-bounds`).
-- `numbers`: `answers: []`, `numericFields: [{ label T, value, tolerance, unit T, correct T, wrong T }]`. With `predictOnly: true` the numbers are only saved (`savedText` *T*); `prefillFrom: "id"` starts the inputs with another question's answers. Texts can show `{{answer.ID.K}}` and `{{answerCheck.ID.K}}` (the K-th number answered in question ID).
+- `numbers`: `answers: []`, `numericFields: [{ label T, value, tolerance, unit T, correct T, wrong T, wrongHigh T }]` (`wrongHigh`, optional: the feedback instead of `wrong` when the answer is above the value, e.g. a hint about a mistake that only adds). With `predictOnly: true` the numbers are only saved (`savedText` *T*); `prefillFrom: "id"` starts the inputs with another question's answers. Texts can show `{{answer.ID.K}}` and `{{answerCheck.ID.K}}` (the K-th number answered in question ID).
 - Any question: `solvedActions: [...]` run when it is answered right, e.g. `timeline:spans=...`: what the explanation of the answer speaks of appears on the timeline (example: `q-pace` of `L0A-ooo`).
 - `help`: `{ "hint": T, "show": { "text": T, "actions": [...], "selector": "..." } }`: after a wrong answer, 💡 Hint, then 👁 Show me how, then ✔ See the solution.
 
